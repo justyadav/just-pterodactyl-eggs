@@ -1,0 +1,43 @@
+{
+  "name": "Apache Web Server",
+  "description": "Apache HTTP Server egg for static and dynamic hosting. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "httpd:alpine"
+  ],
+  "startup": "httpd-foreground",
+  "environment": {
+    "DOCUMENT_ROOT": {
+      "description": "Web root directory inside container",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "public_html"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\nmkdir -p public_html\nif [ ! -f public_html/index.html ]; then echo '<h1>Welcome to Apache on Pterodactyl!</h1>' > public_html/index.html; fi",
+      "container": "httpd:alpine",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nhttpd-foreground",
+      "container": "httpd:alpine",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/usr/local/apache2/htdocs",
+      "description": "Web Content Directory"
+    }
+  ],
+  "ports": [
+    {
+      "port": 80,
+      "protocol": "tcp",
+      "description": "HTTP Port"
+    }
+  ]
+}

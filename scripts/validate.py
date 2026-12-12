@@ -333,11 +333,15 @@ def check_docker_image_exists(image: str) -> Tuple[bool, str]:
     """Check if a Docker image exists on Docker Hub."""
     try:
         # Parse image name and tag
-        if ":" in image and not image.startswith("http"):
+        if ":" in image and not image.startswith("http://") and not image.startswith("https://"):
             repo, tag = image.rsplit(":", 1)
         else:
             repo = image
             tag = "latest"
+
+        # Official images (no slash) live under the 'library' namespace on Docker Hub
+        if "/" not in repo:
+            repo = f"library/{repo}"
 
         # Use Docker Hub API v2
         url = f"https://hub.docker.com/v2/repositories/{repo}/tags/{tag}/"

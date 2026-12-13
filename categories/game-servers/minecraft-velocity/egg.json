@@ -1,0 +1,73 @@
+{
+  "name": "Minecraft Velocity Proxy",
+  "description": "High-performance Minecraft Velocity proxy server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "itzg/minecraft-server:latest"
+  ],
+  "startup": "java -Xms{{SERVER_MEMORY}} -Xmx{{SERVER_MEMORY}} -jar velocity.jar",
+  "environment": {
+    "VERSION": {
+      "description": "Velocity version (e.g., latest, 3.2.0)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "latest"
+    },
+    "TYPE": {
+      "description": "Server type",
+      "user_viewable": true,
+      "user_editable": false,
+      "value": "VELOCITY"
+    },
+    "SERVER_MEMORY": {
+      "description": "Memory allocation (e.g., 512M, 1G)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "512M"
+    },
+    "EULA": {
+      "description": "Accept Minecraft EULA",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "TRUE"
+    },
+    "ONLINE_MODE": {
+      "description": "Enable online mode (authentication forwarding)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "TRUE"
+    },
+    "MAX_PLAYERS": {
+      "description": "Maximum players",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "1000"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Velocity proxy installation complete.'",
+      "container": "itzg/minecraft-server:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec java -Xms${SERVER_MEMORY} -Xmx${SERVER_MEMORY} -jar /data/velocity.jar",
+      "container": "itzg/minecraft-server:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/data",
+      "description": "Velocity Proxy Data"
+    }
+  ],
+  "ports": [
+    {
+      "port": 25577,
+      "protocol": "tcp",
+      "description": "Velocity Proxy Port"
+    }
+  ]
+}

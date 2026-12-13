@@ -1,0 +1,107 @@
+{
+  "name": "Rust Dedicated Server",
+  "description": "Rust survival game dedicated server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "didstopia/rust-server:latest"
+  ],
+  "startup": "/home/steam/rust_server -batchmode -nographics -server.ip 0.0.0.0 -server.port {{SERVER_PORT}} -rcon.ip 0.0.0.0 -rcon.port {{RCON_PORT}} -rcon.password \"{{RCON_PASSWORD}}\" -server.maxplayers {{MAX_PLAYERS}} -server.hostname \"{{HOSTNAME}}\" -server.identity \"{{IDENTITY}}\" -server.level \"{{LEVEL}}\" -server.seed {{SEED}} -server.worldsize {{WORLDSIZE}} -server.saveinterval {{SAVEINTERVAL}}",
+  "environment": {
+    "HOSTNAME": {
+      "description": "Server hostname",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "Rust Server"
+    },
+    "IDENTITY": {
+      "description": "Server identity (folder name)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "rust_server"
+    },
+    "LEVEL": {
+      "description": "Map type (Procedural Map, HapisIsland, etc.)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "Procedural Map"
+    },
+    "SEED": {
+      "description": "World seed (0 for random)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "0"
+    },
+    "WORLDSIZE": {
+      "description": "World size (1000-6000)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "4000"
+    },
+    "MAX_PLAYERS": {
+      "description": "Maximum players",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "50"
+    },
+    "SERVER_PORT": {
+      "description": "Game port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "28015"
+    },
+    "RCON_PORT": {
+      "description": "RCON port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "28016"
+    },
+    "RCON_PASSWORD": {
+      "description": "RCON password",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "changeme"
+    },
+    "SAVEINTERVAL": {
+      "description": "Save interval in seconds",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "300"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Rust server installation complete.'",
+      "container": "didstopia/rust-server:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec /home/steam/rust_server -batchmode -nographics -server.ip 0.0.0.0 -server.port ${SERVER_PORT} -rcon.ip 0.0.0.0 -rcon.port ${RCON_PORT} -rcon.password \"${RCON_PASSWORD}\" -server.maxplayers ${MAX_PLAYERS} -server.hostname \"${HOSTNAME}\" -server.identity \"${IDENTITY}\" -server.level \"${LEVEL}\" -server.seed ${SEED} -server.worldsize ${WORLDSIZE} -server.saveinterval ${SAVEINTERVAL}",
+      "container": "didstopia/rust-server:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/home/steam/server",
+      "description": "Rust Server Data"
+    }
+  ],
+  "ports": [
+    {
+      "port": 28015,
+      "protocol": "tcp",
+      "description": "Rust Game Port (TCP)"
+    },
+    {
+      "port": 28015,
+      "protocol": "udp",
+      "description": "Rust Game Port (UDP)"
+    },
+    {
+      "port": 28016,
+      "protocol": "tcp",
+      "description": "Rust RCON Port"
+    }
+  ]
+}

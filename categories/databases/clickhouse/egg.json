@@ -1,0 +1,60 @@
+{
+  "name": "ClickHouse Analytics Database",
+  "description": "ClickHouse column-oriented OLAP database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "clickhouse/clickhouse-server:24.4"
+  ],
+  "startup": "clickhouse-server",
+  "environment": {
+    "CLICKHOUSE_DB": {
+      "description": "Default database name",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "default"
+    },
+    "CLICKHOUSE_USER": {
+      "description": "Default user username",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "default"
+    },
+    "CLICKHOUSE_PASSWORD": {
+      "description": "Default user password",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "changeme"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'ClickHouse initialization complete.'",
+      "container": "clickhouse/clickhouse-server:24.4",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec clickhouse-server",
+      "container": "clickhouse/clickhouse-server:24.4",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/var/lib/clickhouse",
+      "description": "ClickHouse Data Directory"
+    }
+  ],
+  "ports": [
+    {
+      "port": 8123,
+      "protocol": "tcp",
+      "description": "ClickHouse HTTP Port"
+    },
+    {
+      "port": 9000,
+      "protocol": "tcp",
+      "description": "ClickHouse Native Port"
+    }
+  ]
+}

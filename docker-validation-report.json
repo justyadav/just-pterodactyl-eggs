@@ -1,6 +1,56 @@
 {
   "checked": [
     {
+      "egg": "categories\\databases\\clickhouse",
+      "image": "clickhouse/clickhouse-server:24.4",
+      "exists": true
+    },
+    {
+      "egg": "categories\\databases\\couchdb",
+      "image": "couchdb:3.4",
+      "exists": true
+    },
+    {
+      "egg": "categories\\databases\\elasticsearch",
+      "image": "elasticsearch:8.13.0",
+      "exists": true
+    },
+    {
+      "egg": "categories\\databases\\influxdb",
+      "image": "influxdb:2.7",
+      "exists": true
+    },
+    {
+      "egg": "categories\\databases\\mariadb",
+      "image": "mariadb:11.4",
+      "exists": true
+    },
+    {
+      "egg": "categories\\databases\\mongodb",
+      "image": "mongo:7.0",
+      "exists": true
+    },
+    {
+      "egg": "categories\\databases\\mysql",
+      "image": "mysql:8.0",
+      "exists": true
+    },
+    {
+      "egg": "categories\\databases\\postgresql",
+      "image": "postgres:16-alpine",
+      "exists": true
+    },
+    {
+      "egg": "categories\\databases\\redis",
+      "image": "redis:7-alpine",
+      "exists": true
+    },
+    {
+      "egg": "categories\\databases\\sqlite",
+      "image": "alpine:latest",
+      "exists": true
+    },
+    {
       "egg": "categories\\discord-bots\\discord.py",
       "image": "python:3.11-slim",
       "exists": true
@@ -8,6 +58,56 @@
     {
       "egg": "categories\\discord-bots\\discordjs",
       "image": "node:20-slim",
+      "exists": true
+    },
+    {
+      "egg": "categories\\game-servers\\7dtd",
+      "image": "didstopia/7dtd-server:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\game-servers\\ark",
+      "image": "hermsi/ark-server:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\game-servers\\cs2",
+      "image": "cm2network/cs2:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\game-servers\\factorio",
+      "image": "factoriotools/factorio:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\game-servers\\minecraft-bungeecord",
+      "image": "itzg/minecraft-server:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\game-servers\\palworld",
+      "image": "thijsvanloef/palworld-server-docker:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\game-servers\\rust",
+      "image": "didstopia/rust-server:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\game-servers\\satisfactory",
+      "image": "wolveix/satisfactory-server:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\game-servers\\terraria",
+      "image": "beardedio/terraria:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\game-servers\\valheim",
+      "image": "lloesche/valheim-server:latest",
       "exists": true
     },
     {
@@ -81,12 +181,67 @@
       "exists": true
     },
     {
+      "egg": "categories\\web-hosting\\laravel",
+      "image": "php:8.3-fpm-alpine",
+      "exists": true
+    },
+    {
+      "egg": "categories\\web-hosting\\nextjs",
+      "image": "node:22-alpine",
+      "exists": true
+    },
+    {
       "egg": "categories\\web-hosting\\nginx",
       "image": "nginx:alpine",
+      "exists": true
+    },
+    {
+      "egg": "categories\\web-hosting\\wordpress",
+      "image": "wordpress:php8.3-fpm-alpine",
       "exists": true
     }
   ],
   "passed": [
+    {
+      "egg": "categories\\databases\\clickhouse",
+      "image": "clickhouse/clickhouse-server:24.4"
+    },
+    {
+      "egg": "categories\\databases\\couchdb",
+      "image": "couchdb:3.4"
+    },
+    {
+      "egg": "categories\\databases\\elasticsearch",
+      "image": "elasticsearch:8.13.0"
+    },
+    {
+      "egg": "categories\\databases\\influxdb",
+      "image": "influxdb:2.7"
+    },
+    {
+      "egg": "categories\\databases\\mariadb",
+      "image": "mariadb:11.4"
+    },
+    {
+      "egg": "categories\\databases\\mongodb",
+      "image": "mongo:7.0"
+    },
+    {
+      "egg": "categories\\databases\\mysql",
+      "image": "mysql:8.0"
+    },
+    {
+      "egg": "categories\\databases\\postgresql",
+      "image": "postgres:16-alpine"
+    },
+    {
+      "egg": "categories\\databases\\redis",
+      "image": "redis:7-alpine"
+    },
+    {
+      "egg": "categories\\databases\\sqlite",
+      "image": "alpine:latest"
+    },
     {
       "egg": "categories\\discord-bots\\discord.py",
       "image": "python:3.11-slim"
@@ -94,6 +249,46 @@
     {
       "egg": "categories\\discord-bots\\discordjs",
       "image": "node:20-slim"
+    },
+    {
+      "egg": "categories\\game-servers\\7dtd",
+      "image": "didstopia/7dtd-server:latest"
+    },
+    {
+      "egg": "categories\\game-servers\\ark",
+      "image": "hermsi/ark-server:latest"
+    },
+    {
+      "egg": "categories\\game-servers\\cs2",
+      "image": "cm2network/cs2:latest"
+    },
+    {
+      "egg": "categories\\game-servers\\factorio",
+      "image": "factoriotools/factorio:latest"
+    },
+    {
+      "egg": "categories\\game-servers\\minecraft-bungeecord",
+      "image": "itzg/minecraft-server:latest"
+    },
+    {
+      "egg": "categories\\game-servers\\palworld",
+      "image": "thijsvanloef/palworld-server-docker:latest"
+    },
+    {
+      "egg": "categories\\game-servers\\rust",
+      "image": "didstopia/rust-server:latest"
+    },
+    {
+      "egg": "categories\\game-servers\\satisfactory",
+      "image": "wolveix/satisfactory-server:latest"
+    },
+    {
+      "egg": "categories\\game-servers\\terraria",
+      "image": "beardedio/terraria:latest"
+    },
+    {
+      "egg": "categories\\game-servers\\valheim",
+      "image": "lloesche/valheim-server:latest"
     },
     {
       "egg": "categories\\languages\\java-11",
@@ -152,8 +347,20 @@
       "image": "httpd:alpine"
     },
     {
+      "egg": "categories\\web-hosting\\laravel",
+      "image": "php:8.3-fpm-alpine"
+    },
+    {
+      "egg": "categories\\web-hosting\\nextjs",
+      "image": "node:22-alpine"
+    },
+    {
       "egg": "categories\\web-hosting\\nginx",
       "image": "nginx:alpine"
+    },
+    {
+      "egg": "categories\\web-hosting\\wordpress",
+      "image": "wordpress:php8.3-fpm-alpine"
     }
   ],
   "failed": [],

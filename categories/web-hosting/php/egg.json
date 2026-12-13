@@ -1,0 +1,55 @@
+{
+  "name": "PHP Web Server",
+  "description": "PHP-FPM web server for dynamic PHP applications. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "php:8.3-fpm-alpine"
+  ],
+  "startup": "php-fpm -F",
+  "environment": {
+    "DOCUMENT_ROOT": {
+      "description": "Web root directory inside container",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "public"
+    },
+    "PHP_MEMORY_LIMIT": {
+      "description": "Maximum memory PHP can use",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "256M"
+    },
+    "PHP_MAX_EXECUTION_TIME": {
+      "description": "Maximum script execution time in seconds",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "30"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\nmkdir -p public\nif [ ! -f public/index.php ]; then echo '<?php phpinfo(); ?>' > public/index.php; fi",
+      "container": "php:8.3-fpm-alpine",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nphp-fpm -F",
+      "container": "php:8.3-fpm-alpine",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/var/www/html",
+      "description": "Web Content Directory"
+    }
+  ],
+  "ports": [
+    {
+      "port": 9000,
+      "protocol": "tcp",
+      "description": "PHP-FPM Port"
+    }
+  ]
+}

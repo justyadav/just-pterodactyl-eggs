@@ -1,0 +1,78 @@
+{
+  "name": "Satisfactory Dedicated Server",
+  "description": "Satisfactory factory building game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "wolveix/satisfactory-server:latest"
+  ],
+  "startup": "/home/steam/server/FactoryServer.sh -log -Port={{GAME_PORT}} -QueryPort={{QUERY_PORT}} -BeaconPort={{BEACON_PORT}} -MultiHome=0.0.0.0",
+  "environment": {
+    "GAME_PORT": {
+      "description": "Game port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "7777"
+    },
+    "QUERY_PORT": {
+      "description": "Query port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "7777"
+    },
+    "BEACON_PORT": {
+      "description": "Beacon port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "15777"
+    },
+    "SERVER_NAME": {
+      "description": "Server name",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "Satisfactory Server"
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Admin password",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "adminpass"
+    },
+    "FACTORY_TICK_RATE": {
+      "description": "Factory tick rate (default 30)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "30"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Satisfactory server installation complete.'",
+      "container": "wolveix/satisfactory-server:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nsed -i \"s/^ServerName=.*/ServerName=${SERVER_NAME}/\" /home/steam/server/FactoryGame/Saved/Config/LinuxServer/Game.ini\nsed -i \"s/^AdminPassword=.*/AdminPassword=${ADMIN_PASSWORD}/\" /home/steam/server/FactoryGame/Saved/Config/LinuxServer/Game.ini\nexec /home/steam/server/FactoryServer.sh -log -Port=${GAME_PORT} -QueryPort=${QUERY_PORT} -BeaconPort=${BEACON_PORT} -MultiHome=0.0.0.0",
+      "container": "wolveix/satisfactory-server:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/home/steam/server/FactoryGame/Saved",
+      "description": "Satisfactory Server Data"
+    }
+  ],
+  "ports": [
+    {
+      "port": 7777,
+      "protocol": "udp",
+      "description": "Satisfactory Game/Query Port"
+    },
+    {
+      "port": 15777,
+      "protocol": "udp",
+      "description": "Satisfactory Beacon Port"
+    }
+  ]
+}

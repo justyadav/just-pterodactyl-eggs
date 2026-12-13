@@ -1,0 +1,85 @@
+{
+  "name": "Palworld Dedicated Server",
+  "description": "Palworld monster-catching survival game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "thijsvanloef/palworld-server-docker:latest"
+  ],
+  "startup": "/home/steam/steamcmd/palworld/PalServer.sh -port={{SERVER_PORT}} -players={{MAX_PLAYERS}} -servername=\"{{SERVER_NAME}}\" -password=\"{{SERVER_PASSWORD}}\" -adminpassword=\"{{ADMIN_PASSWORD}}\" -public={{PUBLIC}} -serverdescription=\"{{SERVER_DESCRIPTION}}\" -region=\"{{REGION}}\"",
+  "environment": {
+    "SERVER_NAME": {
+      "description": "Server name",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "Palworld Server"
+    },
+    "SERVER_DESCRIPTION": {
+      "description": "Server description",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "Palworld Server by Ultimate Pterodactyl Eggs"
+    },
+    "SERVER_PASSWORD": {
+      "description": "Server password (empty for none)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "ADMIN_PASSWORD": {
+      "description": "Admin password",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "adminpass"
+    },
+    "PUBLIC": {
+      "description": "Public server (true/false)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "true"
+    },
+    "MAX_PLAYERS": {
+      "description": "Maximum players",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "32"
+    },
+    "SERVER_PORT": {
+      "description": "Game port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "8211"
+    },
+    "REGION": {
+      "description": "Server region",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Palworld server installation complete.'",
+      "container": "thijsvanloef/palworld-server-docker:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec /home/steam/steamcmd/palworld/PalServer.sh -port=${SERVER_PORT} -players=${MAX_PLAYERS} -servername=\"${SERVER_NAME}\" -password=\"${SERVER_PASSWORD}\" -adminpassword=\"${ADMIN_PASSWORD}\" -public=${PUBLIC} -serverdescription=\"${SERVER_DESCRIPTION}\" -region=\"${REGION}\"",
+      "container": "thijsvanloef/palworld-server-docker:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/home/steam/steamcmd/palworld/Pal/Saved",
+      "description": "Palworld Server Data"
+    }
+  ],
+  "ports": [
+    {
+      "port": 8211,
+      "protocol": "udp",
+      "description": "Palworld Game Port"
+    }
+  ]
+}

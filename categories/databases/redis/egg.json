@@ -1,0 +1,43 @@
+{
+  "name": "Redis In-Memory Store",
+  "description": "Redis in-memory data structure store. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "redis:7-alpine"
+  ],
+  "startup": "redis-server",
+  "environment": {
+    "REDIS_PASSWORD": {
+      "description": "Redis password (optional)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Redis initialization complete.'",
+      "container": "redis:7-alpine",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nif [ -n \"$REDIS_PASSWORD\" ]; then exec redis-server --requirepass \"$REDIS_PASSWORD\"; else exec redis-server; fi",
+      "container": "redis:7-alpine",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/data",
+      "description": "Redis Data Directory"
+    }
+  ],
+  "ports": [
+    {
+      "port": 6379,
+      "protocol": "tcp",
+      "description": "Redis Port"
+    }
+  ]
+}

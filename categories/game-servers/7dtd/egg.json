@@ -1,0 +1,121 @@
+{
+  "name": "7 Days to Die Server",
+  "description": "7 Days to Die zombie survival game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "didstopia/7dtd-server:latest"
+  ],
+  "startup": "/home/steam/7dtd/startserver.sh -configfile=/config/serverconfig.xml",
+  "environment": {
+    "SERVER_NAME": {
+      "description": "Server name",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "7 Days to Die Server"
+    },
+    "SERVER_PASSWORD": {
+      "description": "Server password (empty for none)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "MAX_PLAYERS": {
+      "description": "Maximum players",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "8"
+    },
+    "GAME_PORT": {
+      "description": "Game port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "26900"
+    },
+    "TELNET_PORT": {
+      "description": "Telnet port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "8081"
+    },
+    "TELNET_PASSWORD": {
+      "description": "Telnet password",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "telnetpass"
+    },
+    "GAME_WORLD": {
+      "description": "Game world (Navezgane, RWG)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "RWG"
+    },
+    "GAME_DIFFICULTY": {
+      "description": "Difficulty (0-5)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "2"
+    },
+    "CONTROL_PANEL_ENABLED": {
+      "description": "Enable web control panel",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "true"
+    },
+    "CONTROL_PANEL_PORT": {
+      "description": "Control panel port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "8080"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho '7 Days to Die server installation complete.'",
+      "container": "didstopia/7dtd-server:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\ncat > /config/serverconfig.xml << EOF\n<ServerSettings>\n  <property name=\"ServerName\" value=\"${SERVER_NAME}\" />\n  <property name=\"ServerPassword\" value=\"${SERVER_PASSWORD}\" />\n  <property name=\"ServerMaxPlayerCount\" value=\"${MAX_PLAYERS}\" />\n  <property name=\"ServerPort\" value=\"${GAME_PORT}\" />\n  <property name=\"TelnetPort\" value=\"${TELNET_PORT}\" />\n  <property name=\"TelnetPassword\" value=\"${TELNET_PASSWORD}\" />\n  <property name=\"GameWorld\" value=\"${GAME_WORLD}\" />\n  <property name=\"GameDifficulty\" value=\"${GAME_DIFFICULTY}\" />\n  <property name=\"ControlPanelEnabled\" value=\"${CONTROL_PANEL_ENABLED}\" />\n  <property name=\"ControlPanelPort\" value=\"${CONTROL_PANEL_PORT}\" />\n  <property name=\"ControlPanelPassword\" value=\"${TELNET_PASSWORD}\" />\n</ServerSettings>\nEOF\nexec /home/steam/7dtd/startserver.sh -configfile=/config/serverconfig.xml",
+      "container": "didstopia/7dtd-server:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/home/steam/7dtd/saves",
+      "description": "7 Days to Die Saves"
+    },
+    {
+      "mount_path": "/config",
+      "description": "7 Days to Die Config"
+    }
+  ],
+  "ports": [
+    {
+      "port": 26900,
+      "protocol": "udp",
+      "description": "7 Days to Die Game Port"
+    },
+    {
+      "port": 26901,
+      "protocol": "udp",
+      "description": "7 Days to Die Game Port +1"
+    },
+    {
+      "port": 26902,
+      "protocol": "udp",
+      "description": "7 Days to Die Game Port +2"
+    },
+    {
+      "port": 8081,
+      "protocol": "tcp",
+      "description": "Telnet Port"
+    },
+    {
+      "port": 8080,
+      "protocol": "tcp",
+      "description": "Web Control Panel"
+    }
+  ]
+}

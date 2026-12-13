@@ -1,0 +1,97 @@
+{
+  "name": "Factorio Server",
+  "description": "Factorio factory automation game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "factoriotools/factorio:latest"
+  ],
+  "startup": "/opt/factorio/bin/x64/factorio --start-server-load-latest --server-settings /data/server-settings.json --server-banlist /data/server-banlist.json --server-whitelist /data/server-whitelist.json --server-adminlist /data/server-adminlist.json --port {{PORT}}",
+  "environment": {
+    "PORT": {
+      "description": "Game port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "34197"
+    },
+    "SERVER_NAME": {
+      "description": "Server name",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "Factorio Server"
+    },
+    "SERVER_DESCRIPTION": {
+      "description": "Server description",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "Factorio Server by Ultimate Pterodactyl Eggs"
+    },
+    "MAX_PLAYERS": {
+      "description": "Maximum players",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "65535"
+    },
+    "VISIBILITY": {
+      "description": "Visibility (public, lan, hidden)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "public"
+    },
+    "GAME_PASSWORD": {
+      "description": "Game password (empty for none)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "REQUIRE_USER_VERIFICATION": {
+      "description": "Require user verification",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "true"
+    },
+    "ALLOW_COMMANDS": {
+      "description": "Allow console commands",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "admins-only"
+    },
+    "AUTOSAVE_INTERVAL": {
+      "description": "Autosave interval (minutes)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "5"
+    },
+    "AUTOSAVE_SLOTS": {
+      "description": "Autosave slots",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "3"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Factorio server installation complete.'",
+      "container": "factoriotools/factorio:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\ncat > /data/server-settings.json << EOF\n{\n  \"name\": \"${SERVER_NAME}\",\n  \"description\": \"${SERVER_DESCRIPTION}\",\n  \"max_players\": ${MAX_PLAYERS},\n  \"visibility\": \"${VISIBILITY}\",\n  \"game_password\": \"${GAME_PASSWORD}\",\n  \"require_user_verification\": ${REQUIRE_USER_VERIFICATION},\n  \"allow_commands\": \"${ALLOW_COMMANDS}\",\n  \"autosave_interval\": ${AUTOSAVE_INTERVAL},\n  \"autosave_slots\": ${AUTOSAVE_SLOTS}\n}\nEOF\nexec /opt/factorio/bin/x64/factorio --start-server-load-latest --server-settings /data/server-settings.json --server-banlist /data/server-banlist.json --server-whitelist /data/server-whitelist.json --server-adminlist /data/server-adminlist.json --port ${PORT}",
+      "container": "factoriotools/factorio:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/data",
+      "description": "Factorio Server Data"
+    }
+  ],
+  "ports": [
+    {
+      "port": 34197,
+      "protocol": "udp",
+      "description": "Factorio Game Port"
+    }
+  ]
+}

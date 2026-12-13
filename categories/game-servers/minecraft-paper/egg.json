@@ -1,0 +1,91 @@
+{
+  "name": "Minecraft Paper Server",
+  "description": "High-performance Minecraft Paper server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "itzg/minecraft-server:latest"
+  ],
+  "startup": "java -Xms{{SERVER_MEMORY}} -Xmx{{SERVER_MEMORY}} -jar paper.jar",
+  "environment": {
+    "VERSION": {
+      "description": "Minecraft version (e.g., 1.20.4, latest, snapshot)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "latest"
+    },
+    "TYPE": {
+      "description": "Server type",
+      "user_viewable": true,
+      "user_editable": false,
+      "value": "PAPER"
+    },
+    "SERVER_MEMORY": {
+      "description": "Memory allocation (e.g., 2G, 4G)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "2G"
+    },
+    "EULA": {
+      "description": "Accept Minecraft EULA",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "TRUE"
+    },
+    "DIFFICULTY": {
+      "description": "Server difficulty",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "easy"
+    },
+    "GAMEMODE": {
+      "description": "Default gamemode",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "survival"
+    },
+    "MOTD": {
+      "description": "Message of the day",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "Paper Server by Ultimate Pterodactyl Eggs"
+    },
+    "ONLINE_MODE": {
+      "description": "Enable online mode (authentication)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "TRUE"
+    },
+    "MAX_PLAYERS": {
+      "description": "Maximum players",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "20"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Paper server installation complete.'",
+      "container": "itzg/minecraft-server:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec java -Xms${SERVER_MEMORY} -Xmx${SERVER_MEMORY} -jar /data/paper.jar",
+      "container": "itzg/minecraft-server:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/data",
+      "description": "Minecraft Server Data"
+    }
+  ],
+  "ports": [
+    {
+      "port": 25565,
+      "protocol": "tcp",
+      "description": "Minecraft Server Port"
+    }
+  ]
+}

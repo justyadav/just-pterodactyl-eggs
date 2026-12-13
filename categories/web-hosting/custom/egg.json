@@ -1,0 +1,43 @@
+{
+  "name": "Custom Web Environment",
+  "description": "Generic custom web server environment. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "alpine:latest"
+  ],
+  "startup": "sh",
+  "environment": {
+    "STARTUP_COMMAND": {
+      "description": "Custom startup command",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "echo 'Custom app started'"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Custom installation initialized.'",
+      "container": "alpine:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nsh -c \"$STARTUP_COMMAND\"",
+      "container": "alpine:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/app",
+      "description": "Application root"
+    }
+  ],
+  "ports": [
+    {
+      "port": 8080,
+      "protocol": "tcp",
+      "description": "Custom Port"
+    }
+  ]
+}

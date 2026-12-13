@@ -1,0 +1,61 @@
+{
+  "name": "MySQL Database",
+  "description": "MySQL open-source relational database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "mysql:8.0"
+  ],
+  "startup": "mysqld",
+  "environment": {
+    "MYSQL_DATABASE": {
+      "description": "Default database name",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "mysql"
+    },
+    "MYSQL_USER": {
+      "description": "Default user username",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "user"
+    },
+    "MYSQL_PASSWORD": {
+      "description": "Default user password",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "changeme"
+    },
+    "MYSQL_ROOT_PASSWORD": {
+      "description": "Root user password",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "changeme"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'MySQL initialization complete.'",
+      "container": "mysql:8.0",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec mysqld",
+      "container": "mysql:8.0",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/var/lib/mysql",
+      "description": "MySQL Data Directory"
+    }
+  ],
+  "ports": [
+    {
+      "port": 3306,
+      "protocol": "tcp",
+      "description": "MySQL Port"
+    }
+  ]
+}

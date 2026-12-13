@@ -1,0 +1,95 @@
+{
+  "name": "Grafana",
+  "description": "Open-source analytics & monitoring visualization platform. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "grafana/grafana:latest"
+  ],
+  "startup": "/run.sh",
+  "environment": {
+    "GF_SERVER_HTTP_PORT": {
+      "description": "HTTP port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "3000"
+    },
+    "GF_SECURITY_ADMIN_USER": {
+      "description": "Admin username",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "admin"
+    },
+    "GF_SECURITY_ADMIN_PASSWORD": {
+      "description": "Admin password",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "admin"
+    },
+    "GF_INSTALL_PLUGINS": {
+      "description": "Comma-separated list of plugins to install (e.g., grafana-piechart-panel)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "GF_DATABASE_TYPE": {
+      "description": "Database type (sqlite3, mysql, postgres)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "sqlite3"
+    },
+    "GF_DATABASE_HOST": {
+      "description": "Database host (for MySQL/PostgreSQL)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "GF_DATABASE_NAME": {
+      "description": "Database name (for MySQL/PostgreSQL)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "GF_DATABASE_USER": {
+      "description": "Database user (for MySQL/PostgreSQL)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "GF_DATABASE_PASSWORD": {
+      "description": "Database password (for MySQL/PostgreSQL)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Grafana installation complete.'",
+      "container": "grafana/grafana:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec /run.sh",
+      "container": "grafana/grafana:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/var/lib/grafana",
+      "description": "Grafana Data (DB, plugins, dashboards)"
+    },
+    {
+      "mount_path": "/etc/grafana/provisioning",
+      "description": "Grafana Provisioning Config"
+    }
+  ],
+  "ports": [
+    {
+      "port": 3000,
+      "protocol": "tcp",
+      "description": "Grafana Web UI"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "name": "Gitea",
+  "description": "Lightweight self-hosted Git service. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "gitea/gitea:latest"
+  ],
+  "startup": "/usr/bin/entrypoint",
+  "environment": {
+    "USER_UID": {
+      "description": "User UID",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "1000"
+    },
+    "USER_GID": {
+      "description": "User GID",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "1000"
+    },
+    "GITEA__database__DB_TYPE": {
+      "description": "Database type (sqlite3, mysql, postgres, mssql, tidb)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "sqlite3"
+    },
+    "GITEA__database__HOST": {
+      "description": "Database host (for MySQL/PostgreSQL)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "GITEA__database__NAME": {
+      "description": "Database name (for MySQL/PostgreSQL)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "GITEA__database__USER": {
+      "description": "Database user (for MySQL/PostgreSQL)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "GITEA__database__PASSWD": {
+      "description": "Database password (for MySQL/PostgreSQL)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "GITEA__server__DOMAIN": {
+      "description": "Domain for the instance",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "localhost"
+    },
+    "GITEA__server__SSH_PORT": {
+      "description": "SSH port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "22"
+    },
+    "GITEA__server__HTTP_PORT": {
+      "description": "HTTP port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "3000"
+    },
+    "GITEA__server__ROOT_URL": {
+      "description": "Root URL (e.g., https://git.example.com/)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "GITEA__security__INSTALL_LOCK": {
+      "description": "Lock installation (true/false)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "false"
+    },
+    "GITEA__security__SECRET_KEY": {
+      "description": "Secret key (generate with: openssl rand -base64 32)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Gitea installation complete.'",
+      "container": "gitea/gitea:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec /usr/bin/entrypoint",
+      "container": "gitea/gitea:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/data",
+      "description": "Gitea Data (DB, repos, attachments, avatars)"
+    },
+    {
+      "mount_path": "/etc/gitea",
+      "description": "Gitea Config"
+    }
+  ],
+  "ports": [
+    {
+      "port": 3000,
+      "protocol": "tcp",
+      "description": "Gitea Web UI"
+    },
+    {
+      "port": 22,
+      "protocol": "tcp",
+      "description": "Gitea SSH"
+    }
+  ]
+}

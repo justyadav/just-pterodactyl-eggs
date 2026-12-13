@@ -1,0 +1,82 @@
+{
+  "name": "MinIO",
+  "description": "High-performance S3-compatible object storage. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "pgsty/silo:latest"
+  ],
+  "startup": "server /data --console-address \":9001\"",
+  "environment": {
+    "MINIO_ROOT_USER": {
+      "description": "Root user (access key)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "minioadmin"
+    },
+    "MINIO_ROOT_PASSWORD": {
+      "description": "Root password (secret key)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "minioadmin"
+    },
+    "MINIO_SERVER_URL": {
+      "description": "Server URL (e.g., https://minio.example.com)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "MINIO_BROWSER": {
+      "description": "Enable web console (on/off)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "on"
+    },
+    "MINIO_API_PORT": {
+      "description": "API (S3) port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "9000"
+    },
+    "MINIO_CONSOLE_PORT": {
+      "description": "Console port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "9001"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'MinIO installation complete.'",
+      "container": "minio/minio:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec minio server /data --console-address \":${MINIO_CONSOLE_PORT}\" --address \":${MINIO_API_PORT}\"",
+      "container": "minio/minio:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/data",
+      "description": "MinIO Data (buckets, objects)"
+    },
+    {
+      "mount_path": "/root/.minio",
+      "description": "MinIO Config"
+    }
+  ],
+  "ports": [
+    {
+      "port": 9000,
+      "protocol": "tcp",
+      "description": "MinIO S3 API"
+    },
+    {
+      "port": 9001,
+      "protocol": "tcp",
+      "description": "MinIO Web Console"
+    }
+  ]
+}

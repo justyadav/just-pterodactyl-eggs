@@ -1,0 +1,83 @@
+{
+  "name": "File Browser",
+  "description": "Web-based file manager. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "filebrowser/filebrowser:latest"
+  ],
+  "startup": "--database /database/filebrowser.db --root /srv --address 0.0.0.0 --port 8080",
+  "environment": {
+    "FB_DATABASE": {
+      "description": "Database path",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "/database/filebrowser.db"
+    },
+    "FB_ROOT": {
+      "description": "Root directory to serve",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "/srv"
+    },
+    "FB_ADDRESS": {
+      "description": "Bind address",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "0.0.0.0"
+    },
+    "FB_PORT": {
+      "description": "HTTP port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "8080"
+    },
+    "FB_BASE_URL": {
+      "description": "Base URL (for reverse proxy subpath)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "FB_LOG": {
+      "description": "Log output (stdout, stderr, or file path)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "stdout"
+    },
+    "FB_NO_AUTH": {
+      "description": "Disable authentication (true/false)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "false"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'File Browser installation complete.'",
+      "container": "filebrowser/filebrowser:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\n# Initialize database and create admin user if not exists\nif [ ! -f \"${FB_DATABASE}\" ]; then\n  filebrowser config init --database \"${FB_DATABASE}\"\n  filebrowser config set --database \"${FB_DATABASE}\" --root \"${FB_ROOT}\" --address \"${FB_ADDRESS}\" --port \"${FB_PORT}\" ${FB_BASE_URL:+--baseurl \"${FB_BASE_URL}\"}\n  if [ \"${FB_NO_AUTH}\" = \"false\" ]; then\n    filebrowser users add admin admin --perm.admin --database \"${FB_DATABASE}\"\n  fi\nfi\nexec filebrowser --database \"${FB_DATABASE}\" --root \"${FB_ROOT}\" --address \"${FB_ADDRESS}\" --port \"${FB_PORT}\" ${FB_BASE_URL:+--baseurl \"${FB_BASE_URL}\"} ${FB_LOG:+--log \"${FB_LOG}\"}",
+      "container": "filebrowser/filebrowser:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/srv",
+      "description": "File Browser Root (files to manage)"
+    },
+    {
+      "mount_path": "/database",
+      "description": "File Browser Database"
+    }
+  ],
+  "ports": [
+    {
+      "port": 8080,
+      "protocol": "tcp",
+      "description": "File Browser Web UI"
+    }
+  ]
+}

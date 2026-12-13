@@ -1,0 +1,93 @@
+{
+  "name": "GitLab Runner",
+  "description": "GitLab CI/CD Runner for executing jobs. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "gitlab/gitlab-runner:latest"
+  ],
+  "startup": "run --user=gitlab-runner --working-directory=/home/gitlab-runner",
+  "environment": {
+    "REGISTRATION_TOKEN": {
+      "description": "GitLab Runner registration token (from GitLab Admin > Runners)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "REGISTER_URL": {
+      "description": "GitLab instance URL (e.g., https://gitlab.com/)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "https://gitlab.com/"
+    },
+    "RUNNER_NAME": {
+      "description": "Runner name/description",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "pterodactyl-runner"
+    },
+    "RUNNER_EXECUTOR": {
+      "description": "Executor type (docker, shell, kubernetes, virtualbox, parallels, ssh, docker+machine, custom)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "docker"
+    },
+    "RUNNER_TAGS": {
+      "description": "Runner tags (comma-separated)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "pterodactyl,docker"
+    },
+    "RUNNER_LIMIT": {
+      "description": "Maximum concurrent jobs",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "1"
+    },
+    "DOCKER_IMAGE": {
+      "description": "Default Docker image for jobs",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "alpine:latest"
+    },
+    "DOCKER_PRIVILEGED": {
+      "description": "Run containers in privileged mode (true/false)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "false"
+    },
+    "DOCKER_PULL_POLICY": {
+      "description": "Docker pull policy (always, if-not-present, never)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "if-not-present"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'GitLab Runner installation complete.'",
+      "container": "gitlab/gitlab-runner:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nif [ ! -f /etc/gitlab-runner/config.toml ]; then\n  gitlab-runner register --non-interactive \\\n    --url \"${REGISTER_URL}\" \\\n    --registration-token \"${REGISTRATION_TOKEN}\" \\\n    --name \"${RUNNER_NAME}\" \\\n    --executor \"${RUNNER_EXECUTOR}\" \\\n    --tag-list \"${RUNNER_TAGS}\" \\\n    --limit \"${RUNNER_LIMIT}\" \\\n    --docker-image \"${DOCKER_IMAGE}\" \\\n    --docker-privileged \"${DOCKER_PRIVILEGED}\" \\\n    --docker-pull-policy \"${DOCKER_PULL_POLICY}\"\nfi\nexec gitlab-runner run --user=gitlab-runner --working-directory=/home/gitlab-runner",
+      "container": "gitlab/gitlab-runner:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/etc/gitlab-runner",
+      "description": "GitLab Runner Config"
+    },
+    {
+      "mount_path": "/home/gitlab-runner",
+      "description": "GitLab Runner Working Directory"
+    },
+    {
+      "mount_path": "/var/run/docker.sock",
+      "description": "Docker Socket (for Docker executor)"
+    }
+  ],
+  "ports": []
+}

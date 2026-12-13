@@ -176,6 +176,51 @@
       "exists": true
     },
     {
+      "egg": "categories\\utility-monitoring\\filebrowser",
+      "image": "filebrowser/filebrowser:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\utility-monitoring\\gitea",
+      "image": "gitea/gitea:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\utility-monitoring\\gitlab-runner",
+      "image": "gitlab/gitlab-runner:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\utility-monitoring\\grafana",
+      "image": "grafana/grafana:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\utility-monitoring\\minio",
+      "image": "pgsty/silo:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\utility-monitoring\\n8n",
+      "image": "n8nio/n8n:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\utility-monitoring\\prometheus",
+      "image": "prom/prometheus:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\utility-monitoring\\uptime-kuma",
+      "image": "louislam/uptime-kuma:latest",
+      "exists": true
+    },
+    {
+      "egg": "categories\\utility-monitoring\\vaultwarden",
+      "image": "vaultwarden/server:latest",
+      "exists": true
+    },
+    {
       "egg": "categories\\web-hosting\\apache",
       "image": "httpd:alpine",
       "exists": true
@@ -341,6 +386,42 @@
     {
       "egg": "categories\\languages\\python-3.9",
       "image": "python:3.9-slim"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\filebrowser",
+      "image": "filebrowser/filebrowser:latest"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\gitea",
+      "image": "gitea/gitea:latest"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\gitlab-runner",
+      "image": "gitlab/gitlab-runner:latest"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\grafana",
+      "image": "grafana/grafana:latest"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\minio",
+      "image": "pgsty/silo:latest"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\n8n",
+      "image": "n8nio/n8n:latest"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\prometheus",
+      "image": "prom/prometheus:latest"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\uptime-kuma",
+      "image": "louislam/uptime-kuma:latest"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\vaultwarden",
+      "image": "vaultwarden/server:latest"
     },
     {
       "egg": "categories\\web-hosting\\apache",

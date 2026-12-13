@@ -1,0 +1,91 @@
+{
+  "name": "Vaultwarden",
+  "description": "Unofficial Bitwarden compatible server written in Rust. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "vaultwarden/server:latest"
+  ],
+  "startup": "vaultwarden",
+  "environment": {
+    "SIGNUPS_ALLOWED": {
+      "description": "Allow new user signups (true/false)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "true"
+    },
+    "INVITATIONS_ALLOWED": {
+      "description": "Allow invited users to register (true/false)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "true"
+    },
+    "DOMAIN": {
+      "description": "Domain for the instance (required for WebSocket, email, etc.)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "ROCKET_PORT": {
+      "description": "HTTP port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "8000"
+    },
+    "ROCKET_ADDRESS": {
+      "description": "Bind address",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "0.0.0.0"
+    },
+    "DATABASE_URL": {
+      "description": "Database connection string (sqlite, mysql, postgresql)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "sqlite:///data/db.sqlite3"
+    },
+    "ADMIN_TOKEN": {
+      "description": "Admin panel token (generate with: openssl rand -base64 48)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "DISABLE_ADMIN_TOKEN": {
+      "description": "Disable admin panel (true/false)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "false"
+    },
+    "LOG_LEVEL": {
+      "description": "Log level (trace, debug, info, warn, error)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "info"
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'Vaultwarden installation complete.'",
+      "container": "vaultwarden/server:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec vaultwarden",
+      "container": "vaultwarden/server:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/data",
+      "description": "Vaultwarden Data (SQLite DB, attachments, sends)"
+    }
+  ],
+  "ports": [
+    {
+      "port": 8000,
+      "protocol": "tcp",
+      "description": "Vaultwarden Web UI & API"
+    }
+  ]
+}

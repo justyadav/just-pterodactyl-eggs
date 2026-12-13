@@ -1,0 +1,133 @@
+{
+  "name": "n8n",
+  "description": "Workflow automation tool (self-hosted). Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "author": "YADUVANSHI1816_",
+  "version": "1.0.0",
+  "docker_images": [
+    "n8nio/n8n:latest"
+  ],
+  "startup": "n8n start",
+  "environment": {
+    "N8N_HOST": {
+      "description": "Host domain (e.g., n8n.example.com)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "localhost"
+    },
+    "N8N_PORT": {
+      "description": "HTTP port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "5678"
+    },
+    "N8N_PROTOCOL": {
+      "description": "Protocol (http/https)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "http"
+    },
+    "WEBHOOK_URL": {
+      "description": "Webhook URL (e.g., https://n8n.example.com/)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "N8N_BASIC_AUTH_ACTIVE": {
+      "description": "Enable basic auth (true/false)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "false"
+    },
+    "N8N_BASIC_AUTH_USER": {
+      "description": "Basic auth username",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "N8N_BASIC_AUTH_PASSWORD": {
+      "description": "Basic auth password",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "DB_TYPE": {
+      "description": "Database type (sqlite, postgres, mysql)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "sqlite"
+    },
+    "DB_SQLITE_DATABASE": {
+      "description": "SQLite database path",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "/home/node/.n8n/database.sqlite"
+    },
+    "DB_POSTGRESDB_HOST": {
+      "description": "PostgreSQL host",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "DB_POSTGRESDB_PORT": {
+      "description": "PostgreSQL port",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "5432"
+    },
+    "DB_POSTGRESDB_DATABASE": {
+      "description": "PostgreSQL database",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "DB_POSTGRESDB_USER": {
+      "description": "PostgreSQL user",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "DB_POSTGRESDB_PASSWORD": {
+      "description": "PostgreSQL password",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    },
+    "EXECUTIONS_MODE": {
+      "description": "Execution mode (regular, queue)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": "regular"
+    },
+    "QUEUE_BULL_REDIS_HOST": {
+      "description": "Redis host (for queue mode)",
+      "user_viewable": true,
+      "user_editable": true,
+      "value": ""
+    }
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho 'n8n installation complete.'",
+      "container": "n8nio/n8n:latest",
+      "entrypoint": "sh"
+    },
+    "entry": {
+      "script": "#!/bin/sh\nexec n8n start",
+      "container": "n8nio/n8n:latest",
+      "entrypoint": "sh"
+    }
+  },
+  "mounts": [
+    {
+      "mount_path": "/home/node/.n8n",
+      "description": "n8n Data (DB, config, workflows, credentials)"
+    }
+  ],
+  "ports": [
+    {
+      "port": 5678,
+      "protocol": "tcp",
+      "description": "n8n Web UI"
+    }
+  ]
+}

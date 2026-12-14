@@ -13,7 +13,7 @@
   ],
   "file_denylist": [],
   "docker_images": {
-    "itzg/minecraft-server:latest": "itzg/minecraft-server:latest"
+    "Minecraft Server": "itzg/minecraft-server:latest"
   },
   "startup": "java -Xms128M -XX:MaxRAMPercentage=95.0 -Dterminal.jline=false -Dterminal.ansi=true -jar {{SERVER_JARFILE}}",
   "config": {

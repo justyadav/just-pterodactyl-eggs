@@ -9,8 +9,8 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "python:3.11-slim": "python:3.11-slim",
-    "node:20-slim": "node:20-slim"
+    "Python": "python:3.11-slim",
+    "Node": "node:20-slim"
   },
   "startup": "if [ -f \"requirements.txt\" ]; then python3 {{MAIN_FILE}}; else node {{MAIN_FILE}}; fi",
   "config": {

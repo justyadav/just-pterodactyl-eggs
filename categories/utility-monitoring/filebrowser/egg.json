@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "filebrowser/filebrowser:latest": "filebrowser/filebrowser:latest"
+    "Filebrowser": "filebrowser/filebrowser:latest"
   },
   "startup": "--database /database/filebrowser.db --root /srv --address 0.0.0.0 --port 8080",
   "config": {

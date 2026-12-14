@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "didstopia/7dtd-server:latest": "didstopia/7dtd-server:latest"
+    "7dtd-server": "didstopia/7dtd-server:latest"
   },
   "startup": "/home/steam/7dtd/startserver.sh -configfile=/config/serverconfig.xml",
   "config": {

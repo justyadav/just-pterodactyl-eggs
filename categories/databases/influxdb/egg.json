@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "influxdb:2.7": "influxdb:2.7"
+    "Influxdb": "influxdb:2.7"
   },
   "startup": "influxd",
   "config": {

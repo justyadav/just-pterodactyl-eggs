@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "elasticsearch:8.13.0": "elasticsearch:8.13.0"
+    "Elasticsearch": "elasticsearch:8.13.0"
   },
   "startup": "/usr/local/bin/docker-entrypoint.sh elasticsearch",
   "config": {

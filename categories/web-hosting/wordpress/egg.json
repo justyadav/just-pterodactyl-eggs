@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "wordpress:php8.3-fpm-alpine": "wordpress:php8.3-fpm-alpine"
+    "Wordpress": "wordpress:php8.3-fpm-alpine"
   },
   "startup": "php-fpm",
   "config": {

@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "wolveix/satisfactory-server:latest": "wolveix/satisfactory-server:latest"
+    "Satisfactory-server": "wolveix/satisfactory-server:latest"
   },
   "startup": "/home/steam/server/FactoryServer.sh -log -Port={{GAME_PORT}} -QueryPort={{QUERY_PORT}} -BeaconPort={{BEACON_PORT}} -MultiHome=0.0.0.0",
   "config": {

@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "eclipse-temurin:21-jre-jammy": "eclipse-temurin:21-jre-jammy"
+    "Eclipse-temurin": "eclipse-temurin:21-jre-jammy"
   },
   "startup": "java -Xms{{SERVER_MEMORY}} -Xmx{{SERVER_MEMORY}} -jar {{JAR_FILE}}",
   "config": {

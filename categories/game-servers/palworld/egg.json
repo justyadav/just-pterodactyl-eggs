@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "thijsvanloef/palworld-server-docker:latest": "thijsvanloef/palworld-server-docker:latest"
+    "Palworld-server-docker": "thijsvanloef/palworld-server-docker:latest"
   },
   "startup": "/home/steam/steamcmd/palworld/PalServer.sh -port={{SERVER_PORT}} -players={{MAX_PLAYERS}} -servername=\"{{SERVER_NAME}}\" -password=\"{{SERVER_PASSWORD}}\" -adminpassword=\"{{ADMIN_PASSWORD}}\" -public={{PUBLIC}} -serverdescription=\"{{SERVER_DESCRIPTION}}\" -region=\"{{REGION}}\"",
   "config": {

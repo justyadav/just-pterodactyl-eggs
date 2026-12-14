@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "cm2network/cs2:latest": "cm2network/cs2:latest"
+    "Cs2": "cm2network/cs2:latest"
   },
   "startup": "./srcds_run -game cs2 -console -usercon +game_type 0 +game_mode 1 +map de_dust2 +maxplayers {{MAX_PLAYERS}} +hostname \"{{HOSTNAME}}\" +rcon_password \"{{RCON_PASSWORD}}\" +sv_password \"{{SERVER_PASSWORD}}\" -port {{SERVER_PORT}}",
   "config": {

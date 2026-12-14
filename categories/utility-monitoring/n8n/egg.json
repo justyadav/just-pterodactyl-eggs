@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "n8nio/n8n:latest": "n8nio/n8n:latest"
+    "N8n": "n8nio/n8n:latest"
   },
   "startup": "n8n start",
   "config": {

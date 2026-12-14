@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "node:18-slim": "node:18-slim"
+    "Node": "node:18-slim"
   },
   "startup": "node {{MAIN_FILE}}",
   "config": {

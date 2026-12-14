@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "louislam/uptime-kuma:latest": "louislam/uptime-kuma:latest"
+    "Uptime-kuma": "louislam/uptime-kuma:latest"
   },
   "startup": "node server/server.js",
   "config": {

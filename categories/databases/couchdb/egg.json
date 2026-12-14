@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "couchdb:3.4": "couchdb:3.4"
+    "Couchdb": "couchdb:3.4"
   },
   "startup": "couchdb",
   "config": {

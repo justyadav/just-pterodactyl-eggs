@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "node:22-alpine": "node:22-alpine"
+    "Node": "node:22-alpine"
   },
   "startup": "npm run start",
   "config": {

@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "beardedio/terraria:latest": "beardedio/terraria:latest"
+    "Terraria": "beardedio/terraria:latest"
   },
   "startup": "/usr/bin/terraria-server -config /config/serverconfig.txt",
   "config": {

@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "didstopia/rust-server:latest": "didstopia/rust-server:latest"
+    "Rust-server": "didstopia/rust-server:latest"
   },
   "startup": "/home/steam/rust_server -batchmode -nographics -server.ip 0.0.0.0 -server.port {{SERVER_PORT}} -rcon.ip 0.0.0.0 -rcon.port {{RCON_PORT}} -rcon.password \"{{RCON_PASSWORD}}\" -server.maxplayers {{MAX_PLAYERS}} -server.hostname \"{{HOSTNAME}}\" -server.identity \"{{IDENTITY}}\" -server.level \"{{LEVEL}}\" -server.seed {{SEED}} -server.worldsize {{WORLDSIZE}} -server.saveinterval {{SAVEINTERVAL}}",
   "config": {

@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "eclipse-temurin:17-jre": "eclipse-temurin:17-jre"
+    "Eclipse-temurin": "eclipse-temurin:17-jre"
   },
   "startup": "java -Xms{{SERVER_MEMORY}} -Xmx{{SERVER_MEMORY}} -jar {{JAR_FILE}}",
   "config": {

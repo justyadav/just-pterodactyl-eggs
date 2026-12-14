@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "php:8.3-fpm-alpine": "php:8.3-fpm-alpine"
+    "Php": "php:8.3-fpm-alpine"
   },
   "startup": "php artisan serve --host=0.0.0.0 --port=8000",
   "config": {

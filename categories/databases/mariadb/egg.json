@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "mariadb:11.4": "mariadb:11.4"
+    "Mariadb": "mariadb:11.4"
   },
   "startup": "mysqld",
   "config": {

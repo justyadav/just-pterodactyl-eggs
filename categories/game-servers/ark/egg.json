@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "hermsi/ark-server:latest": "hermsi/ark-server:latest"
+    "Ark-server": "hermsi/ark-server:latest"
   },
   "startup": "arkmanager start -noautoupdate",
   "config": {

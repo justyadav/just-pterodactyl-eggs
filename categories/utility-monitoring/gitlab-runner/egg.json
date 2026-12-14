@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "gitlab/gitlab-runner:latest": "gitlab/gitlab-runner:latest"
+    "Gitlab-runner": "gitlab/gitlab-runner:latest"
   },
   "startup": "run --user=gitlab-runner --working-directory=/home/gitlab-runner",
   "config": {

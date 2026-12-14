@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "mysql:8.0": "mysql:8.0"
+    "Mysql": "mysql:8.0"
   },
   "startup": "mysqld",
   "config": {

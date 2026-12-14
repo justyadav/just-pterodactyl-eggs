@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "prom/prometheus:latest": "prom/prometheus:latest"
+    "Prometheus": "prom/prometheus:latest"
   },
   "startup": "--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus --web.console.libraries=/usr/share/prometheus/console_libraries --web.console.templates=/usr/share/prometheus/consoles --web.enable-lifecycle --web.enable-admin-api",
   "config": {

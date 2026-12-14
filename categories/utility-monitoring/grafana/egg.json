@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "grafana/grafana:latest": "grafana/grafana:latest"
+    "Grafana": "grafana/grafana:latest"
   },
   "startup": "/run.sh",
   "config": {

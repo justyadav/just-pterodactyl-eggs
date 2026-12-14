@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "pgsty/silo:latest": "pgsty/silo:latest"
+    "Silo": "pgsty/silo:latest"
   },
   "startup": "server /data --console-address \":9001\"",
   "config": {

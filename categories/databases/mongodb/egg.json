@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "mongo:7.0": "mongo:7.0"
+    "Mongo": "mongo:7.0"
   },
   "startup": "mongod --bind_ip_all",
   "config": {

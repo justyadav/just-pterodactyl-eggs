@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "node:22-slim": "node:22-slim"
+    "Node": "node:22-slim"
   },
   "startup": "node {{MAIN_FILE}}",
   "config": {

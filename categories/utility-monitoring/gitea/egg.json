@@ -9,7 +9,7 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "gitea/gitea:latest": "gitea/gitea:latest"
+    "Gitea": "gitea/gitea:latest"
   },
   "startup": "/usr/bin/entrypoint",
   "config": {

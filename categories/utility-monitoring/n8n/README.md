@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running n8n workflow automation tool (`n8nio/n8n:lates
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - Visual workflow builder (no-code/low-code)
 - 400+ integrations (HTTP, databases, SaaS, etc.)

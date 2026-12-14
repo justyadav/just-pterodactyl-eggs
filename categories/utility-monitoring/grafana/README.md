@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running Grafana analytics & monitoring visualization p
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - Beautiful dashboards and visualizations
 - Supports 30+ data sources (Prometheus, InfluxDB, Loki, MySQL, PostgreSQL, etc.)

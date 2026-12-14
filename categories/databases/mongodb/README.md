@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running MongoDB NoSQL database (`mongo:7.0`).
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - MongoDB 7.0 NoSQL database
 - Persistent data storage

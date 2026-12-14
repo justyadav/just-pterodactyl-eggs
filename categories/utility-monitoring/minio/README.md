@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running MinIO high-performance S3-compatible object st
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - S3 API compatible (works with AWS SDK, boto3, s3cmd, etc.)
 - High performance (read/write > 100 Gbps)

@@ -6,11 +6,6 @@ Pterodactyl Panel egg for hosting Next.js applications using Node.js (`node:22-a
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - Optimized Node.js environment (`node:22-alpine`)
 - Supports Next.js Server-Side Rendering (SSR) and API routes

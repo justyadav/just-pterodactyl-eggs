@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running MariaDB relational database (`mariadb:11.4`).
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - MariaDB 11.4 relational database (MySQL-compatible)
 - Persistent data storage

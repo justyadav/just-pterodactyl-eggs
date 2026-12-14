@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running Prometheus monitoring and alerting toolkit (`p
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - Multi-dimensional data model with time series data
 - PromQL query language

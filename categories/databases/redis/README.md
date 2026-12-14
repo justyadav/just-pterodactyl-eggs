@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running Redis in-memory data store (`redis:7-alpine`).
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - Redis 7 in-memory data store
 - Optional password authentication

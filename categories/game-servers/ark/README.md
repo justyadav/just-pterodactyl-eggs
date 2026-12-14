@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running ARK: Survival Evolved dedicated server (`herms
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - ARK dedicated server (official Studio Wildcard build)
 - Multiple map support (TheIsland, TheCenter, ScorchedEarth, Ragnarok, Aberration, Extinction, Valguero, Genesis, CrystalIsles, LostIsland, Fjordur)

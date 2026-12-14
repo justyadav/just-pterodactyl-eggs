@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running PHP applications with PHP-FPM (`php:8.3-fpm-al
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - Lightweight PHP-FPM container (`php:8.3-fpm-alpine`)
 - Ready for Laravel, Symfony, WordPress, and custom PHP apps

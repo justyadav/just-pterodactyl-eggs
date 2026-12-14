@@ -6,11 +6,6 @@ Pterodactyl Panel egg for hosting React single-page applications (SPA) using Ngi
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - Lightweight Nginx container (`nginx:alpine`)
 - SPA routing support (falls back to index.html)

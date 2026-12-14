@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running Uptime Kuma self-hosted monitoring tool (`loui
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - Self-hosted monitoring with beautiful status page
 - HTTP(s), TCP, Ping, DNS, Push, Steam Game Server, Docker Container monitoring

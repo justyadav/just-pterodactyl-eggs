@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running Minecraft Forge modded server (`itzg/minecraft
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - Forge mod loader (classic, extensive mod support)
 - Automatic Forge version downloading

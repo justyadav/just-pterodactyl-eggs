@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running high-performance Minecraft Paper server (`itzg
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - PaperMC high-performance fork (optimized Spigot)
 - Automatic version downloading

@@ -6,11 +6,6 @@ Pterodactyl Panel egg for running InfluxDB time-series database (`influxdb:2.7`)
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
-Discord: `yadauvanshi1816_`
-
 ## Features
 - InfluxDB 2.7 time-series database
 - Flux query language

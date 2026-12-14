@@ -1,142 +1,165 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "ARK: Survival Evolved Server",
-  "description": "ARK: Survival Evolved dedicated server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "hermsi/ark-server:latest"
-  ],
+  "description": "ARK: Survival Evolved dedicated server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "hermsi/ark-server:latest": "hermsi/ark-server:latest"
+  },
   "startup": "arkmanager start -noautoupdate",
-  "environment": {
-    "SESSION_NAME": {
-      "description": "Server session name",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "ARK Server"
-    },
-    "SERVER_MAP": {
-      "description": "Map name (TheIsland, TheCenter, ScorchedEarth, Ragnarok, Aberration, Extinction, Valguero, Genesis, CrystalIsles, LostIsland, Fjordur)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "TheIsland"
-    },
-    "SERVER_PASSWORD": {
-      "description": "Server join password (empty for none)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    },
-    "ADMIN_PASSWORD": {
-      "description": "Admin password for in-game admin console and RCON",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "adminpass"
-    },
-    "MAX_PLAYERS": {
-      "description": "Maximum players",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "70"
-    },
-    "GAME_MOD_IDS": {
-      "description": "Additional game mods to install (comma-separated workshop IDs)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    },
-    "UPDATE_ON_START": {
-      "description": "Update server and mods on start (true/false)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "false"
-    },
-    "PRE_UPDATE_BACKUP": {
-      "description": "Create backup before updating (true/false)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "true"
-    },
-    "BACKUP_ON_STOP": {
-      "description": "Create backup on stop (true/false)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "false"
-    },
-    "WARN_ON_STOP": {
-      "description": "Broadcast warning on graceful shutdown (true/false)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "true"
-    },
-    "ENABLE_CROSSPLAY": {
-      "description": "Enable crossplay (true/false)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "false"
-    },
-    "DISABLE_BATTLEYE": {
-      "description": "Disable BattlEye protection (true/false)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "true"
-    },
-    "GAME_CLIENT_PORT": {
-      "description": "Game client port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "7777"
-    },
-    "RCON_PORT": {
-      "description": "RCON port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "27020"
-    },
-    "SERVER_LIST_PORT": {
-      "description": "Steam server list (query) port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "27015"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'ARK server installation complete.'",
       "container": "hermsi/ark-server:latest",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\narkmanager install @all\narkmanager configure ${SERVER_MAP}\nexec arkmanager start -noautoupdate",
-      "container": "hermsi/ark-server:latest",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
+  "variables": [
     {
-      "mount_path": "/app",
-      "description": "ARK Server Data"
-    }
-  ],
-  "ports": [
-    {
-      "port": 7777,
-      "protocol": "udp",
-      "description": "ARK Game Port"
+      "name": "Session Name",
+      "description": "Server session name",
+      "env_variable": "SESSION_NAME",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     },
     {
-      "port": 7778,
-      "protocol": "udp",
-      "description": "ARK Raw UDP Port"
+      "name": "Server Map",
+      "description": "Map name (TheIsland, TheCenter, ScorchedEarth, Ragnarok, Aberration, Extinction, Valguero, Genesis, CrystalIsles, LostIsland, Fjordur)",
+      "env_variable": "SERVER_MAP",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     },
     {
-      "port": 27015,
-      "protocol": "udp",
-      "description": "ARK Query Port"
+      "name": "Server Password",
+      "description": "Server join password (empty for none)",
+      "env_variable": "SERVER_PASSWORD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     },
     {
-      "port": 27020,
-      "protocol": "tcp",
-      "description": "ARK RCON Port"
+      "name": "Admin Password",
+      "description": "Admin password for in-game admin console and RCON",
+      "env_variable": "ADMIN_PASSWORD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Max Players",
+      "description": "Maximum players",
+      "env_variable": "MAX_PLAYERS",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Game Mod Ids",
+      "description": "Additional game mods to install (comma-separated workshop IDs)",
+      "env_variable": "GAME_MOD_IDS",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Update On Start",
+      "description": "Update server and mods on start (true/false)",
+      "env_variable": "UPDATE_ON_START",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Pre Update Backup",
+      "description": "Create backup before updating (true/false)",
+      "env_variable": "PRE_UPDATE_BACKUP",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Backup On Stop",
+      "description": "Create backup on stop (true/false)",
+      "env_variable": "BACKUP_ON_STOP",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Warn On Stop",
+      "description": "Broadcast warning on graceful shutdown (true/false)",
+      "env_variable": "WARN_ON_STOP",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Enable Crossplay",
+      "description": "Enable crossplay (true/false)",
+      "env_variable": "ENABLE_CROSSPLAY",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Disable Battleye",
+      "description": "Disable BattlEye protection (true/false)",
+      "env_variable": "DISABLE_BATTLEYE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Game Client Port",
+      "description": "Game client port",
+      "env_variable": "GAME_CLIENT_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Rcon Port",
+      "description": "RCON port",
+      "env_variable": "RCON_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Server List Port",
+      "description": "Steam server list (query) port",
+      "env_variable": "SERVER_LIST_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     }
   ]
 }

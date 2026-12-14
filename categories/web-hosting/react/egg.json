@@ -1,43 +1,39 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "React Static Site",
-  "description": "Nginx static server for React single-page applications. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "nginx:alpine"
-  ],
+  "description": "Nginx static server for React single-page applications. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "nginx:alpine": "nginx:alpine"
+  },
   "startup": "nginx -g 'daemon off;'",
-  "environment": {
-    "DOCUMENT_ROOT": {
-      "description": "Build output directory",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "build"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\nmkdir -p build\nif [ ! -f build/index.html ]; then echo '<!DOCTYPE html><html><head><title>React App</title></head><body><div id=\"root\"></div></body></html>' > build/index.html; fi",
       "container": "nginx:alpine",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\ncat > /etc/nginx/conf.d/default.conf << 'EOF'\nserver {\n    listen 80;\n    server_name localhost;\n    root /usr/share/nginx/html;\n    index index.html;\n\n    location / {\n        try_files $uri $uri/ /index.html;\n    }\n}\nEOF\nexec nginx -g 'daemon off;'\n",
-      "container": "nginx:alpine",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
+  "variables": [
     {
-      "mount_path": "/usr/share/nginx/html",
-      "description": "React Build Output Directory"
-    }
-  ],
-  "ports": [
-    {
-      "port": 80,
-      "protocol": "tcp",
-      "description": "HTTP Port"
+      "name": "Document Root",
+      "description": "Build output directory",
+      "env_variable": "DOCUMENT_ROOT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     }
   ]
 }

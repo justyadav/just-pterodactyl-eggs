@@ -1,43 +1,39 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "WordPress CMS",
-  "description": "WordPress CMS environment. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "wordpress:php8.3-fpm-alpine"
-  ],
+  "description": "WordPress CMS environment. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "wordpress:php8.3-fpm-alpine": "wordpress:php8.3-fpm-alpine"
+  },
   "startup": "php-fpm",
-  "environment": {
-    "WORDPRESS_DB_HOST": {
-      "description": "Database host",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "localhost"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'Installing WordPress dependencies...'",
       "container": "wordpress:php8.3-fpm-alpine",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\nphp-fpm",
-      "container": "wordpress:php8.3-fpm-alpine",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
+  "variables": [
     {
-      "mount_path": "/var/www/html",
-      "description": "WordPress Content"
-    }
-  ],
-  "ports": [
-    {
-      "port": 9000,
-      "protocol": "tcp",
-      "description": "PHP-FPM Port"
+      "name": "Wordpress Db Host",
+      "description": "Database host",
+      "env_variable": "WORDPRESS_DB_HOST",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     }
   ]
 }

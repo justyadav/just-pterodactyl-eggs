@@ -1,55 +1,29 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "PostgreSQL Database",
-  "description": "PostgreSQL advanced open-source relational database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "postgres:16-alpine"
-  ],
+  "description": "PostgreSQL advanced open-source relational database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "postgres:16-alpine": "postgres:16-alpine"
+  },
   "startup": "postgres",
-  "environment": {
-    "POSTGRES_DB": {
-      "description": "Default database name",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "postgres"
-    },
-    "POSTGRES_USER": {
-      "description": "Database superuser username",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "postgres"
-    },
-    "POSTGRES_PASSWORD": {
-      "description": "Database superuser password",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "changeme"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'PostgreSQL initialization complete.'",
       "container": "postgres:16-alpine",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\nexec postgres",
-      "container": "postgres:16-alpine",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
-    {
-      "mount_path": "/var/lib/postgresql/data",
-      "description": "PostgreSQL Data Directory"
-    }
-  ],
-  "ports": [
-    {
-      "port": 5432,
-      "protocol": "tcp",
-      "description": "PostgreSQL Port"
-    }
-  ]
+  "variables": []
 }

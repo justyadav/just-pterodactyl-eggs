@@ -1,91 +1,111 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "Minecraft Paper Server",
-  "description": "High-performance Minecraft Paper server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "itzg/minecraft-server:latest"
-  ],
+  "description": "High-performance Minecraft Paper server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "itzg/minecraft-server:latest": "itzg/minecraft-server:latest"
+  },
   "startup": "java -Xms{{SERVER_MEMORY}} -Xmx{{SERVER_MEMORY}} -jar paper.jar",
-  "environment": {
-    "VERSION": {
-      "description": "Minecraft version (e.g., 1.20.4, latest, snapshot)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "latest"
-    },
-    "TYPE": {
-      "description": "Server type",
-      "user_viewable": true,
-      "user_editable": false,
-      "value": "PAPER"
-    },
-    "SERVER_MEMORY": {
-      "description": "Memory allocation (e.g., 2G, 4G)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "2G"
-    },
-    "EULA": {
-      "description": "Accept Minecraft EULA",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "TRUE"
-    },
-    "DIFFICULTY": {
-      "description": "Server difficulty",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "easy"
-    },
-    "GAMEMODE": {
-      "description": "Default gamemode",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "survival"
-    },
-    "MOTD": {
-      "description": "Message of the day",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "Paper Server by Ultimate Pterodactyl Eggs"
-    },
-    "ONLINE_MODE": {
-      "description": "Enable online mode (authentication)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "TRUE"
-    },
-    "MAX_PLAYERS": {
-      "description": "Maximum players",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "20"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'Paper server installation complete.'",
       "container": "itzg/minecraft-server:latest",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\nexec java -Xms${SERVER_MEMORY} -Xmx${SERVER_MEMORY} -jar /data/paper.jar",
-      "container": "itzg/minecraft-server:latest",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
+  "variables": [
     {
-      "mount_path": "/data",
-      "description": "Minecraft Server Data"
-    }
-  ],
-  "ports": [
+      "name": "Version",
+      "description": "Minecraft version (e.g., 1.20.4, latest, snapshot)",
+      "env_variable": "VERSION",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
     {
-      "port": 25565,
-      "protocol": "tcp",
-      "description": "Minecraft Server Port"
+      "name": "Type",
+      "description": "Server type",
+      "env_variable": "TYPE",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Server Memory",
+      "description": "Memory allocation (e.g., 2G, 4G)",
+      "env_variable": "SERVER_MEMORY",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Eula",
+      "description": "Accept Minecraft EULA",
+      "env_variable": "EULA",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Difficulty",
+      "description": "Server difficulty",
+      "env_variable": "DIFFICULTY",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Gamemode",
+      "description": "Default gamemode",
+      "env_variable": "GAMEMODE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Motd",
+      "description": "Message of the day",
+      "env_variable": "MOTD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Online Mode",
+      "description": "Enable online mode (authentication)",
+      "env_variable": "ONLINE_MODE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Max Players",
+      "description": "Maximum players",
+      "env_variable": "MAX_PLAYERS",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     }
   ]
 }

@@ -1,97 +1,120 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "Factorio Server",
-  "description": "Factorio factory automation game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "factoriotools/factorio:latest"
-  ],
+  "description": "Factorio factory automation game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "factoriotools/factorio:latest": "factoriotools/factorio:latest"
+  },
   "startup": "/opt/factorio/bin/x64/factorio --start-server-load-latest --server-settings /data/server-settings.json --server-banlist /data/server-banlist.json --server-whitelist /data/server-whitelist.json --server-adminlist /data/server-adminlist.json --port {{PORT}}",
-  "environment": {
-    "PORT": {
-      "description": "Game port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "34197"
-    },
-    "SERVER_NAME": {
-      "description": "Server name",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "Factorio Server"
-    },
-    "SERVER_DESCRIPTION": {
-      "description": "Server description",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "Factorio Server by Ultimate Pterodactyl Eggs"
-    },
-    "MAX_PLAYERS": {
-      "description": "Maximum players",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "65535"
-    },
-    "VISIBILITY": {
-      "description": "Visibility (public, lan, hidden)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "public"
-    },
-    "GAME_PASSWORD": {
-      "description": "Game password (empty for none)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    },
-    "REQUIRE_USER_VERIFICATION": {
-      "description": "Require user verification",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "true"
-    },
-    "ALLOW_COMMANDS": {
-      "description": "Allow console commands",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "admins-only"
-    },
-    "AUTOSAVE_INTERVAL": {
-      "description": "Autosave interval (minutes)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "5"
-    },
-    "AUTOSAVE_SLOTS": {
-      "description": "Autosave slots",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "3"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'Factorio server installation complete.'",
       "container": "factoriotools/factorio:latest",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\ncat > /data/server-settings.json << EOF\n{\n  \"name\": \"${SERVER_NAME}\",\n  \"description\": \"${SERVER_DESCRIPTION}\",\n  \"max_players\": ${MAX_PLAYERS},\n  \"visibility\": \"${VISIBILITY}\",\n  \"game_password\": \"${GAME_PASSWORD}\",\n  \"require_user_verification\": ${REQUIRE_USER_VERIFICATION},\n  \"allow_commands\": \"${ALLOW_COMMANDS}\",\n  \"autosave_interval\": ${AUTOSAVE_INTERVAL},\n  \"autosave_slots\": ${AUTOSAVE_SLOTS}\n}\nEOF\nexec /opt/factorio/bin/x64/factorio --start-server-load-latest --server-settings /data/server-settings.json --server-banlist /data/server-banlist.json --server-whitelist /data/server-whitelist.json --server-adminlist /data/server-adminlist.json --port ${PORT}",
-      "container": "factoriotools/factorio:latest",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
+  "variables": [
     {
-      "mount_path": "/data",
-      "description": "Factorio Server Data"
-    }
-  ],
-  "ports": [
+      "name": "Port",
+      "description": "Game port",
+      "env_variable": "PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
     {
-      "port": 34197,
-      "protocol": "udp",
-      "description": "Factorio Game Port"
+      "name": "Server Name",
+      "description": "Server name",
+      "env_variable": "SERVER_NAME",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Server Description",
+      "description": "Server description",
+      "env_variable": "SERVER_DESCRIPTION",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Max Players",
+      "description": "Maximum players",
+      "env_variable": "MAX_PLAYERS",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Visibility",
+      "description": "Visibility (public, lan, hidden)",
+      "env_variable": "VISIBILITY",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Game Password",
+      "description": "Game password (empty for none)",
+      "env_variable": "GAME_PASSWORD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Require User Verification",
+      "description": "Require user verification",
+      "env_variable": "REQUIRE_USER_VERIFICATION",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Allow Commands",
+      "description": "Allow console commands",
+      "env_variable": "ALLOW_COMMANDS",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Autosave Interval",
+      "description": "Autosave interval (minutes)",
+      "env_variable": "AUTOSAVE_INTERVAL",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Autosave Slots",
+      "description": "Autosave slots",
+      "env_variable": "AUTOSAVE_SLOTS",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     }
   ]
 }

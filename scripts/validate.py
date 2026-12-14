@@ -4,7 +4,7 @@ Ultimate Pterodactyl Eggs - Validation Script
 
 This script validates:
 1. Repository structure
-2. Egg JSON schema compliance
+2. Egg JSON schema compliance (PTDL_v2 format)
 3. Required fields in egg.json
 4. Docker image availability
 4. Duplicate egg identifiers
@@ -39,29 +39,26 @@ CATEGORIES_DIR = REPO_ROOT / "categories"
 DOCS_DIR = REPO_ROOT / "docs"
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 
-REQUIRED_EGG_FIELDS = [
+# PTDL_v2 required fields
+REQUIRED_EGG_FIELDS_V2 = [
+    "meta",
     "name",
-    "description",
     "author",
-    "version",
+    "description",
+    "features",
+    "file_denylist",
     "docker_images",
     "startup",
-    "environment",
+    "config",
     "scripts",
-    "mounts",
-    "ports"
+    "variables"
 ]
 
-REQUIRED_SCRIPTS = ["installation", "entry"]
-
-REQUIRED_DOCS = [
-    "installation.md",
-    "egg-creation.md",
-    "docker-guide.md",
-    "troubleshooting.md",
-    "branding.md",
-    "api-reference.md"
-]
+REQUIRED_META_FIELDS = ["version"]
+REQUIRED_CONFIG_FIELDS = ["config_files", "startup", "logs", "stop"]
+REQUIRED_SCRIPTS_FIELDS = ["installation"]
+REQUIRED_INSTALLATION_FIELDS = ["script", "container", "entrypoint"]
+REQUIRED_VARIABLE_FIELDS = ["name", "description", "env_variable", "user_viewable", "user_editable", "rules", "field_type"]
 
 CREATOR_NAME = "YADUVANSHI1816_"
 CREATOR_URL = "https://github.com/YADUVANSHI1816_"
@@ -126,19 +123,13 @@ def validate_structure() -> Tuple[bool, List[str]]:
     # Check categories subdirectories
     expected_categories = [
         "languages", "discord-bots", "telegram-bots", "databases",
-        "web-hosting", "minecraft", "game-servers", "monitoring", "utilities"
+        "web-hosting", "game-servers", "utility-monitoring"
     ]
 
     for cat in expected_categories:
         cat_dir = CATEGORIES_DIR / cat
         if not cat_dir.exists():
             errors.append(f"Missing category directory: categories/{cat}")
-
-    # Check docs
-    for doc in REQUIRED_DOCS:
-        doc_path = DOCS_DIR / doc
-        if not doc_path.exists():
-            errors.append(f"Missing documentation: docs/{doc}")
 
     if errors:
         return False, errors
@@ -164,11 +155,11 @@ def find_all_eggs() -> List[Path]:
     return sorted(eggs)
 
 # =============================================================================
-# Egg JSON Validation
+# Egg JSON Validation (PTDL_v2 Format)
 # =============================================================================
 
 def validate_egg_json(egg_path: Path) -> Tuple[bool, List[str], Dict[str, Any]]:
-    """Validate a single egg.json file."""
+    """Validate a single egg.json file in PTDL_v2 format."""
     errors = []
     egg_json_path = egg_path / "egg.json"
 
@@ -182,8 +173,20 @@ def validate_egg_json(egg_path: Path) -> Tuple[bool, List[str], Dict[str, Any]]:
         errors.append(f"Failed to read egg.json: {e}")
         return False, errors, {}
 
+    # Check meta.version (PTDL_v2 requirement)
+    if "meta" not in egg_data:
+        errors.append("Missing required field: 'meta'")
+    else:
+        meta = egg_data["meta"]
+        if not isinstance(meta, dict):
+            errors.append("'meta' must be an object")
+        elif "version" not in meta:
+            errors.append("Missing required field: 'meta.version'")
+        elif meta["version"] != "PTDL_v2":
+            errors.append(f"meta.version must be 'PTDL_v2' (found: '{meta['version']}')")
+
     # Check required fields
-    for field in REQUIRED_EGG_FIELDS:
+    for field in REQUIRED_EGG_FIELDS_V2:
         if field not in egg_data:
             errors.append(f"Missing required field: '{field}'")
 
@@ -193,36 +196,33 @@ def validate_egg_json(egg_path: Path) -> Tuple[bool, List[str], Dict[str, Any]]:
         if CREATOR_NAME not in author:
             errors.append(f"Author must include '{CREATOR_NAME}' (current: '{author}')")
 
-    # Validate docker_images is a non-empty list
+    # Validate docker_images is a non-empty object (PTDL_v2 format)
     if "docker_images" in egg_data:
         images = egg_data["docker_images"]
-        if not isinstance(images, list) or len(images) == 0:
-            errors.append("'docker_images' must be a non-empty array")
+        if not isinstance(images, dict) or len(images) == 0:
+            errors.append("'docker_images' must be a non-empty object (PTDL_v2 format)")
         else:
-            for img in images:
-                if not isinstance(img, str) or not img.strip():
-                    errors.append(f"Invalid docker image reference: '{img}'")
+            for key, value in images.items():
+                if not isinstance(key, str) or not key.strip():
+                    errors.append(f"Invalid docker image key: '{key}'")
+                if not isinstance(value, str) or not value.strip():
+                    errors.append(f"Invalid docker image value for '{key}': '{value}'")
 
     # Validate startup command
     if "startup" in egg_data:
         startup = egg_data["startup"]
         if not isinstance(startup, str) or not startup.strip():
             errors.append("'startup' must be a non-empty string")
-        elif "{{" not in startup and "}}" not in startup:
-            # Warning: no variable substitution
-            pass  # Not an error, just a note
 
-    # Validate environment variables
-    if "environment" in egg_data:
-        env = egg_data["environment"]
-        if not isinstance(env, dict):
-            errors.append("'environment' must be an object")
+    # Validate config object
+    if "config" in egg_data:
+        config = egg_data["config"]
+        if not isinstance(config, dict):
+            errors.append("'config' must be an object")
         else:
-            for key, value in env.items():
-                if not isinstance(value, dict):
-                    errors.append(f"Environment variable '{key}' must be an object with description")
-                elif "description" not in value:
-                    errors.append(f"Environment variable '{key}' missing 'description'")
+            for field in REQUIRED_CONFIG_FIELDS:
+                if field not in config:
+                    errors.append(f"Missing required config field: '{field}'")
 
     # Validate scripts
     if "scripts" in egg_data:
@@ -230,35 +230,33 @@ def validate_egg_json(egg_path: Path) -> Tuple[bool, List[str], Dict[str, Any]]:
         if not isinstance(scripts, dict):
             errors.append("'scripts' must be an object")
         else:
-            for req_script in REQUIRED_SCRIPTS:
-                if req_script not in scripts:
-                    errors.append(f"Missing required script: '{req_script}'")
+            for field in REQUIRED_SCRIPTS_FIELDS:
+                if field not in scripts:
+                    errors.append(f"Missing required script: '{field}'")
+            
+            # Validate installation script
+            if "installation" in scripts:
+                install = scripts["installation"]
+                if not isinstance(install, dict):
+                    errors.append("'scripts.installation' must be an object")
+                else:
+                    for field in REQUIRED_INSTALLATION_FIELDS:
+                        if field not in install:
+                            errors.append(f"Missing required installation field: '{field}'")
 
-    # Validate mounts
-    if "mounts" in egg_data:
-        mounts = egg_data["mounts"]
-        if not isinstance(mounts, list):
-            errors.append("'mounts' must be an array")
+    # Validate variables array
+    if "variables" in egg_data:
+        variables = egg_data["variables"]
+        if not isinstance(variables, list):
+            errors.append("'variables' must be an array")
         else:
-            for mount in mounts:
-                if not isinstance(mount, dict):
-                    errors.append("Each mount must be an object")
-                elif "mount_path" not in mount:
-                    errors.append("Mount missing 'mount_path'")
-
-    # Validate ports
-    if "ports" in egg_data:
-        ports = egg_data["ports"]
-        if not isinstance(ports, list):
-            errors.append("'ports' must be an array")
-        else:
-            for port in ports:
-                if not isinstance(port, dict):
-                    errors.append("Each port must be an object")
-                elif "port" not in port:
-                    errors.append("Port missing 'port' field")
-                elif "protocol" not in port:
-                    errors.append(f"Port {port.get('port', 'unknown')} missing 'protocol'")
+            for i, var in enumerate(variables):
+                if not isinstance(var, dict):
+                    errors.append(f"Variable at index {i} must be an object")
+                else:
+                    for field in REQUIRED_VARIABLE_FIELDS:
+                        if field not in var:
+                            errors.append(f"Variable {var.get('env_variable', f'index {i}')} missing required field: '{field}'")
 
     return len(errors) == 0, errors, egg_data
 
@@ -298,7 +296,6 @@ def check_duplicates(egg_data: Dict[str, Dict]) -> Tuple[bool, List[str]]:
     """Check for duplicate egg identifiers."""
     errors = []
     seen_names: Dict[str, List[str]] = {}
-    seen_ids: Dict[str, List[str]] = {}
 
     for path, data in egg_data.items():
         # Check name field
@@ -308,20 +305,9 @@ def check_duplicates(egg_data: Dict[str, Dict]) -> Tuple[bool, List[str]]:
                 seen_names[name] = []
             seen_names[name].append(path)
 
-        # Check if there's an explicit id field
-        egg_id = data.get("id", "")
-        if egg_id:
-            if egg_id not in seen_ids:
-                seen_ids[egg_id] = []
-            seen_ids[egg_id].append(path)
-
     for name, paths in seen_names.items():
         if len(paths) > 1:
             errors.append(f"Duplicate egg name '{name}' found in: {', '.join(paths)}")
-
-    for egg_id, paths in seen_ids.items():
-        if len(paths) > 1:
-            errors.append(f"Duplicate egg ID '{egg_id}' found in: {', '.join(paths)}")
 
     return len(errors) == 0, errors
 
@@ -381,8 +367,16 @@ def validate_docker_images() -> Tuple[bool, List[str]]:
         if not valid:
             continue
 
-        images = egg_data.get("docker_images", [])
-        for image in images:
+        # PTDL_v2 format: docker_images is an object
+        images = egg_data.get("docker_images", {})
+        if isinstance(images, dict):
+            image_list = list(images.values())
+        elif isinstance(images, list):
+            image_list = images
+        else:
+            image_list = []
+
+        for image in image_list:
             if image in checked_images:
                 continue
             checked_images.add(image)

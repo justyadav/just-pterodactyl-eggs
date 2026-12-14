@@ -1,85 +1,102 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "Uptime Kuma",
-  "description": "Self-hosted monitoring tool with status page. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "louislam/uptime-kuma:latest"
-  ],
+  "description": "Self-hosted monitoring tool with status page. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "louislam/uptime-kuma:latest": "louislam/uptime-kuma:latest"
+  },
   "startup": "node server/server.js",
-  "environment": {
-    "TZ": {
-      "description": "Timezone",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "UTC"
-    },
-    "PORT": {
-      "description": "HTTP port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "3001"
-    },
-    "DB_TYPE": {
-      "description": "Database type (sqlite3, mysql, postgresql)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "sqlite3"
-    },
-    "DB_HOST": {
-      "description": "Database host (for MySQL/PostgreSQL)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    },
-    "DB_PORT": {
-      "description": "Database port (for MySQL/PostgreSQL)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "3306"
-    },
-    "DB_USER": {
-      "description": "Database user (for MySQL/PostgreSQL)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    },
-    "DB_PASSWORD": {
-      "description": "Database password (for MySQL/PostgreSQL)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    },
-    "DB_NAME": {
-      "description": "Database name (for MySQL/PostgreSQL)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'Uptime Kuma installation complete.'",
       "container": "louislam/uptime-kuma:latest",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\nexec node server/server.js",
-      "container": "louislam/uptime-kuma:latest",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
+  "variables": [
     {
-      "mount_path": "/app/data",
-      "description": "Uptime Kuma Data (SQLite DB, config)"
-    }
-  ],
-  "ports": [
+      "name": "Tz",
+      "description": "Timezone",
+      "env_variable": "TZ",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
     {
-      "port": 3001,
-      "protocol": "tcp",
-      "description": "Uptime Kuma Web UI"
+      "name": "Port",
+      "description": "HTTP port",
+      "env_variable": "PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Db Type",
+      "description": "Database type (sqlite3, mysql, postgresql)",
+      "env_variable": "DB_TYPE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Db Host",
+      "description": "Database host (for MySQL/PostgreSQL)",
+      "env_variable": "DB_HOST",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Db Port",
+      "description": "Database port (for MySQL/PostgreSQL)",
+      "env_variable": "DB_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Db User",
+      "description": "Database user (for MySQL/PostgreSQL)",
+      "env_variable": "DB_USER",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Db Password",
+      "description": "Database password (for MySQL/PostgreSQL)",
+      "env_variable": "DB_PASSWORD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Db Name",
+      "description": "Database name (for MySQL/PostgreSQL)",
+      "env_variable": "DB_NAME",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     }
   ]
 }

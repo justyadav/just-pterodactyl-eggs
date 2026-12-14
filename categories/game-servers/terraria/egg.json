@@ -1,85 +1,102 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "Terraria Server",
-  "description": "Terraria 2D sandbox adventure game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "beardedio/terraria:latest"
-  ],
+  "description": "Terraria 2D sandbox adventure game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "beardedio/terraria:latest": "beardedio/terraria:latest"
+  },
   "startup": "/usr/bin/terraria-server -config /config/serverconfig.txt",
-  "environment": {
-    "WORLD": {
-      "description": "World filename (with .wld extension)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "world.wld"
-    },
-    "MAX_PLAYERS": {
-      "description": "Maximum players",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "8"
-    },
-    "PORT": {
-      "description": "Server port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "7777"
-    },
-    "PASSWORD": {
-      "description": "Server password (empty for none)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    },
-    "MOTD": {
-      "description": "Message of the day",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "Terraria Server by Ultimate Pterodactyl Eggs"
-    },
-    "WORLD_NAME": {
-      "description": "World display name",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "My Terraria World"
-    },
-    "DIFFICULTY": {
-      "description": "Difficulty (0=classic, 1=expert, 2=master, 3=journey)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "0"
-    },
-    "AUTOCREATE": {
-      "description": "Auto-create world size (1=small, 2=medium, 3=large)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "3"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'Terraria server installation complete.'",
       "container": "beardedio/terraria:latest",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\ncat > /config/serverconfig.txt << EOF\nworld=/config/${WORLD}\nautocreate=${AUTOCREATE}\nmaxplayers=${MAX_PLAYERS}\nport=${PORT}\npassword=${PASSWORD}\nmotd=${MOTD}\nworldname=${WORLD_NAME}\ndifficulty=${DIFFICULTY}\nEOF\nexec /usr/bin/terraria-server -config /config/serverconfig.txt",
-      "container": "beardedio/terraria:latest",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
+  "variables": [
     {
-      "mount_path": "/config",
-      "description": "Terraria Config and World Data"
-    }
-  ],
-  "ports": [
+      "name": "World",
+      "description": "World filename (with .wld extension)",
+      "env_variable": "WORLD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
     {
-      "port": 7777,
-      "protocol": "tcp",
-      "description": "Terraria Game Port"
+      "name": "Max Players",
+      "description": "Maximum players",
+      "env_variable": "MAX_PLAYERS",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Port",
+      "description": "Server port",
+      "env_variable": "PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Password",
+      "description": "Server password (empty for none)",
+      "env_variable": "PASSWORD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Motd",
+      "description": "Message of the day",
+      "env_variable": "MOTD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "World Name",
+      "description": "World display name",
+      "env_variable": "WORLD_NAME",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Difficulty",
+      "description": "Difficulty (0=classic, 1=expert, 2=master, 3=journey)",
+      "env_variable": "DIFFICULTY",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Autocreate",
+      "description": "Auto-create world size (1=small, 2=medium, 3=large)",
+      "env_variable": "AUTOCREATE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     }
   ]
 }

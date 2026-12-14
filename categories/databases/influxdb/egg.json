@@ -1,77 +1,29 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "InfluxDB Time-Series Database",
-  "description": "InfluxDB time-series database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "influxdb:2.7"
-  ],
+  "description": "InfluxDB time-series database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "influxdb:2.7": "influxdb:2.7"
+  },
   "startup": "influxd",
-  "environment": {
-    "DOCKER_INFLUXDB_INIT_MODE": {
-      "description": "Setup mode (setup/upgrade)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "setup"
-    },
-    "DOCKER_INFLUXDB_INIT_USERNAME": {
-      "description": "Initial admin username",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "admin"
-    },
-    "DOCKER_INFLUXDB_INIT_PASSWORD": {
-      "description": "Initial admin password",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "changeme"
-    },
-    "DOCKER_INFLUXDB_INIT_ORG": {
-      "description": "Initial organization name",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "myorg"
-    },
-    "DOCKER_INFLUXDB_INIT_BUCKET": {
-      "description": "Initial bucket name",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "mybucket"
-    },
-    "DOCKER_INFLUXDB_INIT_ADMIN_TOKEN": {
-      "description": "Initial admin token (optional)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'InfluxDB initialization complete.'",
       "container": "influxdb:2.7",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\nexec influxd",
-      "container": "influxdb:2.7",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
-    {
-      "mount_path": "/var/lib/influxdb2",
-      "description": "InfluxDB Data Directory"
-    },
-    {
-      "mount_path": "/etc/influxdb2",
-      "description": "InfluxDB Config Directory"
-    }
-  ],
-  "ports": [
-    {
-      "port": 8086,
-      "protocol": "tcp",
-      "description": "InfluxDB HTTP Port"
-    }
-  ]
+  "variables": []
 }

@@ -1,121 +1,120 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "7 Days to Die Server",
-  "description": "7 Days to Die zombie survival game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "didstopia/7dtd-server:latest"
-  ],
+  "description": "7 Days to Die zombie survival game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "didstopia/7dtd-server:latest": "didstopia/7dtd-server:latest"
+  },
   "startup": "/home/steam/7dtd/startserver.sh -configfile=/config/serverconfig.xml",
-  "environment": {
-    "SERVER_NAME": {
-      "description": "Server name",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "7 Days to Die Server"
-    },
-    "SERVER_PASSWORD": {
-      "description": "Server password (empty for none)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    },
-    "MAX_PLAYERS": {
-      "description": "Maximum players",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "8"
-    },
-    "GAME_PORT": {
-      "description": "Game port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "26900"
-    },
-    "TELNET_PORT": {
-      "description": "Telnet port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "8081"
-    },
-    "TELNET_PASSWORD": {
-      "description": "Telnet password",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "telnetpass"
-    },
-    "GAME_WORLD": {
-      "description": "Game world (Navezgane, RWG)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "RWG"
-    },
-    "GAME_DIFFICULTY": {
-      "description": "Difficulty (0-5)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "2"
-    },
-    "CONTROL_PANEL_ENABLED": {
-      "description": "Enable web control panel",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "true"
-    },
-    "CONTROL_PANEL_PORT": {
-      "description": "Control panel port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "8080"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho '7 Days to Die server installation complete.'",
       "container": "didstopia/7dtd-server:latest",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\ncat > /config/serverconfig.xml << EOF\n<ServerSettings>\n  <property name=\"ServerName\" value=\"${SERVER_NAME}\" />\n  <property name=\"ServerPassword\" value=\"${SERVER_PASSWORD}\" />\n  <property name=\"ServerMaxPlayerCount\" value=\"${MAX_PLAYERS}\" />\n  <property name=\"ServerPort\" value=\"${GAME_PORT}\" />\n  <property name=\"TelnetPort\" value=\"${TELNET_PORT}\" />\n  <property name=\"TelnetPassword\" value=\"${TELNET_PASSWORD}\" />\n  <property name=\"GameWorld\" value=\"${GAME_WORLD}\" />\n  <property name=\"GameDifficulty\" value=\"${GAME_DIFFICULTY}\" />\n  <property name=\"ControlPanelEnabled\" value=\"${CONTROL_PANEL_ENABLED}\" />\n  <property name=\"ControlPanelPort\" value=\"${CONTROL_PANEL_PORT}\" />\n  <property name=\"ControlPanelPassword\" value=\"${TELNET_PASSWORD}\" />\n</ServerSettings>\nEOF\nexec /home/steam/7dtd/startserver.sh -configfile=/config/serverconfig.xml",
-      "container": "didstopia/7dtd-server:latest",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
+  "variables": [
     {
-      "mount_path": "/home/steam/7dtd/saves",
-      "description": "7 Days to Die Saves"
+      "name": "Server Name",
+      "description": "Server name",
+      "env_variable": "SERVER_NAME",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     },
     {
-      "mount_path": "/config",
-      "description": "7 Days to Die Config"
-    }
-  ],
-  "ports": [
-    {
-      "port": 26900,
-      "protocol": "udp",
-      "description": "7 Days to Die Game Port"
+      "name": "Server Password",
+      "description": "Server password (empty for none)",
+      "env_variable": "SERVER_PASSWORD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     },
     {
-      "port": 26901,
-      "protocol": "udp",
-      "description": "7 Days to Die Game Port +1"
+      "name": "Max Players",
+      "description": "Maximum players",
+      "env_variable": "MAX_PLAYERS",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     },
     {
-      "port": 26902,
-      "protocol": "udp",
-      "description": "7 Days to Die Game Port +2"
+      "name": "Game Port",
+      "description": "Game port",
+      "env_variable": "GAME_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     },
     {
-      "port": 8081,
-      "protocol": "tcp",
-      "description": "Telnet Port"
+      "name": "Telnet Port",
+      "description": "Telnet port",
+      "env_variable": "TELNET_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     },
     {
-      "port": 8080,
-      "protocol": "tcp",
-      "description": "Web Control Panel"
+      "name": "Telnet Password",
+      "description": "Telnet password",
+      "env_variable": "TELNET_PASSWORD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Game World",
+      "description": "Game world (Navezgane, RWG)",
+      "env_variable": "GAME_WORLD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Game Difficulty",
+      "description": "Difficulty (0-5)",
+      "env_variable": "GAME_DIFFICULTY",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Control Panel Enabled",
+      "description": "Enable web control panel",
+      "env_variable": "CONTROL_PANEL_ENABLED",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Control Panel Port",
+      "description": "Control panel port",
+      "env_variable": "CONTROL_PANEL_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     }
   ]
 }

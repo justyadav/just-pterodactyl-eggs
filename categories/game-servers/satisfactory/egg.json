@@ -1,78 +1,84 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "Satisfactory Dedicated Server",
-  "description": "Satisfactory factory building game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "wolveix/satisfactory-server:latest"
-  ],
+  "description": "Satisfactory factory building game server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "wolveix/satisfactory-server:latest": "wolveix/satisfactory-server:latest"
+  },
   "startup": "/home/steam/server/FactoryServer.sh -log -Port={{GAME_PORT}} -QueryPort={{QUERY_PORT}} -BeaconPort={{BEACON_PORT}} -MultiHome=0.0.0.0",
-  "environment": {
-    "GAME_PORT": {
-      "description": "Game port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "7777"
-    },
-    "QUERY_PORT": {
-      "description": "Query port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "7777"
-    },
-    "BEACON_PORT": {
-      "description": "Beacon port",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "15777"
-    },
-    "SERVER_NAME": {
-      "description": "Server name",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "Satisfactory Server"
-    },
-    "ADMIN_PASSWORD": {
-      "description": "Admin password",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "adminpass"
-    },
-    "FACTORY_TICK_RATE": {
-      "description": "Factory tick rate (default 30)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "30"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'Satisfactory server installation complete.'",
       "container": "wolveix/satisfactory-server:latest",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\nsed -i \"s/^ServerName=.*/ServerName=${SERVER_NAME}/\" /home/steam/server/FactoryGame/Saved/Config/LinuxServer/Game.ini\nsed -i \"s/^AdminPassword=.*/AdminPassword=${ADMIN_PASSWORD}/\" /home/steam/server/FactoryGame/Saved/Config/LinuxServer/Game.ini\nexec /home/steam/server/FactoryServer.sh -log -Port=${GAME_PORT} -QueryPort=${QUERY_PORT} -BeaconPort=${BEACON_PORT} -MultiHome=0.0.0.0",
-      "container": "wolveix/satisfactory-server:latest",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
+  "variables": [
     {
-      "mount_path": "/home/steam/server/FactoryGame/Saved",
-      "description": "Satisfactory Server Data"
-    }
-  ],
-  "ports": [
-    {
-      "port": 7777,
-      "protocol": "udp",
-      "description": "Satisfactory Game/Query Port"
+      "name": "Game Port",
+      "description": "Game port",
+      "env_variable": "GAME_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     },
     {
-      "port": 15777,
-      "protocol": "udp",
-      "description": "Satisfactory Beacon Port"
+      "name": "Query Port",
+      "description": "Query port",
+      "env_variable": "QUERY_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Beacon Port",
+      "description": "Beacon port",
+      "env_variable": "BEACON_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Server Name",
+      "description": "Server name",
+      "env_variable": "SERVER_NAME",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Admin Password",
+      "description": "Admin password",
+      "env_variable": "ADMIN_PASSWORD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Factory Tick Rate",
+      "description": "Factory tick rate (default 30)",
+      "env_variable": "FACTORY_TICK_RATE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     }
   ]
 }

@@ -1,50 +1,30 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "Generic Discord Bot",
-  "description": "Multi-language generic Discord bot hosting egg supporting Python and Node.js. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "python:3.11-slim",
-    "node:20-slim"
-  ],
+  "description": "Multi-language generic Discord bot hosting egg supporting Python and Node.js. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "python:3.11-slim": "python:3.11-slim",
+    "node:20-slim": "node:20-slim"
+  },
   "startup": "if [ -f \"requirements.txt\" ]; then python3 {{MAIN_FILE}}; else node {{MAIN_FILE}}; fi",
-  "environment": {
-    "MAIN_FILE": {
-      "description": "Main bot script file (e.g., bot.py, index.js, main.py)",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "bot.py"
-    },
-    "BOT_TOKEN": {
-      "description": "Discord Bot Token",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": ""
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/bash\nset -e\napt-get update -y && apt-get install -y --no-install-recommends git curl build-essential python3-pip\napt-get clean && rm -rf /var/lib/apt/lists/*\nif [ -f \"requirements.txt\" ]; then pip install --no-cache-dir -r requirements.txt; fi\nif [ -f \"package.json\" ]; then npm install; fi",
       "container": "python:3.11-slim",
       "entrypoint": "bash"
-    },
-    "entry": {
-      "script": "#!/bin/bash\nset -e\ntrap 'kill -TERM $child 2>/dev/null; wait $child' TERM INT\nif [[ \"{{MAIN_FILE}}\" == *.py ]]; then\n  exec python3 \"{{MAIN_FILE}}\" &\nelse\n  exec node \"{{MAIN_FILE}}\" &\nfi\nchild=$!\nwait \"$child\"",
-      "container": "python:3.11-slim",
-      "entrypoint": "bash"
     }
   },
-  "mounts": [
-    {
-      "mount_path": "/home/container",
-      "description": "Bot files"
-    }
-  ],
-  "ports": [
-    {
-      "port": 3000,
-      "protocol": "tcp",
-      "description": "HTTP Port"
-    }
-  ]
+  "variables": []
 }

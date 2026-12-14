@@ -1,43 +1,39 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "Next.js Web Server",
-  "description": "Next.js application server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "node:22-alpine"
-  ],
+  "description": "Next.js application server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "node:22-alpine": "node:22-alpine"
+  },
   "startup": "npm run start",
-  "environment": {
-    "PORT": {
-      "description": "Port to run the application on",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "3000"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\nif [ ! -f package.json ]; then echo '{\"name\": \"nextjs-app\", \"scripts\": {\"start\": \"next start\"}}' > package.json; fi\nnpm install next react react-dom",
       "container": "node:22-alpine",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\nexec npm run start",
-      "container": "node:22-alpine",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
+  "variables": [
     {
-      "mount_path": "/app",
-      "description": "Application Directory"
-    }
-  ],
-  "ports": [
-    {
-      "port": 3000,
-      "protocol": "tcp",
-      "description": "HTTP Port"
+      "name": "Port",
+      "description": "Port to run the application on",
+      "env_variable": "PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
     }
   ]
 }

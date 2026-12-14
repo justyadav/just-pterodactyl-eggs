@@ -1,43 +1,29 @@
 {
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
   "name": "MongoDB Database",
-  "description": "MongoDB NoSQL database server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
-  "version": "1.0.0",
-  "docker_images": [
-    "mongo:7.0"
-  ],
+  "description": "MongoDB NoSQL database server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "mongo:7.0": "mongo:7.0"
+  },
   "startup": "mongod --bind_ip_all",
-  "environment": {
-    "MONGO_INITDB_DATABASE": {
-      "description": "Default database to create",
-      "user_viewable": true,
-      "user_editable": true,
-      "value": "admin"
-    }
+  "config": {
+    "config_files": "{}",
+    "startup": "{\n    \"done\": \"Done\"\n}",
+    "logs": "{}",
+    "stop": "^^C"
   },
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'MongoDB initialization complete.'",
       "container": "mongo:7.0",
       "entrypoint": "sh"
-    },
-    "entry": {
-      "script": "#!/bin/sh\nexec mongod --bind_ip_all",
-      "container": "mongo:7.0",
-      "entrypoint": "sh"
     }
   },
-  "mounts": [
-    {
-      "mount_path": "/data/db",
-      "description": "MongoDB Data Directory"
-    }
-  ],
-  "ports": [
-    {
-      "port": 27017,
-      "protocol": "tcp",
-      "description": "MongoDB Port"
-    }
-  ]
+  "variables": []
 }

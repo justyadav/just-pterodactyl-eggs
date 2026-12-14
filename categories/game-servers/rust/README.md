@@ -6,6 +6,11 @@ Pterodactyl Panel egg for running Rust survival game dedicated server (`didstopi
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
+## Egg Contributor
+Website: [enderbot.bond](https://enderbot.bond)
+Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
+Discord: `yadauvanshi1816_`
+
 ## Features
 - Rust dedicated server (official Facepunch build)
 - Automatic updates via SteamCMD

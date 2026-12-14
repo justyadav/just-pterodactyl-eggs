@@ -6,6 +6,11 @@ Pterodactyl Panel egg for running Apache HTTP Server (`httpd:alpine`).
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
+## Egg Contributor
+Website: [enderbot.bond](https://enderbot.bond)  
+Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)  
+Discord: `yadauvanshi1816_`
+
 ## Features
 - Lightweight Apache container (`httpd:alpine`)
 - Serving static HTML, CSS, JS files out of the box

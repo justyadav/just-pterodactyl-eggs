@@ -6,6 +6,11 @@ Pterodactyl Panel egg for running Counter-Strike 2 dedicated server (`cm2network
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
+## Egg Contributor
+Website: [enderbot.bond](https://enderbot.bond)
+Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)
+Discord: `yadauvanshi1816_`
+
 ## Features
 - CS2 dedicated server (Source 2 engine)
 - Automatic updates via SteamCMD

@@ -6,6 +6,11 @@ Pterodactyl Panel egg for running Node.js Telegram bots (Telegraf, node-telegram
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
+## Egg Contributor
+Website: [enderbot.bond](https://enderbot.bond)  
+Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)  
+Discord: `yadauvanshi1816_`
+
 ## Features
 - **Runtime**: Node.js 20 LTS (`node:20-slim`)
 - Automated package installation

@@ -21,9 +21,11 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'CouchDB initialization complete.'",
-      "container": "couchdb:3.4",
-      "entrypoint": "sh"
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
     }
   },
-  "variables": []
+  "variables": [],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

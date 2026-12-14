@@ -21,8 +21,8 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'ARK server installation complete.'",
-      "container": "hermsi/ark-server:latest",
-      "entrypoint": "sh"
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
     }
   },
   "variables": [
@@ -33,7 +33,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Server Map",
@@ -42,7 +43,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": "TheIsland"
     },
     {
       "name": "Server Password",
@@ -51,7 +53,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Admin Password",
@@ -60,7 +63,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Max Players",
@@ -69,7 +73,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Game Mod Ids",
@@ -78,7 +83,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Update On Start",
@@ -87,7 +93,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Pre Update Backup",
@@ -96,7 +103,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Backup On Stop",
@@ -105,7 +113,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Warn On Stop",
@@ -114,7 +123,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Enable Crossplay",
@@ -123,7 +133,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Disable Battleye",
@@ -132,7 +143,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Game Client Port",
@@ -141,7 +153,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Rcon Port",
@@ -150,7 +163,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Server List Port",
@@ -159,7 +173,10 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     }
-  ]
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

@@ -21,8 +21,8 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'Prometheus installation complete.'",
-      "container": "prom/prometheus:latest",
-      "entrypoint": "sh"
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
     }
   },
   "variables": [
@@ -33,7 +33,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Retention Time",
@@ -42,7 +43,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Retention Size",
@@ -51,7 +53,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Enable Admin Api",
@@ -60,7 +63,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Enable Lifecycle",
@@ -69,7 +73,10 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     }
-  ]
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

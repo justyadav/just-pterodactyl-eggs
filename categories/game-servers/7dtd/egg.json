@@ -21,8 +21,8 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho '7 Days to Die server installation complete.'",
-      "container": "didstopia/7dtd-server:latest",
-      "entrypoint": "sh"
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
     }
   },
   "variables": [
@@ -33,7 +33,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": "7 Days to Die Server"
     },
     {
       "name": "Server Password",
@@ -42,7 +43,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Max Players",
@@ -51,7 +53,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Game Port",
@@ -60,7 +63,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Telnet Port",
@@ -69,7 +73,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Telnet Password",
@@ -78,7 +83,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Game World",
@@ -87,7 +93,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Game Difficulty",
@@ -96,7 +103,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Control Panel Enabled",
@@ -105,7 +113,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Control Panel Port",
@@ -114,7 +123,10 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     }
-  ]
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

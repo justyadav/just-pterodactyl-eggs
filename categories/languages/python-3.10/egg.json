@@ -21,9 +21,11 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/bash\nset -e\napt-get update -y && apt-get install -y --no-install-recommends build-essential libssl-dev libffi-dev python3-dev git curl wget ca-certificates\napt-get clean && rm -rf /var/lib/apt/lists/*\npython3 -m pip install --upgrade --no-cache-dir pip setuptools wheel\nif [ -n \"{{REQUIREMENTS_FILE}}\" ] && [ -f \"{{REQUIREMENTS_FILE}}\" ]; then\n    python3 -m pip install --no-cache-dir -r \"{{REQUIREMENTS_FILE}}\"\nfi",
-      "container": "python:3.10-slim",
-      "entrypoint": "bash"
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
     }
   },
-  "variables": []
+  "variables": [],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

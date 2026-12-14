@@ -21,9 +21,11 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/bash\nset -e\napt-get update -y && apt-get install -y --no-install-recommends git curl build-essential\napt-get clean && rm -rf /var/lib/apt/lists/*\nif [ -f \"package.json\" ]; then\n    npm install --omit=dev --no-audit --no-fund\nelse\n    npm init -y\n    npm install discord.js dotenv\nfi\nif [ ! -f \"{{MAIN_FILE}}\" ]; then\n    cat > \"{{MAIN_FILE}}\" << 'EOF'\nconst { Client, GatewayIntentBits } = require('discord.js');\nconst client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });\n\nclient.once('ready', () => {\n    console.log(`Logged in as ${client.user.tag}!`);\n});\n\nclient.on('messageCreate', message => {\n    if (message.content === '!ping') {\n        message.reply('Pong!');\n    }\n});\n\nclient.login(process.env.BOT_TOKEN);\nEOF\nfi",
-      "container": "node:20-slim",
-      "entrypoint": "bash"
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
     }
   },
-  "variables": []
+  "variables": [],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

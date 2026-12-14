@@ -21,9 +21,11 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/bash\nset -e\napt-get update -y && apt-get install -y --no-install-recommends git curl build-essential libffi-dev libssl-dev\napt-get clean && rm -rf /var/lib/apt/lists/*\npython3 -m pip install --upgrade pip setuptools wheel\nif [ -f \"{{REQUIREMENTS_FILE}}\" ]; then\n    python3 -m pip install --no-cache-dir -r \"{{REQUIREMENTS_FILE}}\"\nelse\n    python3 -m pip install --no-cache-dir discord.py python-dotenv\nfi\nif [ ! -f \"{{MAIN_FILE}}\" ]; then\n    cat > \"{{MAIN_FILE}}\" << 'EOF'\nimport os\nimport discord\n\nintents = discord.Intents.default()\nintents.message_content = True\nclient = discord.Client(intents=intents)\n\n@client.event\nasync def on_ready():\n    print(f'Logged in as {client.user}!')\n\n@client.event\nasync def on_message(message):\n    if message.author == client.user:\n        return\n    if message.content.startswith('!ping'):\n        await message.channel.send('Pong!')\n\nclient.run(os.getenv('BOT_TOKEN'))\nEOF\nfi",
-      "container": "python:3.11-slim",
-      "entrypoint": "bash"
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
     }
   },
-  "variables": []
+  "variables": [],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

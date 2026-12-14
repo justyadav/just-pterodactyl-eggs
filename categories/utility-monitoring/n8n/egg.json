@@ -21,8 +21,8 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'n8n installation complete.'",
-      "container": "n8nio/n8n:latest",
-      "entrypoint": "sh"
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
     }
   },
   "variables": [
@@ -33,7 +33,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "N8N Port",
@@ -42,7 +43,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "N8N Protocol",
@@ -51,7 +53,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Webhook Url",
@@ -60,7 +63,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "N8N Basic Auth Active",
@@ -69,7 +73,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": "true"
     },
     {
       "name": "N8N Basic Auth User",
@@ -78,7 +83,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": "admin"
     },
     {
       "name": "N8N Basic Auth Password",
@@ -87,7 +93,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": "password"
     },
     {
       "name": "Db Type",
@@ -96,7 +103,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Db Sqlite Database",
@@ -105,7 +113,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Db Postgresdb Host",
@@ -114,7 +123,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Db Postgresdb Port",
@@ -123,7 +133,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Db Postgresdb Database",
@@ -132,7 +143,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Db Postgresdb User",
@@ -141,7 +153,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Db Postgresdb Password",
@@ -150,7 +163,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Executions Mode",
@@ -159,7 +173,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Queue Bull Redis Host",
@@ -168,7 +183,10 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     }
-  ]
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

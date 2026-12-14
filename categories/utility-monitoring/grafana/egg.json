@@ -21,8 +21,8 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/sh\necho 'Grafana installation complete.'",
-      "container": "grafana/grafana:latest",
-      "entrypoint": "sh"
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
     }
   },
   "variables": [
@@ -33,7 +33,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Gf Security Admin User",
@@ -42,7 +43,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": "admin"
     },
     {
       "name": "Gf Security Admin Password",
@@ -51,7 +53,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": "admin"
     },
     {
       "name": "Gf Install Plugins",
@@ -60,7 +63,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Gf Database Type",
@@ -69,7 +73,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Gf Database Host",
@@ -78,7 +83,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Gf Database Name",
@@ -87,7 +93,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Gf Database User",
@@ -96,7 +103,8 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     },
     {
       "name": "Gf Database Password",
@@ -105,7 +113,10 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
-      "field_type": "text"
+      "field_type": "text",
+      "default_value": ""
     }
-  ]
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

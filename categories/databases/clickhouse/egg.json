@@ -13,10 +13,10 @@
   },
   "startup": "clickhouse-server",
   "config": {
-    "config_files": "{}",
     "startup": "{\n    \"done\": \"Done\"\n}",
     "logs": "{}",
-    "stop": "^^C"
+    "stop": "stop",
+    "files": "{}"
   },
   "scripts": {
     "installation": {

@@ -13,10 +13,10 @@
   },
   "startup": "/home/steam/server/FactoryServer.sh -log -Port={{GAME_PORT}} -QueryPort={{QUERY_PORT}} -BeaconPort={{BEACON_PORT}} -MultiHome=0.0.0.0",
   "config": {
-    "config_files": "{}",
     "startup": "{\n    \"done\": \"Done\"\n}",
     "logs": "{}",
-    "stop": "^^C"
+    "stop": "stop",
+    "files": "{}"
   },
   "scripts": {
     "installation": {

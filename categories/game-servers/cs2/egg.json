@@ -13,10 +13,10 @@
   },
   "startup": "./srcds_run -game cs2 -console -usercon +game_type 0 +game_mode 1 +map de_dust2 +maxplayers {{MAX_PLAYERS}} +hostname \"{{HOSTNAME}}\" +rcon_password \"{{RCON_PASSWORD}}\" +sv_password \"{{SERVER_PASSWORD}}\" -port {{SERVER_PORT}}",
   "config": {
-    "config_files": "{}",
     "startup": "{\n    \"done\": \"Done\"\n}",
     "logs": "{}",
-    "stop": "^^C"
+    "stop": "stop",
+    "files": "{}"
   },
   "scripts": {
     "installation": {

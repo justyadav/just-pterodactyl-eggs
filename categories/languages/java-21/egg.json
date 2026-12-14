@@ -13,10 +13,10 @@
   },
   "startup": "java -Xms{{SERVER_MEMORY}} -Xmx{{SERVER_MEMORY}} -jar {{JAR_FILE}}",
   "config": {
-    "config_files": "{}",
     "startup": "{\n    \"done\": \"Done\"\n}",
     "logs": "{}",
-    "stop": "^^C"
+    "stop": "stop",
+    "files": "{}"
   },
   "scripts": {
     "installation": {

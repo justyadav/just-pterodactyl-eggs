@@ -13,10 +13,10 @@
   },
   "startup": "/opt/factorio/bin/x64/factorio --start-server-load-latest --server-settings /data/server-settings.json --server-banlist /data/server-banlist.json --server-whitelist /data/server-whitelist.json --server-adminlist /data/server-adminlist.json --port {{PORT}}",
   "config": {
-    "config_files": "{}",
     "startup": "{\n    \"done\": \"Done\"\n}",
     "logs": "{}",
-    "stop": "^^C"
+    "stop": "stop",
+    "files": "{}"
   },
   "scripts": {
     "installation": {

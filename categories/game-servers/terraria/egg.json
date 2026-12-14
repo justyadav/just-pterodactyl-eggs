@@ -13,10 +13,10 @@
   },
   "startup": "/usr/bin/terraria-server -config /config/serverconfig.txt",
   "config": {
-    "config_files": "{}",
     "startup": "{\n    \"done\": \"Done\"\n}",
     "logs": "{}",
-    "stop": "^^C"
+    "stop": "stop",
+    "files": "{}"
   },
   "scripts": {
     "installation": {

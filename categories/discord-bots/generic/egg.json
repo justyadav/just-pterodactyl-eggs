@@ -14,10 +14,10 @@
   },
   "startup": "if [ -f \"requirements.txt\" ]; then python3 {{MAIN_FILE}}; else node {{MAIN_FILE}}; fi",
   "config": {
-    "config_files": "{}",
     "startup": "{\n    \"done\": \"Done\"\n}",
     "logs": "{}",
-    "stop": "^^C"
+    "stop": "stop",
+    "files": "{}"
   },
   "scripts": {
     "installation": {

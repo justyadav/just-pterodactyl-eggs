@@ -13,10 +13,10 @@
   },
   "startup": "php artisan serve --host=0.0.0.0 --port=8000",
   "config": {
-    "config_files": "{}",
     "startup": "{\n    \"done\": \"Done\"\n}",
     "logs": "{}",
-    "stop": "^^C"
+    "stop": "stop",
+    "files": "{}"
   },
   "scripts": {
     "installation": {

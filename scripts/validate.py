@@ -55,7 +55,9 @@ REQUIRED_EGG_FIELDS_V2 = [
 ]
 
 REQUIRED_META_FIELDS = ["version"]
-REQUIRED_CONFIG_FIELDS = ["config_files", "startup", "logs", "stop"]
+# PTDL_v2 uses 'files' key in config (official format), but some eggs may use 'config_files'
+# We accept either for validation
+REQUIRED_CONFIG_FIELDS = ["startup", "logs", "stop"]
 REQUIRED_SCRIPTS_FIELDS = ["installation"]
 REQUIRED_INSTALLATION_FIELDS = ["script", "container", "entrypoint"]
 REQUIRED_VARIABLE_FIELDS = ["name", "description", "env_variable", "user_viewable", "user_editable", "rules", "field_type"]
@@ -220,6 +222,11 @@ def validate_egg_json(egg_path: Path) -> Tuple[bool, List[str], Dict[str, Any]]:
         if not isinstance(config, dict):
             errors.append("'config' must be an object")
         else:
+            # Check for either 'files' (official PTDL_v2) or 'config_files' (legacy)
+            has_files = "files" in config or "config_files" in config
+            if not has_files:
+                errors.append("Missing required config field: 'files' (or 'config_files')")
+            
             for field in REQUIRED_CONFIG_FIELDS:
                 if field not in config:
                     errors.append(f"Missing required config field: '{field}'")

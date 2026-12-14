@@ -8,41 +8,30 @@
   "description": "Lightweight Minecraft Fabric modded server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [
     "eula",
-    "java_version",
     "pid_limit"
   ],
   "file_denylist": [],
   "docker_images": {
-    "Minecraft Server": "itzg/minecraft-server:latest"
+    "Minecraft Server (itzg)": "itzg/minecraft-server:latest"
   },
-  "startup": "java -Xms128M -XX:MaxRAMPercentage=95.0 -Dterminal.jline=false -Dterminal.ansi=true -jar {{SERVER_JARFILE}}",
+  "startup": "/start",
   "config": {
     "files": "{\"server.properties\": {\"parser\": \"properties\", \"find\": {\"server-ip\": \"0.0.0.0\", \"server-port\": \"{{server.build.default.port}}\", \"query.port\": \"{{server.build.default.port}}\"}}}",
-    "startup": "{\"done\": \")! For help, type \\\"\"}",
+    "startup": "{\"done\": \"Done (\"}",
     "logs": "{}",
     "stop": "stop"
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/ash\n# Minecraft Installation Script using itzg/minecraft-server\n# Server Files: /mnt/server\n\ncd /mnt/server\n\n# The itzg image handles installation via environment variables\n# Just ensure we have a server.jar symlink for the startup command\nif [ ! -f server.jar ]; then\n    ln -s paper.jar server.jar 2>/dev/null || true\nfi\n\necho \"Installation complete. Server will download on first start via itzg image.\"\n",
+      "script": "#!/bin/ash\n# Minecraft Fabric Installation - itzg/minecraft-server handles everything via env vars\n# Server Files: /mnt/server\n\ncd /mnt/server\n\napk add --no-cache curl jq 2>/dev/null || true\n\n# itzg downloads Fabric installer + loader on first start via TYPE=FABRIC + VERSION\n# FABRIC_VERSION can be set to pin loader version (optional)\necho \"Installation complete. Server will download Fabric on first start via itzg image.\"\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }
   },
   "variables": [
     {
-      "name": "Server Jar File",
-      "description": "The name of the server jarfile to run the server with.",
-      "env_variable": "SERVER_JARFILE",
-      "default_value": "server.jar",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "required|regex:/^([\\w\\d._-]+)(\\.jar)$/",
-      "field_type": "text"
-    },
-    {
       "name": "Minecraft Version",
-      "description": "The version of minecraft to download. Leave at latest to always get the latest version.",
+      "description": "Minecraft version (e.g., 1.20.4, latest, snapshot).",
       "env_variable": "VERSION",
       "default_value": "latest",
       "user_viewable": true,
@@ -51,23 +40,23 @@
       "field_type": "text"
     },
     {
+      "name": "Fabric Loader Version",
+      "description": "Fabric loader version (e.g., 0.15.11). Leave blank for latest compatible.",
+      "env_variable": "FABRIC_VERSION",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:20",
+      "field_type": "text"
+    },
+    {
       "name": "Server Type",
-      "description": "The server type (PAPER, FABRIC, FORGE, VANILLA, VELOCITY, BUNGEECORD).",
+      "description": "Server type (fixed to FABRIC for this egg).",
       "env_variable": "TYPE",
       "default_value": "FABRIC",
       "user_viewable": true,
       "user_editable": false,
-      "rules": "required|string|max:20",
-      "field_type": "text"
-    },
-    {
-      "name": "Memory",
-      "description": "Memory allocation (e.g., 2G, 4G).",
-      "env_variable": "SERVER_MEMORY",
-      "default_value": "2G",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "nullable|string",
+      "rules": "required|in:FABRIC",
       "field_type": "text"
     },
     {
@@ -77,27 +66,47 @@
       "default_value": "TRUE",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "required|string",
+      "rules": "required|in:TRUE,FALSE",
+      "field_type": "text"
+    },
+    {
+      "name": "Memory (JVM)",
+      "description": "JVM heap (e.g., 2G, 4G). Mapped from server allocation automatically.",
+      "env_variable": "MEMORY",
+      "default_value": "{{SERVER_MEMORY}}M",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "JVM Flags",
+      "description": "Additional JVM flags.",
+      "env_variable": "JVM_OPTS",
+      "default_value": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
       "field_type": "text"
     },
     {
       "name": "Difficulty",
-      "description": "Server difficulty (peaceful, easy, normal, hard).",
+      "description": "Server difficulty.",
       "env_variable": "DIFFICULTY",
       "default_value": "easy",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "nullable|string",
+      "rules": "nullable|in:peaceful,easy,normal,hard",
       "field_type": "text"
     },
     {
       "name": "Gamemode",
-      "description": "Default gamemode (survival, creative, adventure, spectator).",
+      "description": "Default gamemode.",
       "env_variable": "GAMEMODE",
       "default_value": "survival",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "nullable|string",
+      "rules": "nullable|in:survival,creative,adventure,spectator",
       "field_type": "text"
     },
     {
@@ -107,24 +116,44 @@
       "default_value": "Fabric Server by Ultimate Pterodactyl Eggs",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "nullable|string",
+      "rules": "nullable|string|max:128",
       "field_type": "text"
     },
     {
       "name": "Online Mode",
-      "description": "Enable online mode (authentication).",
+      "description": "Enable online mode.",
       "env_variable": "ONLINE_MODE",
       "default_value": "TRUE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:TRUE,FALSE",
+      "field_type": "text"
+    },
+    {
+      "name": "Max Players",
+      "description": "Maximum concurrent players.",
+      "env_variable": "MAX_PLAYERS",
+      "default_value": "20",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|integer|min:1|max:1000",
+      "field_type": "number"
+    },
+    {
+      "name": "Level Type",
+      "description": "World generator type.",
+      "env_variable": "LEVEL_TYPE",
+      "default_value": "default",
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
       "field_type": "text"
     },
     {
-      "name": "Max Players",
-      "description": "Maximum players.",
-      "env_variable": "MAX_PLAYERS",
-      "default_value": "20",
+      "name": "Seed",
+      "description": "World seed (blank for random).",
+      "env_variable": "SEED",
+      "default_value": "",
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",

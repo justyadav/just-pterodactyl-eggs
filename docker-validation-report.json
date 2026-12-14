@@ -243,7 +243,7 @@
     {
       "egg": "categories\\web-hosting\\wordpress",
       "image": "wordpress:php8.3-fpm-alpine",
-      "exists": true
+      "exists": false
     }
   ],
   "passed": [
@@ -438,12 +438,14 @@
     {
       "egg": "categories\\web-hosting\\nginx",
       "image": "nginx:alpine"
-    },
-    {
-      "egg": "categories\\web-hosting\\wordpress",
-      "image": "wordpress:php8.3-fpm-alpine"
     }
   ],
-  "failed": [],
+  "failed": [
+    {
+      "egg": "categories\\web-hosting\\wordpress",
+      "image": "wordpress:php8.3-fpm-alpine",
+      "error": "Error checking wordpress:php8.3-fpm-alpine: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))"
+    }
+  ],
   "warnings": []
 }

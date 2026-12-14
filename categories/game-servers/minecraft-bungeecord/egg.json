@@ -7,42 +7,30 @@
   "author": "YADUVANSHI1816_",
   "description": "Classic Minecraft BungeeCord proxy server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [
-    "eula",
-    "java_version",
     "pid_limit"
   ],
   "file_denylist": [],
   "docker_images": {
-    "Minecraft Server": "itzg/minecraft-server:latest"
+    "Minecraft Server (itzg)": "itzg/minecraft-server:latest"
   },
-  "startup": "java -Xms128M -XX:MaxRAMPercentage=95.0 -Dterminal.jline=false -Dterminal.ansi=true -jar {{SERVER_JARFILE}}",
+  "startup": "/start",
   "config": {
-    "files": "{\"server.properties\": {\"parser\": \"properties\", \"find\": {\"server-ip\": \"0.0.0.0\", \"server-port\": \"{{server.build.default.port}}\", \"query.port\": \"{{server.build.default.port}}\"}}}",
-    "startup": "{\"done\": \")! For help, type \\\"\"}",
+    "files": "{\"config.yml\": {\"parser\": \"yaml\", \"find\": {\"listeners.0.host\": \"0.0.0.0:{{server.build.default.port}}\"}}}",
+    "startup": "{\"done\": \"Listening on\"}",
     "logs": "{}",
-    "stop": "stop"
+    "stop": "end"
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/ash\n# Minecraft Installation Script using itzg/minecraft-server\n# Server Files: /mnt/server\n\ncd /mnt/server\n\n# The itzg image handles installation via environment variables\n# Just ensure we have a server.jar symlink for the startup command\nif [ ! -f server.jar ]; then\n    ln -s paper.jar server.jar 2>/dev/null || true\nfi\n\necho \"Installation complete. Server will download on first start via itzg image.\"\n",
+      "script": "#!/bin/ash\n# BungeeCord Proxy Installation - itzg/minecraft-server handles everything via env vars\n# Server Files: /mnt/server\n\ncd /mnt/server\napk add --no-cache curl jq 2>/dev/null || true\necho \"Installation complete. itzg image handles BungeeCord download via TYPE=BUNGEECORD.\"\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }
   },
   "variables": [
     {
-      "name": "Server Jar File",
-      "description": "The name of the server jarfile to run the server with.",
-      "env_variable": "SERVER_JARFILE",
-      "default_value": "server.jar",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "required|regex:/^([\\w\\d._-]+)(\\.jar)$/",
-      "field_type": "text"
-    },
-    {
-      "name": "Minecraft Version",
-      "description": "The version of minecraft to download. Leave at latest to always get the latest version.",
+      "name": "BungeeCord Version",
+      "description": "BungeeCord version. Leave at latest.",
       "env_variable": "VERSION",
       "default_value": "latest",
       "user_viewable": true,
@@ -52,49 +40,29 @@
     },
     {
       "name": "Server Type",
-      "description": "The server type (PAPER, FABRIC, FORGE, VANILLA, VELOCITY, BUNGEECORD).",
+      "description": "Fixed to BUNGEECORD.",
       "env_variable": "TYPE",
       "default_value": "BUNGEECORD",
       "user_viewable": true,
       "user_editable": false,
-      "rules": "required|string|max:20",
+      "rules": "required|in:BUNGEECORD",
       "field_type": "text"
     },
     {
-      "name": "Memory",
-      "description": "Memory allocation (e.g., 2G, 4G).",
-      "env_variable": "SERVER_MEMORY",
-      "default_value": "1G",
+      "name": "Memory (JVM)",
+      "description": "JVM heap. Mapped from server allocation.",
+      "env_variable": "MEMORY",
+      "default_value": "{{SERVER_MEMORY}}M",
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
       "field_type": "text"
     },
     {
-      "name": "EULA",
-      "description": "Accept Minecraft EULA (TRUE/FALSE).",
-      "env_variable": "EULA",
-      "default_value": "TRUE",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "required|string",
-      "field_type": "text"
-    },
-    {
-      "name": "Difficulty",
-      "description": "Server difficulty (peaceful, easy, normal, hard).",
-      "env_variable": "DIFFICULTY",
-      "default_value": "easy",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "nullable|string",
-      "field_type": "text"
-    },
-    {
-      "name": "Gamemode",
-      "description": "Default gamemode (survival, creative, adventure, spectator).",
-      "env_variable": "GAMEMODE",
-      "default_value": "survival",
+      "name": "JVM Flags",
+      "description": "Additional JVM flags.",
+      "env_variable": "JVM_OPTS",
+      "default_value": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200",
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",
@@ -107,28 +75,28 @@
       "default_value": "BungeeCord Proxy by Ultimate Pterodactyl Eggs",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "nullable|string",
+      "rules": "nullable|string|max:128",
       "field_type": "text"
     },
     {
       "name": "Online Mode",
-      "description": "Enable online mode (authentication).",
+      "description": "Enable online mode (UUID forwarding).",
       "env_variable": "ONLINE_MODE",
       "default_value": "TRUE",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "nullable|string",
+      "rules": "required|in:TRUE,FALSE",
       "field_type": "text"
     },
     {
       "name": "Max Players",
-      "description": "Maximum players.",
+      "description": "Maximum concurrent players.",
       "env_variable": "MAX_PLAYERS",
       "default_value": "100",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "nullable|string",
-      "field_type": "text"
+      "rules": "nullable|integer|min:1|max:1000",
+      "field_type": "number"
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",

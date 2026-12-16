@@ -5,7 +5,7 @@
   },
   "name": "MySQL Database",
   "author": "YADUVANSHI1816_",
-  "description": "MySQL open-source relational database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "MySQL open-source relational database. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

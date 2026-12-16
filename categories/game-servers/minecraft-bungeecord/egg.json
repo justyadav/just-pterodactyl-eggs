@@ -5,7 +5,7 @@
   },
   "name": "Minecraft BungeeCord Proxy",
   "author": "YADUVANSHI1816_",
-  "description": "Classic Minecraft BungeeCord proxy server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Classic Minecraft BungeeCord proxy server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [
     "pid_limit"
   ],
@@ -72,7 +72,7 @@
       "name": "Motd",
       "description": "Message of the day.",
       "env_variable": "MOTD",
-      "default_value": "BungeeCord Proxy by Ultimate Pterodactyl Eggs",
+      "default_value": "BungeeCord Proxy by Just Pterodactyl Eggs",
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string|max:128",

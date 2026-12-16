@@ -5,7 +5,7 @@
   },
   "name": "Python 3.12",
   "author": "YADUVANSHI1816_",
-  "description": "Python 3.12 runtime for hosting Python applications, bots, scripts, and web services. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Python 3.12 runtime for hosting Python applications, bots, scripts, and web services. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

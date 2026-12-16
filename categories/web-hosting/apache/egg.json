@@ -5,7 +5,7 @@
   },
   "name": "Apache Web Server",
   "author": "YADUVANSHI1816_",
-  "description": "Apache HTTP Server egg for static and dynamic hosting. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Apache HTTP Server egg for static and dynamic hosting. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

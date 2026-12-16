@@ -5,7 +5,7 @@
   },
   "name": "InfluxDB Time-Series Database",
   "author": "YADUVANSHI1816_",
-  "description": "InfluxDB time-series database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "InfluxDB time-series database. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

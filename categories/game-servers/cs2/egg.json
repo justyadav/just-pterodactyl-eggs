@@ -5,7 +5,7 @@
   },
   "name": "Counter-Strike 2 Server",
   "author": "YADUVANSHI1816_",
-  "description": "Counter-Strike 2 dedicated server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Counter-Strike 2 dedicated server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

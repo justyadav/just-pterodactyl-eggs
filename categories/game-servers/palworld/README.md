@@ -29,7 +29,7 @@ Discord: `yadauvanshi1816_`
 | Variable | Description | Default |
 |----------|-------------|---------|
 | SERVER_NAME | Server name | Palworld Server |
-| SERVER_DESCRIPTION | Server description | Palworld Server by Ultimate Pterodactyl Eggs |
+| SERVER_DESCRIPTION | Server description | Palworld Server by Just Pterodactyl Eggs |
 | SERVER_PASSWORD | Server password | (none) |
 | ADMIN_PASSWORD | Admin password | adminpass |
 | PUBLIC | Public server (true/false) | true |

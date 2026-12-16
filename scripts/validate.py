@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ultimate Pterodactyl Eggs - Validation Script
+Just Pterodactyl Eggs - Validation Script
 
 This script validates:
 1. Repository structure
@@ -522,7 +522,7 @@ def validate_single_egg(egg_path: Path) -> Tuple[bool, List[str]]:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Validate Ultimate Pterodactyl Eggs repository",
+        description="Validate Just Pterodactyl Eggs repository",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -552,7 +552,7 @@ Examples:
     all_passed = True
     all_errors = []
 
-    print_header("Ultimate Pterodactyl Eggs - Validation")
+    print_header("Just Pterodactyl Eggs - Validation")
     print_info(f"Repository: {REPO_ROOT}")
     print_info(f"Creator: {CREATOR_NAME}")
 

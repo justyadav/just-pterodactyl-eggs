@@ -5,7 +5,7 @@
   },
   "name": "Minecraft Bedrock Server",
   "author": "YADUVANSHI1816_",
-  "description": "Official Minecraft Bedrock Dedicated Server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Official Minecraft Bedrock Dedicated Server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [
     "pid_limit"
   ],
@@ -52,7 +52,7 @@
       "name": "Server Name",
       "description": "Server name shown in server list.",
       "env_variable": "SERVER_NAME",
-      "default_value": "Bedrock Server by Ultimate Pterodactyl Eggs",
+      "default_value": "Bedrock Server by Just Pterodactyl Eggs",
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string|max:64",

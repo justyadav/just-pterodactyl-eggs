@@ -264,7 +264,7 @@ The validation script (`scripts/validate.py`) enforces:
 ```json
 {
   "name": "PaperMC 1.20.4",
-  "description": "PaperMC high-performance Minecraft server 1.20.4. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "PaperMC high-performance Minecraft server 1.20.4. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "author": "YADUVANSHI1816_",
   "version": "1.2.0",
   "docker_images": [

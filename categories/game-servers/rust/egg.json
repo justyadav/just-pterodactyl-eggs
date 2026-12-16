@@ -5,7 +5,7 @@
   },
   "name": "Rust Dedicated Server",
   "author": "YADUVANSHI1816_",
-  "description": "Rust survival game dedicated server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Rust survival game dedicated server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

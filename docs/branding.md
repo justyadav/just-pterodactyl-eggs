@@ -1,6 +1,6 @@
 # Branding Guidelines
 
-This document defines the branding requirements for the **Ultimate Pterodactyl Eggs** repository and all contributed eggs.
+This document defines the branding requirements for the **Just Pterodactyl Eggs** repository and all contributed eggs.
 
 ---
 
@@ -28,7 +28,7 @@ This document defines the branding requirements for the **Ultimate Pterodactyl E
 ## Original Project
 Created by: **YADUVANSHI1816_**
 
-Repository: https://github.com/YADUVANSHI1816_/ultimate-pterodactyl-eggs
+Repository: https://github.com/justyadav/just-pterodactyl-eggs
 ```
 
 **Variations NOT allowed:**
@@ -89,7 +89,7 @@ Contact: email@your-company.com
 The root `README.md` includes a custom banner:
 
 ```markdown
-# 🚀 Ultimate Pterodactyl Eggs
+# 🚀 Just Pterodactyl Eggs
 
 ### **Created & Maintained by YADUVANSHI1816_**
 ```
@@ -113,7 +113,7 @@ Brief description.
 ## Original Project
 Created by: **YADUVANSHI1816_**
 
-Repository: https://github.com/YADUVANSHI1816_/ultimate-pterodactyl-eggs
+Repository: https://github.com/justyadav/just-pterodactyl-eggs
 ```
 
 ---
@@ -136,7 +136,7 @@ Should mention the project:
 
 ```json
 {
-  "description": "Python 3.11 runtime for Pterodactyl. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_."
+  "description": "Python 3.11 runtime for Pterodactyl. Part of Just Pterodactyl Eggs by YADUVANSHI1816_."
 }
 ```
 
@@ -203,7 +203,7 @@ GitHub Actions (`.github/workflows/validate-eggs.yml`) runs branding validation 
 **A:** Keep the original creator attribution. Add your name to "Egg Contributor" if you made significant changes.
 
 ### Q: Can I use the project logo for my own marketing?
-**A:** The project name "Ultimate Pterodactyl Eggs" and creator name "YADUVANSHI1816_" are identifiers. You may reference the project but not imply endorsement.
+**A:** The project name "Just Pterodactyl Eggs" and creator name "YADUVANSHI1816_" are identifiers. You may reference the project but not imply endorsement.
 
 ---
 

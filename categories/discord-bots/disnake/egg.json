@@ -5,7 +5,7 @@
   },
   "name": "Disnake Bot",
   "author": "YADUVANSHI1816_",
-  "description": "Disnake bot hosting egg. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Disnake bot hosting egg. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {
@@ -13,19 +13,50 @@
   },
   "startup": "python3 {{MAIN_FILE}}",
   "config": {
-    "startup": "{\n    \"done\": \"Done\"\n}",
+    "startup": "{\n    \"done\": \"Bot is ready!\"\n}",
     "logs": "{}",
     "stop": "stop",
     "files": "{}"
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/bash\nset -e\napt-get update -y && apt-get install -y --no-install-recommends git curl build-essential\napt-get clean && rm -rf /var/lib/apt/lists/*\npython3 -m pip install --upgrade pip setuptools wheel disnake python-dotenv",
+      "script": "#!/bin/bash\nset -e\napt-get update -y && apt-get install -y --no-install-recommends git curl build-essential\napt-get clean && rm -rf /var/lib/apt/lists/*\npython3 -m pip install --upgrade pip setuptools wheel disnake python-dotenv\nif [ ! -f \"{{MAIN_FILE}}\" ]; then\n    cat > \"{{MAIN_FILE}}\" << 'EOF'\nimport os\nimport disnake\nfrom disnake.ext import commands\n\nintents = disnake.Intents.default()\nintents.message_content = True\nbot = commands.Bot(command_prefix='!', intents=intents)\n\n@bot.event\nasync def on_ready():\n    print(f'Logged in as {bot.user}!')\n    print(f'Application ID: {bot.application_id}')\n    print('Bot is ready!')\n\n@bot.command()\nasync def ping(ctx):\n    await ctx.send('Pong!')\n\nbot.run(os.getenv('BOT_TOKEN'))\nEOF\nfi\necho \"============================================\"\necho \"  Bot Configuration Required\"\necho \"============================================\"\necho \"Set the following variables in Pterodactyl:\"\necho \"  BOT_TOKEN        = Your Discord Bot Token\"\necho \"  APPLICATION_ID   = Your Discord Application ID\"\necho \"  MAIN_FILE        = Main Python file (default: main.py)\"\necho \"============================================\"\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }
   },
-  "variables": [],
+  "variables": [
+    {
+      "name": "Bot Token",
+      "description": "Discord Bot Token from Developer Portal (REQUIRED)",
+      "env_variable": "BOT_TOKEN",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Application ID",
+      "description": "Discord Application ID from Developer Portal (REQUIRED for slash commands)",
+      "env_variable": "APPLICATION_ID",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Main File",
+      "description": "Main Python file to run the bot",
+      "env_variable": "MAIN_FILE",
+      "default_value": "main.py",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    }
+  ],
   "exported_at": "2024-01-01T00:00:00+00:00",
   "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

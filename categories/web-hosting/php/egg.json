@@ -5,7 +5,7 @@
   },
   "name": "PHP Web Server",
   "author": "YADUVANSHI1816_",
-  "description": "PHP-FPM web server for dynamic PHP applications. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "PHP-FPM web server for dynamic PHP applications. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

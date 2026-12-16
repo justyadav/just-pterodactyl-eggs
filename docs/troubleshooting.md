@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-Common issues and solutions when using eggs from the **Ultimate Pterodactyl Eggs** repository.
+Common issues and solutions when using eggs from the **Just Pterodactyl Eggs** repository.
 
 ---
 

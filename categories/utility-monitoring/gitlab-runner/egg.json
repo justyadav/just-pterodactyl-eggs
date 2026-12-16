@@ -5,7 +5,7 @@
   },
   "name": "GitLab Runner",
   "author": "YADUVANSHI1816_",
-  "description": "GitLab CI/CD Runner for executing jobs. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "GitLab CI/CD Runner for executing jobs. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

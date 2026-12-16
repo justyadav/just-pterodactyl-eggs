@@ -58,4 +58,4 @@ When upgrading, always:
 ---
 
 **Egg Author:** YADUVANSHI1816_
-**Project:** Ultimate Pterodactyl Eggs
+**Project:** Just Pterodactyl Eggs

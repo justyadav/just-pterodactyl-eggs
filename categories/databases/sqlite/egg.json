@@ -5,7 +5,7 @@
   },
   "name": "SQLite Database",
   "author": "YADUVANSHI1816_",
-  "description": "SQLite lightweight file-based database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "SQLite lightweight file-based database. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

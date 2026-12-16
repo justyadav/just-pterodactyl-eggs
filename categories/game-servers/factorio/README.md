@@ -30,7 +30,7 @@ Discord: `yadauvanshi1816_`
 |----------|-------------|---------|
 | PORT | Game port | 34197 |
 | SERVER_NAME | Server name | Factorio Server |
-| SERVER_DESCRIPTION | Server description | Factorio Server by Ultimate Pterodactyl Eggs |
+| SERVER_DESCRIPTION | Server description | Factorio Server by Just Pterodactyl Eggs |
 | MAX_PLAYERS | Maximum players | 65535 |
 | VISIBILITY | Visibility (public, lan, hidden) | public |
 | GAME_PASSWORD | Game password | (none) |

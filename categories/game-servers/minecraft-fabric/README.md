@@ -33,7 +33,7 @@ Discord: `yadauvanshi1816_`
 | EULA | Accept EULA (must be TRUE) | TRUE |
 | DIFFICULTY | Server difficulty | easy |
 | GAMEMODE | Default gamemode | survival |
-| MOTD | Message of the day | Fabric Server by Ultimate Pterodactyl Eggs |
+| MOTD | Message of the day | Fabric Server by Just Pterodactyl Eggs |
 | ONLINE_MODE | Enable authentication | TRUE |
 | MAX_PLAYERS | Maximum players | 20 |
 

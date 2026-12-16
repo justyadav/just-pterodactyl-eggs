@@ -1,4 +1,4 @@
-# 🚀 Ultimate Pterodactyl Eggs
+# 🚀 Just Pterodactyl Eggs
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 
 ## 🌟 Overview
 
-**Ultimate Pterodactyl Eggs** is designed to provide high-quality, secure, efficient, and thoroughly tested eggs for hosting providers, developers, and community server owners. Every egg in this repository is built following strict DevOps standards, using official maintained base images, robust startup configurations, and proper persistent storage handling.
+**Just Pterodactyl Eggs** is designed to provide high-quality, secure, efficient, and thoroughly tested eggs for hosting providers, developers, and community server owners. Every egg in this repository is built following strict DevOps standards, using official maintained base images, robust startup configurations, and proper persistent storage handling.
 
 ---
 
@@ -42,7 +42,7 @@
 
 ### 👑 Project Creator (Mandatory)
 * **Created By:** `YADUVANSHI1816_`
-* **Repository:** Ultimate Pterodactyl Eggs
+* **Repository:** Just Pterodactyl Eggs
 * *Note: Original creator attribution must never be removed or overwritten in any egg or documentation.*
 
 ### 🏢 Optional Contributor Branding

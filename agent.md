@@ -1,4 +1,4 @@
-# Ultimate Pterodactyl Eggs Status & Roadmap
+# Just Pterodactyl Eggs Status & Roadmap
 
 ## Completed
 - **Planning & Foundation:** Repository structure, documentation templates, branding guidelines, MIT license, GitHub workflows, validation script.

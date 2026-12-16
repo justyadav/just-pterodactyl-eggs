@@ -5,7 +5,7 @@
   },
   "name": "Minecraft Vanilla Server",
   "author": "YADUVANSHI1816_",
-  "description": "Official Minecraft Vanilla server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Official Minecraft Vanilla server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [
     "eula",
     "pid_limit"
@@ -103,7 +103,7 @@
       "name": "Motd",
       "description": "Message of the day.",
       "env_variable": "MOTD",
-      "default_value": "Vanilla Server by Ultimate Pterodactyl Eggs",
+      "default_value": "Vanilla Server by Just Pterodactyl Eggs",
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string|max:128",

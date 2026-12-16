@@ -18,7 +18,7 @@ All server settings are configured via Pterodactyl's **Startup** → **Variables
 |----------|-------------|---------|
 | `VERSION` | Bedrock version (e.g., `1.20.80`, `latest`) | `latest` |
 | `EULA` | Accept Minecraft EULA | `TRUE` |
-| `SERVER_NAME` | Server display name | `Bedrock Server by Ultimate Pterodactyl Eggs` |
+| `SERVER_NAME` | Server display name | `Bedrock Server by Just Pterodactyl Eggs` |
 | `GAMEMODE` | Default gamemode | `survival` |
 | `DIFFICULTY` | Difficulty level | `easy` |
 | `MAX_PLAYERS` | Max player count | `10` |
@@ -49,9 +49,13 @@ All server settings are configured via Pterodactyl's **Startup** → **Variables
 - Xbox Live authentication requires `ONLINE_MODE=TRUE` (default)
 - Resource packs can be enforced with `TEXTUREPACK_REQUIRED=TRUE`
 
-## Branding
+## Original Project
+Created by: **YADUVANSHI1816_**
+Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
-**Original Project by YADUVANSHI1816_**  
-Egg Contributor: enderbot.bond | Instagram | Discord
+## Egg Contributor
+Website: [enderbot.bond](https://enderbot.bond)
+Instagram: [yaduvanshi1816_](https://instagram.com/yaduvanshi1816_)
+Discord: `yaduvanshi1816_`
 
-Part of **Ultimate Pterodactyl Eggs** collection.
+Part of **Just Pterodactyl Eggs** collection.

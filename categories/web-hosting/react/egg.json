@@ -5,7 +5,7 @@
   },
   "name": "React Static Site",
   "author": "YADUVANSHI1816_",
-  "description": "Nginx static server for React single-page applications. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Nginx static server for React single-page applications. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

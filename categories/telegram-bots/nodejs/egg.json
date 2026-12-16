@@ -5,7 +5,7 @@
   },
   "name": "Telegram Bot (Node.js)",
   "author": "YADUVANSHI1816_",
-  "description": "Telegram Bot egg powered by Node.js (telegraf/node-telegram-bot-api). Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Telegram Bot egg powered by Node.js (telegraf/node-telegram-bot-api). Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

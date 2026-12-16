@@ -5,7 +5,7 @@
   },
   "name": "Custom Web Environment",
   "author": "YADUVANSHI1816_",
-  "description": "Generic custom web server environment. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Generic custom web server environment. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

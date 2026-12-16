@@ -5,7 +5,7 @@
   },
   "name": "ClickHouse Analytics Database",
   "author": "YADUVANSHI1816_",
-  "description": "ClickHouse column-oriented OLAP database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "ClickHouse column-oriented OLAP database. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

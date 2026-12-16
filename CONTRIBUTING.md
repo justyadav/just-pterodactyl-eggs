@@ -1,6 +1,6 @@
-# Contributing to Ultimate Pterodactyl Eggs
+# Contributing to Just Pterodactyl Eggs
 
-Thank you for your interest in contributing to **Ultimate Pterodactyl Eggs**! This project is created and maintained by **YADUVANSHI1816_** and we welcome contributions from the community.
+Thank you for your interest in contributing to **Just Pterodactyl Eggs**! This project is created and maintained by **YADUVANSHI1816_** and we welcome contributions from the community.
 
 ---
 
@@ -29,7 +29,7 @@ By participating in this project, you agree to abide by our Code of Conduct:
 ## 🚀 Getting Started
 
 1. **Fork** the repository.
-2. **Clone** your fork: `git clone https://github.com/YOUR-USERNAME/ultimate-pterodactyl-eggs.git`
+2. **Clone** your fork: `git clone https://github.com/YOUR-USERNAME/just-pterodactyl-eggs.git`
 3. **Create a branch**: `git checkout -b feature/your-egg-name`
 4. **Add your egg** following the standards below.
 5. **Run validation**: `python scripts/validate.py`
@@ -117,7 +117,7 @@ Every `egg.json` **must** include:
 ## Original Project
 Created by: **YADUVANSHI1816_**
 
-Repository: https://github.com/YADUVANSHI1816_/ultimate-pterodactyl-eggs
+Repository: https://github.com/justyadav/just-pterodactyl-eggs
 ```
 
 **This attribution must NEVER be removed, modified, or obscured.**

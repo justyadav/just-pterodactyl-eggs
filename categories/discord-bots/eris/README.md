@@ -1,24 +1,40 @@
-# Eris Discord Bot Egg
+# Eris Bot
 
-Pterodactyl Panel egg for running Node.js Discord bots built with **Eris**.
+Eris Discord bot hosting egg with automatic npm install.
 
 ## Original Project
 Created by: **YADUVANSHI1816_**
 Repository: [just-pterodactyl-eggs](https://github.com/justyadav/just-pterodactyl-eggs)
 
 ## Egg Contributor
-Website: [enderbot.bond](https://enderbot.bond)  
-Instagram: [yadauvanshi1816_](https://instagram.com/yadauvanshi1816_)  
-Discord: `yadauvanshi1816_`
+Website: [enderbot.bond](https://enderbot.bond)
+Instagram: [yaduvanshi1816_](https://instagram.com/yaduvanshi1816_)
+Discord: `yaduvanshi1816_`
+
+## Required Configuration
+
+Set these variables in **Startup → Variables** before starting:
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `BOT_TOKEN` | Discord Bot Token from Developer Portal | ✅ Yes |
+| `APPLICATION_ID` | Discord Application ID (for slash commands) | ✅ Yes |
+| `MAIN_FILE` | Main JavaScript file (default: `index.js`) | ✅ Yes |
 
 ## Features
-- **Runtime**: Node.js 20 LTS (`node:20-slim`)
-- **Library**: Eris
-- Automated dependency installation (`npm install`) on first launch
-- Environment variable configuration for bot token and main entrypoint
 
-## Installation & Usage
-1. Import `egg.json` into your Pterodactyl Panel.
-2. Create a server using this egg.
-3. Configure `BOT_TOKEN` and `MAIN_FILE` (default: `index.js`).
-4. Upload your bot code and start the server.
+- Auto-installs `eris` and `dotenv` if no package.json
+- Generates starter bot template on first run
+- Supports slash commands via `APPLICATION_ID`
+- Ready detection: "Bot is ready!"
+
+## Links
+
+- **Website:** https://enderbot.bond
+- **Discord:** yaduvanshi1816_
+- **Instagram:** yaduvanshi1816_
+- **Repository:** https://github.com/justyadav/just-pterodactyl-eggs
+
+## License
+
+MIT

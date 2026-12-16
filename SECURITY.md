@@ -155,4 +155,4 @@ We take security seriously. If you discover a security vulnerability in this rep
 
 ---
 
-*This security policy applies to the Ultimate Pterodactyl Eggs repository and its egg configurations. It does not cover the Pterodactyl Panel software itself - please report Panel vulnerabilities to the Pterodactyl team directly.*
+*This security policy applies to the Just Pterodactyl Eggs repository and its egg configurations. It does not cover the Pterodactyl Panel software itself - please report Panel vulnerabilities to the Pterodactyl team directly.*

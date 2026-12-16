@@ -1,6 +1,6 @@
 # Installation Guide
 
-This guide explains how to import and use eggs from the **Ultimate Pterodactyl Eggs** repository in your Pterodactyl Panel or Pelican Panel.
+This guide explains how to import and use eggs from the **Just Pterodactyl Eggs** repository in your Pterodactyl Panel or Pelican Panel.
 
 ---
 

@@ -5,7 +5,7 @@
   },
   "name": "Minecraft Paper Server",
   "author": "YADUVANSHI1816_",
-  "description": "High-performance Minecraft Paper server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "High-performance Minecraft Paper server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [
     "eula",
     "pid_limit"
@@ -103,7 +103,7 @@
       "name": "Motd",
       "description": "Message of the day shown in server list.",
       "env_variable": "MOTD",
-      "default_value": "Paper Server by Ultimate Pterodactyl Eggs",
+      "default_value": "Paper Server by Just Pterodactyl Eggs",
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string|max:128",

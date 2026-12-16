@@ -5,7 +5,7 @@
   },
   "name": "MinIO",
   "author": "YADUVANSHI1816_",
-  "description": "High-performance S3-compatible object storage. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "High-performance S3-compatible object storage. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

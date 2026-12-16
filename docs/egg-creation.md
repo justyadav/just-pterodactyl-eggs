@@ -1,6 +1,6 @@
 # Egg Creation Guide
 
-This guide walks you through creating a professional, validated Pterodactyl egg for the **Ultimate Pterodactyl Eggs** repository.
+This guide walks you through creating a professional, validated Pterodactyl egg for the **Just Pterodactyl Eggs** repository.
 
 ---
 

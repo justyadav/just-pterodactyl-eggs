@@ -5,7 +5,7 @@
   },
   "name": "CouchDB Database",
   "author": "YADUVANSHI1816_",
-  "description": "Apache CouchDB document database. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Apache CouchDB document database. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

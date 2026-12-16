@@ -5,7 +5,7 @@
   },
   "name": "Laravel Web Application",
   "author": "YADUVANSHI1816_",
-  "description": "Laravel framework server with PHP-FPM and Nginx. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Laravel framework server with PHP-FPM and Nginx. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

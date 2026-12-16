@@ -5,7 +5,7 @@
   },
   "name": "Python 3.13",
   "author": "YADUVANSHI1816_",
-  "description": "Python 3.13 runtime for hosting modern Python applications, bots, and scripts. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "description": "Python 3.13 runtime for hosting modern Python applications, bots, and scripts. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

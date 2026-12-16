@@ -32,7 +32,7 @@ Discord: `yadauvanshi1816_`
 | MAX_PLAYERS | Maximum players | 8 |
 | PORT | Server port | 7777 |
 | PASSWORD | Server password | (none) |
-| MOTD | Message of the day | Terraria Server by Ultimate Pterodactyl Eggs |
+| MOTD | Message of the day | Terraria Server by Just Pterodactyl Eggs |
 | WORLD_NAME | World display name | My Terraria World |
 | DIFFICULTY | Difficulty (0=classic, 1=expert, 2=master, 3=journey) | 0 |
 | AUTOCREATE | Auto-create world size (1=small, 2=medium, 3=large) | 3 |

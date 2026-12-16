@@ -15,7 +15,7 @@ We take security seriously. If you discover a security vulnerability in this rep
 
 ### 📧 How to Report
 
-**Email:** security@yaduvanshi1816.dev (or create a private GitHub Security Advisory)
+**Email:** support@enderbot.bond (or create a private GitHub Security Advisory)
 
 **Please include:**
 - Description of the vulnerability.

@@ -150,8 +150,8 @@ We take security seriously. If you discover a security vulnerability in this rep
 ## Contact
 
 **Project Creator:** YADUVANSHI1816_
-**Security Email:** security@yaduvanshi1816.dev
-**GitHub:** [@YADUVANSHI1816](https://github.com/YADUVANSHI1816)
+**Security Email:** support@enderbot.bond
+**GitHub:** [@justyadav](https://github.com/justyadav)
 
 ---
 

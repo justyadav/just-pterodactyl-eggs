@@ -81,6 +81,11 @@
       "exists": true
     },
     {
+      "egg": "categories\\game-servers\\minecraft-bedrock",
+      "image": "itzg/minecraft-bedrock-server:latest",
+      "exists": true
+    },
+    {
       "egg": "categories\\game-servers\\minecraft-bungeecord",
       "image": "itzg/minecraft-server:latest",
       "exists": true
@@ -243,7 +248,7 @@
     {
       "egg": "categories\\web-hosting\\wordpress",
       "image": "wordpress:php8.3-fpm-alpine",
-      "exists": false
+      "exists": true
     }
   ],
   "passed": [
@@ -310,6 +315,10 @@
     {
       "egg": "categories\\game-servers\\factorio",
       "image": "factoriotools/factorio:latest"
+    },
+    {
+      "egg": "categories\\game-servers\\minecraft-bedrock",
+      "image": "itzg/minecraft-bedrock-server:latest"
     },
     {
       "egg": "categories\\game-servers\\minecraft-bungeecord",
@@ -438,14 +447,12 @@
     {
       "egg": "categories\\web-hosting\\nginx",
       "image": "nginx:alpine"
-    }
-  ],
-  "failed": [
+    },
     {
       "egg": "categories\\web-hosting\\wordpress",
-      "image": "wordpress:php8.3-fpm-alpine",
-      "error": "Error checking wordpress:php8.3-fpm-alpine: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))"
+      "image": "wordpress:php8.3-fpm-alpine"
     }
   ],
+  "failed": [],
   "warnings": []
 }

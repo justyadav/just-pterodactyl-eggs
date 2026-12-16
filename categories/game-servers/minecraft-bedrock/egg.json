@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "name": "Minecraft Bedrock Server",
+  "author": "YADUVANSHI1816_",
+  "description": "Official Minecraft Bedrock Dedicated Server. Part of Ultimate Pterodactyl Eggs by YADUVANSHI1816_.",
+  "features": [
+    "pid_limit"
+  ],
+  "file_denylist": [],
+  "docker_images": {
+    "Minecraft Bedrock Server (itzg)": "itzg/minecraft-bedrock-server:latest"
+  },
+  "startup": "/start",
+  "config": {
+    "files": "{\"server.properties\": {\"parser\": \"properties\", \"find\": {\"server-ip\": \"0.0.0.0\", \"server-port\": \"{{server.build.default.port}}\", \"server-portv6\": \"{{server.build.default.port}}\"}}}",
+    "startup": "{\"done\": \"Server started\"}",
+    "logs": "{}",
+    "stop": "stop"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/ash\n# Minecraft Bedrock Installation - itzg/minecraft-bedrock-server handles everything via env vars\n# Server Files: /mnt/server\n\ncd /mnt/server\n\napk add --no-cache curl jq 2>/dev/null || true\n\n# itzg downloads Bedrock server on first start via VERSION (optional)\necho \"Installation complete. Server will download Bedrock on first start via itzg image.\"\n",
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Bedrock Version",
+      "description": "Bedrock server version (e.g., 1.20.80, latest). Leave at latest for newest stable.",
+      "env_variable": "VERSION",
+      "default_value": "latest",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:20",
+      "field_type": "text"
+    },
+    {
+      "name": "EULA",
+      "description": "Accept Minecraft EULA (TRUE/FALSE). Must be TRUE to start.",
+      "env_variable": "EULA",
+      "default_value": "TRUE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:TRUE,FALSE",
+      "field_type": "text"
+    },
+    {
+      "name": "Server Name",
+      "description": "Server name shown in server list.",
+      "env_variable": "SERVER_NAME",
+      "default_value": "Bedrock Server by Ultimate Pterodactyl Eggs",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:64",
+      "field_type": "text"
+    },
+    {
+      "name": "Gamemode",
+      "description": "Default gamemode (survival, creative, adventure).",
+      "env_variable": "GAMEMODE",
+      "default_value": "survival",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|in:survival,creative,adventure",
+      "field_type": "text"
+    },
+    {
+      "name": "Difficulty",
+      "description": "Server difficulty (peaceful, easy, normal, hard).",
+      "env_variable": "DIFFICULTY",
+      "default_value": "easy",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|in:peaceful,easy,normal,hard",
+      "field_type": "text"
+    },
+    {
+      "name": "Max Players",
+      "description": "Maximum concurrent players.",
+      "env_variable": "MAX_PLAYERS",
+      "default_value": "10",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|integer|min:1|max:1000",
+      "field_type": "number"
+    },
+    {
+      "name": "Online Mode",
+      "description": "Enable online mode (Xbox Live authentication).",
+      "env_variable": "ONLINE_MODE",
+      "default_value": "TRUE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:TRUE,FALSE",
+      "field_type": "text"
+    },
+    {
+      "name": "Allow Cheats",
+      "description": "Allow cheats/commands.",
+      "env_variable": "ALLOW_CHEATS",
+      "default_value": "FALSE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:TRUE,FALSE",
+      "field_type": "text"
+    },
+    {
+      "name": "View Distance",
+      "description": "View distance in chunks (5-32).",
+      "env_variable": "VIEW_DISTANCE",
+      "default_value": "10",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|integer|min:5|max:32",
+      "field_type": "number"
+    },
+    {
+      "name": "Tick Distance",
+      "description": "Tick distance in chunks (4-12).",
+      "env_variable": "TICK_DISTANCE",
+      "default_value": "4",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|integer|min:4|max:12",
+      "field_type": "number"
+    },
+    {
+      "name": "Level Name",
+      "description": "World folder name.",
+      "env_variable": "LEVEL_NAME",
+      "default_value": "Bedrock level",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:32",
+      "field_type": "text"
+    },
+    {
+      "name": "Level Seed",
+      "description": "World seed (leave blank for random).",
+      "env_variable": "LEVEL_SEED",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Default Player Permission",
+      "description": "Default permission for new players (visitor, member, operator).",
+      "env_variable": "DEFAULT_PLAYER_PERMISSION_LEVEL",
+      "default_value": "member",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|in:visitor,member,operator",
+      "field_type": "text"
+    },
+    {
+      "name": "Texture Pack Required",
+      "description": "Require texture pack from server.",
+      "env_variable": "TEXTUREPACK_REQUIRED",
+      "default_value": "FALSE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:TRUE,FALSE",
+      "field_type": "text"
+    },
+    {
+      "name": "Content Log File Enabled",
+      "description": "Enable content log file for debugging.",
+      "env_variable": "CONTENT_LOG_FILE_ENABLED",
+      "default_value": "FALSE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:TRUE,FALSE",
+      "field_type": "text"
+    },
+    {
+      "name": "Compression Threshold",
+      "description": "Network compression threshold (1-65535).",
+      "env_variable": "COMPRESSION_THRESHOLD",
+      "default_value": "1",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|integer|min:1|max:65535",
+      "field_type": "number"
+    }
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+}

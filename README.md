@@ -40,19 +40,10 @@
 
 ## 🏛️ Creator & Contributor Branding
 
-### 👑 Project Creator (Mandatory)
+### 👑 Project Creator 
 * **Created By:** `YADUVANSHI1816_`
 * **Repository:** Just Pterodactyl Eggs
 * *Note: Original creator attribution must never be removed or overwritten in any egg or documentation.*
-
-### 🏢 Optional Contributor Branding
-Contributors are encouraged to add their company or personal branding to any eggs they contribute:
-```yaml
-Company: Your Company Name
-Website: https://example.com
-Maintainer: Developer Name
-Logo: https://example.com/logo.png
-```
 
 ---
 

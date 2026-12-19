@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "Custom Web Environment",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "Generic custom web server environment. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Web Hosting - Custom Web Environment",
+  "author": "manish@arixbyte.com",
+  "description": "Generic custom web server environment. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

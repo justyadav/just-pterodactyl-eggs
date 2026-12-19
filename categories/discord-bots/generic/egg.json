@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "Generic Discord Bot",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "Multi-language generic Discord bot hosting egg supporting Python and Node.js. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Discord Bots - Generic Discord Bot",
+  "author": "manish@arixbyte.com",
+  "description": "Multi-language generic Discord bot hosting egg supporting Python and Node.js. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

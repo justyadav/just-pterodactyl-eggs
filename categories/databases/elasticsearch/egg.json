@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "Elasticsearch Search Engine",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "Elasticsearch distributed search and analytics engine. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Databases - Elasticsearch Search Engine",
+  "author": "manish@arixbyte.com",
+  "description": "Elasticsearch distributed search and analytics engine. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

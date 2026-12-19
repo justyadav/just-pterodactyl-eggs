@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "Minecraft Paper Server",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "High-performance Minecraft Paper server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Game Servers - Minecraft Paper Server",
+  "author": "manish@arixbyte.com",
+  "description": "High-performance Minecraft Paper server. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [
     "eula",
     "pid_limit"
@@ -23,7 +23,7 @@
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/ash\n# Minecraft Paper Installation - itzg/minecraft-server handles everything via env vars\n# Server Files: /mnt/server\n\ncd /mnt/server\n\n# Ensure required tools exist (alpine installer has them, but explicit is safer)\napk add --no-cache curl jq 2>/dev/null || true\n\n# itzg/minecraft-server downloads Paper on first start via TYPE=PAPER + VERSION\n# No manual JAR download or symlinks needed — /start entrypoint handles it all\necho \"Installation complete. Server will download Paper on first start via itzg image.\"\n",
+      "script": "#!/bin/ash\n# Minecraft Paper Installation - itzg/minecraft-server handles everything via env vars\n# Server Files: /mnt/server\n\ncd /mnt/server\n\n# Ensure required tools exist (alpine installer has them, but explicit is safer)\napk add --no-cache curl jq 2>/dev/null || true\n\n# itzg/minecraft-server downloads Paper on first start via TYPE=PAPER + VERSION\n# No manual JAR download or symlinks needed \u2014 /start entrypoint handles it all\necho \"Installation complete. Server will download Paper on first start via itzg image.\"\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }

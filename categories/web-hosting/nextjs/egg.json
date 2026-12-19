@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "Next.js Web Server",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "Next.js application server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Web Hosting - Next.js Web Server",
+  "author": "manish@arixbyte.com",
+  "description": "Next.js application server. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "Valheim Dedicated Server",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "Valheim Viking survival game server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Game Servers - Valheim Dedicated Server",
+  "author": "manish@arixbyte.com",
+  "description": "Valheim Viking survival game server. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

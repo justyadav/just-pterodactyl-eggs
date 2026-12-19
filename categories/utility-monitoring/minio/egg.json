@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "MinIO",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "High-performance S3-compatible object storage. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Utility & Monitoring - MinIO",
+  "author": "manish@arixbyte.com",
+  "description": "High-performance S3-compatible object storage. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

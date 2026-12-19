@@ -193,11 +193,11 @@ def validate_egg_json(egg_path: Path) -> Tuple[bool, List[str], Dict[str, Any]]:
         if field not in egg_data:
             errors.append(f"Missing required field: '{field}'")
 
-    # Validate author contains creator name
+    # Validate author is a non-empty string
     if "author" in egg_data:
         author = egg_data["author"]
-        if CREATOR_NAME not in author:
-            errors.append(f"Author must include '{CREATOR_NAME}' (current: '{author}')")
+        if not isinstance(author, str) or not author.strip():
+            errors.append("'author' must be a non-empty string")
 
     # Validate docker_images is a non-empty object (PTDL_v2 format)
     if "docker_images" in egg_data:

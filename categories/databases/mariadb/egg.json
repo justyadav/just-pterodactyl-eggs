@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "MariaDB Database",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "MariaDB open-source relational database. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Databases - MariaDB Database",
+  "author": "manish@arixbyte.com",
+  "description": "MariaDB open-source relational database. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

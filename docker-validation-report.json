@@ -1,6 +1,508 @@
 {
-  "checked": [],
+  "checked": [
+    {
+      "egg": "categories\\databases\\clickhouse",
+      "image": "clickhouse/clickhouse-server:24.4",
+      "exists": false
+    },
+    {
+      "egg": "categories\\databases\\couchdb",
+      "image": "couchdb:3.4",
+      "exists": false
+    },
+    {
+      "egg": "categories\\databases\\elasticsearch",
+      "image": "elasticsearch:8.13.0",
+      "exists": false
+    },
+    {
+      "egg": "categories\\databases\\influxdb",
+      "image": "influxdb:2.7",
+      "exists": false
+    },
+    {
+      "egg": "categories\\databases\\mariadb",
+      "image": "mariadb:11.4",
+      "exists": false
+    },
+    {
+      "egg": "categories\\databases\\mongodb",
+      "image": "mongo:7.0",
+      "exists": false
+    },
+    {
+      "egg": "categories\\databases\\mysql",
+      "image": "mysql:8.0",
+      "exists": false
+    },
+    {
+      "egg": "categories\\databases\\postgresql",
+      "image": "postgres:16-alpine",
+      "exists": false
+    },
+    {
+      "egg": "categories\\databases\\redis",
+      "image": "redis:7-alpine",
+      "exists": false
+    },
+    {
+      "egg": "categories\\databases\\sqlite",
+      "image": "alpine:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\discord-bots\\discord.py",
+      "image": "python:3.11-slim",
+      "exists": false
+    },
+    {
+      "egg": "categories\\discord-bots\\discordjs",
+      "image": "node:20-slim",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\7dtd",
+      "image": "didstopia/7dtd-server:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\ark",
+      "image": "hermsi/ark-server:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\cs2",
+      "image": "cm2network/cs2:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\factorio",
+      "image": "factoriotools/factorio:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\minecraft-bedrock",
+      "image": "itzg/minecraft-bedrock-server:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\minecraft-bungeecord",
+      "image": "itzg/minecraft-server:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\palworld",
+      "image": "thijsvanloef/palworld-server-docker:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\rust",
+      "image": "didstopia/rust-server:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\satisfactory",
+      "image": "wolveix/satisfactory-server:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\terraria",
+      "image": "beardedio/terraria:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\game-servers\\valheim",
+      "image": "lloesche/valheim-server:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\java-11",
+      "image": "eclipse-temurin:11-jre",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\java-17",
+      "image": "eclipse-temurin:17-jre",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\java-21",
+      "image": "eclipse-temurin:21-jre-jammy",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\java-25",
+      "image": "eclipse-temurin:25-jdk",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\java-8",
+      "image": "eclipse-temurin:8-jre",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\nodejs-18",
+      "image": "node:18-slim",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\nodejs-22",
+      "image": "node:22-slim",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\nodejs-24",
+      "image": "node:24-slim",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\python-3.10",
+      "image": "python:3.10-slim",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\python-3.12",
+      "image": "python:3.12-slim",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\python-3.13",
+      "image": "python:3.13-slim",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\python-3.14",
+      "image": "python:3.14-rc-slim",
+      "exists": false
+    },
+    {
+      "egg": "categories\\languages\\python-3.9",
+      "image": "python:3.9-slim",
+      "exists": false
+    },
+    {
+      "egg": "categories\\utility-monitoring\\filebrowser",
+      "image": "filebrowser/filebrowser:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\utility-monitoring\\gitea",
+      "image": "gitea/gitea:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\utility-monitoring\\gitlab-runner",
+      "image": "gitlab/gitlab-runner:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\utility-monitoring\\grafana",
+      "image": "grafana/grafana:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\utility-monitoring\\minio",
+      "image": "pgsty/silo:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\utility-monitoring\\n8n",
+      "image": "n8nio/n8n:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\utility-monitoring\\prometheus",
+      "image": "prom/prometheus:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\utility-monitoring\\uptime-kuma",
+      "image": "louislam/uptime-kuma:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\utility-monitoring\\vaultwarden",
+      "image": "vaultwarden/server:latest",
+      "exists": false
+    },
+    {
+      "egg": "categories\\web-hosting\\apache",
+      "image": "httpd:alpine",
+      "exists": false
+    },
+    {
+      "egg": "categories\\web-hosting\\laravel",
+      "image": "php:8.3-fpm-alpine",
+      "exists": false
+    },
+    {
+      "egg": "categories\\web-hosting\\nextjs",
+      "image": "node:22-alpine",
+      "exists": false
+    },
+    {
+      "egg": "categories\\web-hosting\\nginx",
+      "image": "nginx:alpine",
+      "exists": false
+    },
+    {
+      "egg": "categories\\web-hosting\\wordpress",
+      "image": "wordpress:php8.3-fpm-alpine",
+      "exists": false
+    }
+  ],
   "passed": [],
-  "failed": [],
+  "failed": [
+    {
+      "egg": "categories\\databases\\clickhouse",
+      "image": "clickhouse/clickhouse-server:24.4",
+      "error": "Error checking clickhouse/clickhouse-server:24.4: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/clickhouse/clickhouse-server/tags/24.4/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\databases\\couchdb",
+      "image": "couchdb:3.4",
+      "error": "Error checking couchdb:3.4: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/couchdb/tags/3.4/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\databases\\elasticsearch",
+      "image": "elasticsearch:8.13.0",
+      "error": "Error checking elasticsearch:8.13.0: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/elasticsearch/tags/8.13.0/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\databases\\influxdb",
+      "image": "influxdb:2.7",
+      "error": "Error checking influxdb:2.7: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/influxdb/tags/2.7/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\databases\\mariadb",
+      "image": "mariadb:11.4",
+      "error": "Error checking mariadb:11.4: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/mariadb/tags/11.4/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\databases\\mongodb",
+      "image": "mongo:7.0",
+      "error": "Error checking mongo:7.0: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/mongo/tags/7.0/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\databases\\mysql",
+      "image": "mysql:8.0",
+      "error": "Error checking mysql:8.0: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/mysql/tags/8.0/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\databases\\postgresql",
+      "image": "postgres:16-alpine",
+      "error": "Error checking postgres:16-alpine: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/postgres/tags/16-alpine/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\databases\\redis",
+      "image": "redis:7-alpine",
+      "error": "Error checking redis:7-alpine: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/redis/tags/7-alpine/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\databases\\sqlite",
+      "image": "alpine:latest",
+      "error": "Error checking alpine:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/alpine/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\discord-bots\\discord.py",
+      "image": "python:3.11-slim",
+      "error": "Error checking python:3.11-slim: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/python/tags/3.11-slim/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\discord-bots\\discordjs",
+      "image": "node:20-slim",
+      "error": "Error checking node:20-slim: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/node/tags/20-slim/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\7dtd",
+      "image": "didstopia/7dtd-server:latest",
+      "error": "Error checking didstopia/7dtd-server:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/didstopia/7dtd-server/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\ark",
+      "image": "hermsi/ark-server:latest",
+      "error": "Error checking hermsi/ark-server:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/hermsi/ark-server/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\cs2",
+      "image": "cm2network/cs2:latest",
+      "error": "Error checking cm2network/cs2:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/cm2network/cs2/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\factorio",
+      "image": "factoriotools/factorio:latest",
+      "error": "Error checking factoriotools/factorio:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/factoriotools/factorio/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\minecraft-bedrock",
+      "image": "itzg/minecraft-bedrock-server:latest",
+      "error": "Error checking itzg/minecraft-bedrock-server:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/itzg/minecraft-bedrock-server/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\minecraft-bungeecord",
+      "image": "itzg/minecraft-server:latest",
+      "error": "Error checking itzg/minecraft-server:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/itzg/minecraft-server/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\palworld",
+      "image": "thijsvanloef/palworld-server-docker:latest",
+      "error": "Error checking thijsvanloef/palworld-server-docker:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/thijsvanloef/palworld-server-docker/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\rust",
+      "image": "didstopia/rust-server:latest",
+      "error": "Error checking didstopia/rust-server:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/didstopia/rust-server/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\satisfactory",
+      "image": "wolveix/satisfactory-server:latest",
+      "error": "Error checking wolveix/satisfactory-server:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/wolveix/satisfactory-server/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\terraria",
+      "image": "beardedio/terraria:latest",
+      "error": "Error checking beardedio/terraria:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/beardedio/terraria/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\game-servers\\valheim",
+      "image": "lloesche/valheim-server:latest",
+      "error": "Error checking lloesche/valheim-server:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/lloesche/valheim-server/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\java-11",
+      "image": "eclipse-temurin:11-jre",
+      "error": "Error checking eclipse-temurin:11-jre: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/eclipse-temurin/tags/11-jre/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\java-17",
+      "image": "eclipse-temurin:17-jre",
+      "error": "Error checking eclipse-temurin:17-jre: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/eclipse-temurin/tags/17-jre/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\java-21",
+      "image": "eclipse-temurin:21-jre-jammy",
+      "error": "Error checking eclipse-temurin:21-jre-jammy: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/eclipse-temurin/tags/21-jre-jammy/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\java-25",
+      "image": "eclipse-temurin:25-jdk",
+      "error": "Error checking eclipse-temurin:25-jdk: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/eclipse-temurin/tags/25-jdk/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\java-8",
+      "image": "eclipse-temurin:8-jre",
+      "error": "Error checking eclipse-temurin:8-jre: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/eclipse-temurin/tags/8-jre/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\nodejs-18",
+      "image": "node:18-slim",
+      "error": "Error checking node:18-slim: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/node/tags/18-slim/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\nodejs-22",
+      "image": "node:22-slim",
+      "error": "Error checking node:22-slim: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/node/tags/22-slim/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\nodejs-24",
+      "image": "node:24-slim",
+      "error": "Error checking node:24-slim: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/node/tags/24-slim/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\python-3.10",
+      "image": "python:3.10-slim",
+      "error": "Error checking python:3.10-slim: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/python/tags/3.10-slim/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\python-3.12",
+      "image": "python:3.12-slim",
+      "error": "Error checking python:3.12-slim: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/python/tags/3.12-slim/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\python-3.13",
+      "image": "python:3.13-slim",
+      "error": "Error checking python:3.13-slim: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/python/tags/3.13-slim/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\python-3.14",
+      "image": "python:3.14-rc-slim",
+      "error": "Error checking python:3.14-rc-slim: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/python/tags/3.14-rc-slim/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\languages\\python-3.9",
+      "image": "python:3.9-slim",
+      "error": "Error checking python:3.9-slim: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/python/tags/3.9-slim/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\filebrowser",
+      "image": "filebrowser/filebrowser:latest",
+      "error": "Error checking filebrowser/filebrowser:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/filebrowser/filebrowser/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\gitea",
+      "image": "gitea/gitea:latest",
+      "error": "Error checking gitea/gitea:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/gitea/gitea/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\gitlab-runner",
+      "image": "gitlab/gitlab-runner:latest",
+      "error": "Error checking gitlab/gitlab-runner:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/gitlab/gitlab-runner/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\grafana",
+      "image": "grafana/grafana:latest",
+      "error": "Error checking grafana/grafana:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/grafana/grafana/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\minio",
+      "image": "pgsty/silo:latest",
+      "error": "Error checking pgsty/silo:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/pgsty/silo/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\n8n",
+      "image": "n8nio/n8n:latest",
+      "error": "Error checking n8nio/n8n:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/n8nio/n8n/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\prometheus",
+      "image": "prom/prometheus:latest",
+      "error": "Error checking prom/prometheus:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/prom/prometheus/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\uptime-kuma",
+      "image": "louislam/uptime-kuma:latest",
+      "error": "Error checking louislam/uptime-kuma:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/louislam/uptime-kuma/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\utility-monitoring\\vaultwarden",
+      "image": "vaultwarden/server:latest",
+      "error": "Error checking vaultwarden/server:latest: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/vaultwarden/server/tags/latest/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\web-hosting\\apache",
+      "image": "httpd:alpine",
+      "error": "Error checking httpd:alpine: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/httpd/tags/alpine/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\web-hosting\\laravel",
+      "image": "php:8.3-fpm-alpine",
+      "error": "Error checking php:8.3-fpm-alpine: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/php/tags/8.3-fpm-alpine/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\web-hosting\\nextjs",
+      "image": "node:22-alpine",
+      "error": "Error checking node:22-alpine: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/node/tags/22-alpine/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\web-hosting\\nginx",
+      "image": "nginx:alpine",
+      "error": "Error checking nginx:alpine: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/nginx/tags/alpine/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "egg": "categories\\web-hosting\\wordpress",
+      "image": "wordpress:php8.3-fpm-alpine",
+      "error": "Error checking wordpress:php8.3-fpm-alpine: HTTPSConnectionPool(host='hub.docker.com', port=443): Max retries exceeded with url: /v2/repositories/library/wordpress/tags/php8.3-fpm-alpine/ (Caused by NameResolutionError(\"HTTPSConnection(host='hub.docker.com', port=443): Failed to resolve 'hub.docker.com' ([Errno 11001] getaddrinfo failed)\"))"
+    }
+  ],
   "warnings": []
 }

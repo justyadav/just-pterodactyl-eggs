@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "Apache Web Server",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "Apache HTTP Server egg for static and dynamic hosting. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Web Hosting - Apache Web Server",
+  "author": "manish@arixbyte.com",
+  "description": "Apache HTTP Server egg for static and dynamic hosting. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

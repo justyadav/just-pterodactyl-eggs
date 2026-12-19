@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "Prometheus",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "Open-source monitoring and alerting toolkit. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Utility & Monitoring - Prometheus",
+  "author": "manish@arixbyte.com",
+  "description": "Open-source monitoring and alerting toolkit. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

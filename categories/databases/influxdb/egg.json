@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "InfluxDB Time-Series Database",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "InfluxDB time-series database. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Databases - InfluxDB Time-Series Database",
+  "author": "manish@arixbyte.com",
+  "description": "InfluxDB time-series database. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

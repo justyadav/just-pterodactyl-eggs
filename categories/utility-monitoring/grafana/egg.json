@@ -3,9 +3,9 @@
     "version": "PTDL_v2",
     "update_url": null
   },
-  "name": "Grafana",
-  "author": "support@arixbyte.com (YADUVANSHI1816_)",
-  "description": "Open-source analytics & monitoring visualization platform. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
+  "name": "Utility & Monitoring - Grafana",
+  "author": "manish@arixbyte.com",
+  "description": "Open-source analytics & monitoring visualization platform. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {

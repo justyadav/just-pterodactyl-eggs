@@ -4,7 +4,7 @@
     "update_url": null
   },
   "name": "Counter-Strike 2 Server",
-  "author": "YADUVANSHI1816_",
+  "author": "support@arixbyte.com",
   "description": "Counter-Strike 2 dedicated server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
@@ -13,12 +13,10 @@
   },
   "startup": "./srcds_run -game cs2 -console -usercon +game_type {{GAME_TYPE}} +game_mode {{GAME_MODE}} +map {{MAP}} +maxplayers {{MAX_PLAYERS}} +hostname \"{{HOSTNAME}}\" +rcon_password \"{{RCON_PASSWORD}}\" +sv_password \"{{SERVER_PASSWORD}}\" -port {{server.build.default.port}}",
   "config": {
-    "startup": {
-      "done": "Done"
-    },
-    "logs": {},
+    "startup": "{\"done\": \"Done\"}",
+    "logs": "{}",
     "stop": "stop",
-    "files": {}
+    "files": "{}"
   },
   "scripts": {
     "installation": {
@@ -110,5 +108,12 @@
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",
-  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+  "feature_limits": {
+    "memory": null,
+    "swap": null,
+    "disk": null,
+    "io": null,
+    "cpu": null
+  }
 }

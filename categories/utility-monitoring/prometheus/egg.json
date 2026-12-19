@@ -4,7 +4,7 @@
     "update_url": null
   },
   "name": "Prometheus",
-  "author": "YADUVANSHI1816_",
+  "author": "support@arixbyte.com",
   "description": "Open-source monitoring and alerting toolkit. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
@@ -13,12 +13,10 @@
   },
   "startup": "--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus --web.console.libraries=/usr/share/prometheus/console_libraries --web.console.templates=/usr/share/prometheus/consoles --web.enable-lifecycle --web.enable-admin-api",
   "config": {
-    "startup": {
-      "done": "Done"
-    },
-    "logs": {},
+    "startup": "{\"done\": \"Done\"}",
+    "logs": "{}",
     "stop": "stop",
-    "files": {}
+    "files": "{}"
   },
   "scripts": {
     "installation": {
@@ -80,5 +78,12 @@
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",
-  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+  "feature_limits": {
+    "memory": null,
+    "swap": null,
+    "disk": null,
+    "io": null,
+    "cpu": null
+  }
 }

@@ -4,7 +4,7 @@
     "update_url": null
   },
   "name": "Minecraft Bedrock Server",
-  "author": "YADUVANSHI1816_",
+  "author": "support@arixbyte.com",
   "description": "Official Minecraft Bedrock Dedicated Server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [
     "pid_limit"
@@ -15,20 +15,9 @@
   },
   "startup": "/start",
   "config": {
-    "files": {
-      "server.properties": {
-        "parser": "properties",
-        "find": {
-          "server-ip": "0.0.0.0",
-          "server-port": "{{server.build.default.port}}",
-          "server-portv6": "{{server.build.default.port}}"
-        }
-      }
-    },
-    "startup": {
-      "done": "Server started"
-    },
-    "logs": {},
+    "files": "{\"server.properties\": {\"parser\": \"properties\", \"find\": {\"server-ip\": \"0.0.0.0\", \"server-port\": \"{{server.build.default.port}}\", \"server-portv6\": \"{{server.build.default.port}}\"}}}",
+    "startup": "{\"done\": \"Server started\"}",
+    "logs": "{}",
     "stop": "stop"
   },
   "scripts": {
@@ -97,7 +86,7 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|integer|min:1|max:1000",
-      "field_type": "number"
+      "field_type": "text"
     },
     {
       "name": "Online Mode",
@@ -127,7 +116,7 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|integer|min:5|max:32",
-      "field_type": "number"
+      "field_type": "text"
     },
     {
       "name": "Tick Distance",
@@ -137,7 +126,7 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|integer|min:4|max:12",
-      "field_type": "number"
+      "field_type": "text"
     },
     {
       "name": "Level Name",
@@ -197,9 +186,16 @@
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|integer|min:1|max:65535",
-      "field_type": "number"
+      "field_type": "text"
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",
-  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+  "feature_limits": {
+    "memory": null,
+    "swap": null,
+    "disk": null,
+    "io": null,
+    "cpu": null
+  }
 }

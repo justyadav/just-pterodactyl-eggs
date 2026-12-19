@@ -4,7 +4,7 @@
     "update_url": null
   },
   "name": "Palworld Dedicated Server",
-  "author": "YADUVANSHI1816_",
+  "author": "support@arixbyte.com",
   "description": "Palworld monster-catching survival game server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
@@ -13,12 +13,10 @@
   },
   "startup": "/home/steam/steamcmd/palworld/PalServer.sh -port={{GAME_PORT}} -players={{MAX_PLAYERS}} -servername=\"{{SERVER_NAME}}\" -password=\"{{SERVER_PASSWORD}}\" -adminpassword=\"{{ADMIN_PASSWORD}}\" -public={{PUBLIC}} -serverdescription=\"{{SERVER_DESCRIPTION}}\" -region=\"{{REGION}}\"",
   "config": {
-    "startup": {
-      "done": "Done"
-    },
-    "logs": {},
+    "startup": "{\"done\": \"Done\"}",
+    "logs": "{}",
     "stop": "stop",
-    "files": {}
+    "files": "{}"
   },
   "scripts": {
     "installation": {
@@ -110,5 +108,12 @@
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",
-  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+  "feature_limits": {
+    "memory": null,
+    "swap": null,
+    "disk": null,
+    "io": null,
+    "cpu": null
+  }
 }

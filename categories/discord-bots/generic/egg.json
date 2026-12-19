@@ -4,7 +4,7 @@
     "update_url": null
   },
   "name": "Generic Discord Bot",
-  "author": "YADUVANSHI1816_",
+  "author": "support@arixbyte.com",
   "description": "Multi-language generic Discord bot hosting egg supporting Python and Node.js. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
@@ -14,12 +14,10 @@
   },
   "startup": "if [ -f \"requirements.txt\" ]; then python3 {{MAIN_FILE}}; else node {{MAIN_FILE}}; fi",
   "config": {
-    "startup": {
-      "done": "Bot is ready!"
-    },
-    "logs": {},
+    "startup": "{\"done\": \"Bot is ready!\"}",
+    "logs": "{}",
     "stop": "stop",
-    "files": {}
+    "files": "{}"
   },
   "scripts": {
     "installation": {
@@ -61,5 +59,12 @@
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",
-  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+  "feature_limits": {
+    "memory": null,
+    "swap": null,
+    "disk": null,
+    "io": null,
+    "cpu": null
+  }
 }

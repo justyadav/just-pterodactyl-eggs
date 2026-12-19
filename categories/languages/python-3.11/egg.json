@@ -4,7 +4,7 @@
     "update_url": null
   },
   "name": "Python 3.11",
-  "author": "YADUVANSHI1816_",
+  "author": "support@arixbyte.com",
   "description": "Python 3.11 runtime for hosting Python applications, bots, scripts, and web services. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
@@ -13,16 +13,14 @@
   },
   "startup": "python3 {{MAIN_FILE}}",
   "config": {
-    "startup": {
-      "done": "Done"
-    },
-    "logs": {},
+    "startup": "{\"done\": \"Done\"}",
+    "logs": "{}",
     "stop": "stop",
-    "files": {}
+    "files": "{}"
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/bash\nset -e\n\n# Just Pterodactyl Eggs - Python 3.11 Installation Script\n# Created by YADUVANSHI1816_\n\necho \"\ud83d\udc0d Python 3.11 Egg - Installation Starting\"\necho \"==================================================\"\n\n# Update package list and install system dependencies\napt-get update -y\napt-get install -y --no-install-recommends \\\n    build-essential \\\n    libssl-dev \\\n    libffi-dev \\\n    python3-dev \\\n    git \\\n    curl \\\n    wget \\\n    ca-certificates\n\n# Clean up apt cache to reduce image size\napt-get clean\nrm -rf /var/lib/apt/lists/*\n\n# Ensure pip, setuptools, wheel are up to date\npython3 -m pip install --upgrade --no-cache-dir pip setuptools wheel\n\n# Install dependencies from requirements file if it exists\nREQUIREMENTS_FILE=\"{{REQUIREMENTS_FILE}}\"\nif [ -n \"$REQUIREMENTS_FILE\" ] && [ -f \"$REQUIREMENTS_FILE\" ]; then\n    echo \"\ud83d\udce6 Installing Python dependencies from $REQUIREMENTS_FILE...\"\n    python3 -m pip install --no-cache-dir -r \"$REQUIREMENTS_FILE\"\n    echo \"\u2705 Dependencies installed\"\nelse\n    echo \"\u2139\ufe0f  No $REQUIREMENTS_FILE found or disabled, skipping dependency installation\"\nfi\n\n# Create default main file if it doesn't exist\nMAIN_FILE=\"{{MAIN_FILE}}\"\nif [ ! -f \"$MAIN_FILE\" ]; then\n    echo \"\ud83d\udcdd Creating default $MAIN_FILE...\"\n    cat > \"$MAIN_FILE\" << 'EOF'\n#!/usr/bin/env python3\n\"\"\"\nDefault Python application for Pterodactyl.\nReplace this file with your own application.\n\"\"\"\nimport os\nimport sys\n\ndef main():\n    print(\"\ud83d\udc0d Python 3.11 Egg - Default Application\")\n    print(\"===============================================\")\n    print(f\"Python version: {sys.version}\")\n    print(f\"Working directory: {os.getcwd()}\")\n    print(f\"Main file: {__file__}\")\n    print(\"\")\n    print(\"\u2705 Application started successfully!\")\n    print(\"\ud83d\udca1 Replace this file with your own Python application.\")\n    print(\"   Set MAIN_FILE environment variable to your entry point.\")\n    \n    # Keep running for long-running applications\n    # Remove this loop for one-shot scripts\n    try:\n        import time\n        while True:\n            time.sleep(60)\n            print(\"\ud83d\udc93 Heartbeat - application running...\")\n    except KeyboardInterrupt:\n        print(\"\\n\ud83d\udc4b Shutting down gracefully...\")\n\nif __name__ == \"__main__\":\n    main()\nEOF\n    chmod +x \"$MAIN_FILE\"\n    echo \"\u2705 Default $MAIN_FILE created\"\nfi\n\n# Verify Python installation\npython3 --version\n\necho \"\"\necho \"\u2705 Installation complete!\"\necho \"\ud83d\ude80 Ready to start Python application\"",
+      "script": "#!/bin/bash\nset -e\n\n# Just Pterodactyl Eggs - Python 3.11 Installation Script\n# Created by YADUVANSHI1816_\n\necho \"🐍 Python 3.11 Egg - Installation Starting\"\necho \"==================================================\"\n\n# Update package list and install system dependencies\napt-get update -y\napt-get install -y --no-install-recommends \\\n    build-essential \\\n    libssl-dev \\\n    libffi-dev \\\n    python3-dev \\\n    git \\\n    curl \\\n    wget \\\n    ca-certificates\n\n# Clean up apt cache to reduce image size\napt-get clean\nrm -rf /var/lib/apt/lists/*\n\n# Ensure pip, setuptools, wheel are up to date\npython3 -m pip install --upgrade --no-cache-dir pip setuptools wheel\n\n# Install dependencies from requirements file if it exists\nREQUIREMENTS_FILE=\"{{REQUIREMENTS_FILE}}\"\nif [ -n \"$REQUIREMENTS_FILE\" ] && [ -f \"$REQUIREMENTS_FILE\" ]; then\n    echo \"📦 Installing Python dependencies from $REQUIREMENTS_FILE...\"\n    python3 -m pip install --no-cache-dir -r \"$REQUIREMENTS_FILE\"\n    echo \"✅ Dependencies installed\"\nelse\n    echo \"ℹ️  No $REQUIREMENTS_FILE found or disabled, skipping dependency installation\"\nfi\n\n# Create default main file if it doesn't exist\nMAIN_FILE=\"{{MAIN_FILE}}\"\nif [ ! -f \"$MAIN_FILE\" ]; then\n    echo \"📝 Creating default $MAIN_FILE...\"\n    cat > \"$MAIN_FILE\" << 'EOF'\n#!/usr/bin/env python3\n\"\"\"\nDefault Python application for Pterodactyl.\nReplace this file with your own application.\n\"\"\"\nimport os\nimport sys\n\ndef main():\n    print(\"🐍 Python 3.11 Egg - Default Application\")\n    print(\"===============================================\")\n    print(f\"Python version: {sys.version}\")\n    print(f\"Working directory: {os.getcwd()}\")\n    print(f\"Main file: {__file__}\")\n    print(\"\")\n    print(\"✅ Application started successfully!\")\n    print(\"💡 Replace this file with your own Python application.\")\n    print(\"   Set MAIN_FILE environment variable to your entry point.\")\n    \n    # Keep running for long-running applications\n    # Remove this loop for one-shot scripts\n    try:\n        import time\n        while True:\n            time.sleep(60)\n            print(\"💓 Heartbeat - application running...\")\n    except KeyboardInterrupt:\n        print(\"\\n👋 Shutting down gracefully...\")\n\nif __name__ == \"__main__\":\n    main()\nEOF\n    chmod +x \"$MAIN_FILE\"\n    echo \"✅ Default $MAIN_FILE created\"\nfi\n\n# Verify Python installation\npython3 --version\n\necho \"\"\necho \"✅ Installation complete!\"\necho \"🚀 Ready to start Python application\"",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }
@@ -80,5 +78,12 @@
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",
-  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+  "feature_limits": {
+    "memory": null,
+    "swap": null,
+    "disk": null,
+    "io": null,
+    "cpu": null
+  }
 }

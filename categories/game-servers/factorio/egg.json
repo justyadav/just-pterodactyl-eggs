@@ -4,7 +4,7 @@
     "update_url": null
   },
   "name": "Factorio Server",
-  "author": "YADUVANSHI1816_",
+  "author": "support@arixbyte.com",
   "description": "Factorio factory automation game server. Part of Just Pterodactyl Eggs by YADUVANSHI1816_.",
   "features": [],
   "file_denylist": [],
@@ -13,12 +13,10 @@
   },
   "startup": "/opt/factorio/bin/x64/factorio --start-server-load-latest --server-settings /data/server-settings.json --server-banlist /data/server-banlist.json --server-whitelist /data/server-whitelist.json --server-adminlist /data/server-adminlist.json --port {{server.build.default.port}}",
   "config": {
-    "startup": {
-      "done": "Done"
-    },
-    "logs": {},
+    "startup": "{\"done\": \"Done\"}",
+    "logs": "{}",
     "stop": "stop",
-    "files": {}
+    "files": "{}"
   },
   "scripts": {
     "installation": {
@@ -130,5 +128,12 @@
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",
-  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+  "feature_limits": {
+    "memory": null,
+    "swap": null,
+    "disk": null,
+    "io": null,
+    "cpu": null
+  }
 }

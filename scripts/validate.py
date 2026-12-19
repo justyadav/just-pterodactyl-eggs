@@ -46,6 +46,7 @@ REQUIRED_EGG_FIELDS_V2 = [
     "author",
     "description",
     "features",
+    "feature_limits",
     "file_denylist",
     "docker_images",
     "startup",

@@ -16,14 +16,25 @@
   },
   "startup": "/start",
   "config": {
-    "files": "{\"server.properties\": {\"parser\": \"properties\", \"find\": {\"server-ip\": \"0.0.0.0\", \"server-port\": \"{{server.build.default.port}}\", \"query.port\": \"{{server.build.default.port}}\"}}}",
-    "startup": "{\"done\": \")! For help, type \\\"\"}",
-    "logs": "{}",
+    "files": {
+      "server.properties": {
+        "parser": "properties",
+        "find": {
+          "server-ip": "0.0.0.0",
+          "server-port": "{{server.build.default.port}}",
+          "query.port": "{{server.build.default.port}}"
+        }
+      }
+    },
+    "startup": {
+      "done": ")! For help, type \""
+    },
+    "logs": {},
     "stop": "stop"
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/ash\n# Minecraft Paper Installation - itzg/minecraft-server handles everything via env vars\n# Server Files: /mnt/server\n\ncd /mnt/server\n\n# Ensure required tools exist (alpine installer has them, but explicit is safer)\napk add --no-cache curl jq 2>/dev/null || true\n\n# itzg/minecraft-server downloads Paper on first start via TYPE=PAPER + VERSION\n# No manual JAR download or symlinks needed — /start entrypoint handles it all\necho \"Installation complete. Server will download Paper on first start via itzg image.\"\n",
+      "script": "#!/bin/ash\n# Minecraft Paper Installation - itzg/minecraft-server handles everything via env vars\n# Server Files: /mnt/server\n\ncd /mnt/server\n\n# Ensure required tools exist (alpine installer has them, but explicit is safer)\napk add --no-cache curl jq 2>/dev/null || true\n\n# itzg/minecraft-server downloads Paper on first start via TYPE=PAPER + VERSION\n# No manual JAR download or symlinks needed \u2014 /start entrypoint handles it all\necho \"Installation complete. Server will download Paper on first start via itzg image.\"\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }

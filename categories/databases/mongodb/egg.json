@@ -13,10 +13,12 @@
   },
   "startup": "mongod --bind_ip_all",
   "config": {
-    "startup": "{\n    \"done\": \"Done\"\n}",
-    "logs": "{}",
+    "startup": {
+      "done": "Done"
+    },
+    "logs": {},
     "stop": "stop",
-    "files": "{}"
+    "files": {}
   },
   "scripts": {
     "installation": {

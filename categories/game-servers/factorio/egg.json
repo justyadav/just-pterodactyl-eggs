@@ -11,12 +11,14 @@
   "docker_images": {
     "Factorio": "factoriotools/factorio:latest"
   },
-  "startup": "/opt/factorio/bin/x64/factorio --start-server-load-latest --server-settings /data/server-settings.json --server-banlist /data/server-banlist.json --server-whitelist /data/server-whitelist.json --server-adminlist /data/server-adminlist.json --port {{PORT}}",
+  "startup": "/opt/factorio/bin/x64/factorio --start-server-load-latest --server-settings /data/server-settings.json --server-banlist /data/server-banlist.json --server-whitelist /data/server-whitelist.json --server-adminlist /data/server-adminlist.json --port {{server.build.default.port}}",
   "config": {
-    "startup": "{\n    \"done\": \"Done\"\n}",
-    "logs": "{}",
+    "startup": {
+      "done": "Done"
+    },
+    "logs": {},
     "stop": "stop",
-    "files": "{}"
+    "files": {}
   },
   "scripts": {
     "installation": {

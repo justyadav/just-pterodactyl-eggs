@@ -13,10 +13,12 @@
   },
   "startup": "server /data --console-address \":9001\"",
   "config": {
-    "startup": "{\n    \"done\": \"Done\"\n}",
-    "logs": "{}",
+    "startup": {
+      "done": "Done"
+    },
+    "logs": {},
     "stop": "stop",
-    "files": "{}"
+    "files": {}
   },
   "scripts": {
     "installation": {

@@ -13,10 +13,12 @@
   },
   "startup": "/usr/local/bin/docker-entrypoint.sh elasticsearch",
   "config": {
-    "startup": "{\n    \"done\": \"Done\"\n}",
-    "logs": "{}",
+    "startup": {
+      "done": "Done"
+    },
+    "logs": {},
     "stop": "stop",
-    "files": "{}"
+    "files": {}
   },
   "scripts": {
     "installation": {

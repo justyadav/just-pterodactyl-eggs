@@ -15,9 +15,18 @@
   },
   "startup": "/start",
   "config": {
-    "files": "{\"velocity.toml\": {\"parser\": \"toml\", \"find\": {\"bind\": \"0.0.0.0:{{server.build.default.port}}\"}}}",
-    "startup": "{\"done\": \"Proxy started\"}",
-    "logs": "{}",
+    "files": {
+      "velocity.toml": {
+        "parser": "toml",
+        "find": {
+          "bind": "0.0.0.0:{{server.build.default.port}}"
+        }
+      }
+    },
+    "startup": {
+      "done": "Proxy started"
+    },
+    "logs": {},
     "stop": "end"
   },
   "scripts": {

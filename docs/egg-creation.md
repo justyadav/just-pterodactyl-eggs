@@ -41,10 +41,9 @@ categories/<category>/<egg-name>/
 | Telegram Bots | `categories/telegram-bots/` |
 | Databases | `categories/databases/` |
 | Web Hosting | `categories/web-hosting/` |
-| Minecraft | `categories/minecraft/` |
+| Minecraft | `categories/game-servers/minecraft-*` |
 | Game Servers | `categories/game-servers/` |
-| Monitoring | `categories/monitoring/` |
-| Utilities | `categories/utilities/` |
+| Monitoring | `categories/utility-monitoring/` |
 
 ### Naming Convention
 **Format:** `category-software-version`

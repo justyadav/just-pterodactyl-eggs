@@ -15,9 +15,20 @@
   },
   "startup": "/start",
   "config": {
-    "files": "{\"server.properties\": {\"parser\": \"properties\", \"find\": {\"server-ip\": \"0.0.0.0\", \"server-port\": \"{{server.build.default.port}}\", \"server-portv6\": \"{{server.build.default.port}}\"}}}",
-    "startup": "{\"done\": \"Server started\"}",
-    "logs": "{}",
+    "files": {
+      "server.properties": {
+        "parser": "properties",
+        "find": {
+          "server-ip": "0.0.0.0",
+          "server-port": "{{server.build.default.port}}",
+          "server-portv6": "{{server.build.default.port}}"
+        }
+      }
+    },
+    "startup": {
+      "done": "Server started"
+    },
+    "logs": {},
     "stop": "stop"
   },
   "scripts": {

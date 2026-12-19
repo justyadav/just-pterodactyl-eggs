@@ -15,9 +15,18 @@
   },
   "startup": "/start",
   "config": {
-    "files": "{\"config.yml\": {\"parser\": \"yaml\", \"find\": {\"listeners.0.host\": \"0.0.0.0:{{server.build.default.port}}\"}}}",
-    "startup": "{\"done\": \"Listening on\"}",
-    "logs": "{}",
+    "files": {
+      "config.yml": {
+        "parser": "yaml",
+        "find": {
+          "listeners.0.host": "0.0.0.0:{{server.build.default.port}}"
+        }
+      }
+    },
+    "startup": {
+      "done": "Listening on"
+    },
+    "logs": {},
     "stop": "end"
   },
   "scripts": {

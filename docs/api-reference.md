@@ -203,14 +203,35 @@ Complete reference for the Pterodactyl egg.json schema used in this repository.
 
 ## 🔄 Variable Substitution
 
-### Panel-Provided Variables
+### 📋 Panel-Provided Variables
 
 | Variable | Description |
 |----------|-------------|
 | `{{SERVER_MEMORY}}` | Memory limit (e.g., `2G`) |
-| `{{SERVER_PORT}}` | Assigned port number |
+| `{{SERVER_PORT}}` | **Deprecated** - Use `{{server.build.default.port}}` instead |
 | `{{SERVER_IP}}` | Server IP address |
 | `{{SERVER_ID}}` | Internal server UUID |
+| `{{server.build.default.port}}` | Auto-assigned port number (recommended for game servers) |
+
+#### ⚠️ Important: Port Variable Usage
+
+For game servers, use `GAME_PORT` as the env_variable name and reference `{{server.build.default.port}}` in startup commands:
+
+```json
+{
+  "variables": [
+    {
+      "name": "Game Port",
+      "env_variable": "GAME_PORT",
+      "default_value": "",
+      "rules": "nullable|string"
+    }
+  ],
+  "startup": "./game_server -port {{server.build.default.port}}"
+}
+```
+
+This ensures Wings properly auto-assigns ports during server allocation.
 
 ### Custom Variables
 

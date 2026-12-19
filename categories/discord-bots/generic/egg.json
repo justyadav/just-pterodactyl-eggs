@@ -14,10 +14,12 @@
   },
   "startup": "if [ -f \"requirements.txt\" ]; then python3 {{MAIN_FILE}}; else node {{MAIN_FILE}}; fi",
   "config": {
-    "startup": "{\n    \"done\": \"Bot is ready!\"\n}",
-    "logs": "{}",
+    "startup": {
+      "done": "Bot is ready!"
+    },
+    "logs": {},
     "stop": "stop",
-    "files": "{}"
+    "files": {}
   },
   "scripts": {
     "installation": {

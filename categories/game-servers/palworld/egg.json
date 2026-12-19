@@ -11,12 +11,14 @@
   "docker_images": {
     "Palworld-server-docker": "thijsvanloef/palworld-server-docker:latest"
   },
-  "startup": "/home/steam/steamcmd/palworld/PalServer.sh -port={{SERVER_PORT}} -players={{MAX_PLAYERS}} -servername=\"{{SERVER_NAME}}\" -password=\"{{SERVER_PASSWORD}}\" -adminpassword=\"{{ADMIN_PASSWORD}}\" -public={{PUBLIC}} -serverdescription=\"{{SERVER_DESCRIPTION}}\" -region=\"{{REGION}}\"",
+  "startup": "/home/steam/steamcmd/palworld/PalServer.sh -port={{GAME_PORT}} -players={{MAX_PLAYERS}} -servername=\"{{SERVER_NAME}}\" -password=\"{{SERVER_PASSWORD}}\" -adminpassword=\"{{ADMIN_PASSWORD}}\" -public={{PUBLIC}} -serverdescription=\"{{SERVER_DESCRIPTION}}\" -region=\"{{REGION}}\"",
   "config": {
-    "startup": "{\n    \"done\": \"Done\"\n}",
-    "logs": "{}",
+    "startup": {
+      "done": "Done"
+    },
+    "logs": {},
     "stop": "stop",
-    "files": "{}"
+    "files": {}
   },
   "scripts": {
     "installation": {
@@ -87,9 +89,9 @@
       "default_value": ""
     },
     {
-      "name": "Server Port",
-      "description": "Game port",
-      "env_variable": "SERVER_PORT",
+      "name": "Game Port",
+      "description": "Game port (auto-assigned by Pterodactyl if left blank)",
+      "env_variable": "GAME_PORT",
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",

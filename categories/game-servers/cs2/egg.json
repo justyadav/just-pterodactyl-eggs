@@ -11,12 +11,14 @@
   "docker_images": {
     "Cs2": "cm2network/cs2:latest"
   },
-  "startup": "./srcds_run -game cs2 -console -usercon +game_type 0 +game_mode 1 +map de_dust2 +maxplayers {{MAX_PLAYERS}} +hostname \"{{HOSTNAME}}\" +rcon_password \"{{RCON_PASSWORD}}\" +sv_password \"{{SERVER_PASSWORD}}\" -port {{SERVER_PORT}}",
+  "startup": "./srcds_run -game cs2 -console -usercon +game_type {{GAME_TYPE}} +game_mode {{GAME_MODE}} +map {{MAP}} +maxplayers {{MAX_PLAYERS}} +hostname \"{{HOSTNAME}}\" +rcon_password \"{{RCON_PASSWORD}}\" +sv_password \"{{SERVER_PASSWORD}}\" -port {{server.build.default.port}}",
   "config": {
-    "startup": "{\n    \"done\": \"Done\"\n}",
-    "logs": "{}",
+    "startup": {
+      "done": "Done"
+    },
+    "logs": {},
     "stop": "stop",
-    "files": "{}"
+    "files": {}
   },
   "scripts": {
     "installation": {
@@ -67,9 +69,9 @@
       "default_value": "10"
     },
     {
-      "name": "Server Port",
-      "description": "Game port",
-      "env_variable": "SERVER_PORT",
+      "name": "Game Port",
+      "description": "Game port (auto-assigned by Pterodactyl if left blank)",
+      "env_variable": "GAME_PORT",
       "user_viewable": true,
       "user_editable": true,
       "rules": "nullable|string",

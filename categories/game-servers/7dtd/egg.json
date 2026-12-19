@@ -13,10 +13,12 @@
   },
   "startup": "/home/steam/7dtd/startserver.sh -configfile=/config/serverconfig.xml",
   "config": {
-    "startup": "{\n    \"done\": \"Done\"\n}",
-    "logs": "{}",
+    "startup": {
+      "done": "Done"
+    },
+    "logs": {},
     "stop": "stop",
-    "files": "{}"
+    "files": {}
   },
   "scripts": {
     "installation": {

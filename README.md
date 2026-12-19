@@ -31,10 +31,9 @@
 | **Telegram Bots** | Python & Node.js Telegram bot runners | [`categories/telegram-bots/`](./categories/telegram-bots/) |
 | **Databases** | MongoDB, PostgreSQL, MySQL, MariaDB, Redis, SQLite, CouchDB, InfluxDB, Elasticsearch, ClickHouse | [`categories/databases/`](./categories/databases/) |
 | **Web Hosting** | Nginx, Apache, PHP, Static, Node.js, Python, React, Next.js, Laravel, WordPress | [`categories/web-hosting/`](./categories/web-hosting/) |
-| **Minecraft** | Vanilla, Paper, Purpur, Pufferfish, Folia, Fabric, Forge, NeoForge, Velocity, Waterfall, BungeeCord, Sponge | [`categories/minecraft/`](./categories/minecraft/) |
-| **Game Servers** | Terraria, Rust, ARK, CS2, FiveM, MTA:SA, Unturned, Palworld, Valheim, Project Zomboid, Satisfactory | [`categories/game-servers/`](./categories/game-servers/) |
-| **Monitoring Tools** | Uptime Kuma, Grafana, Prometheus, Vaultwarden, Gitea, GitLab Runner, n8n, MinIO, File Browser | [`categories/monitoring/`](./categories/monitoring/) |
-| **Utilities** | Git Deploy, Cron, Shell, Generic Docker, Custom API, WebSocket, Background Workers | [`categories/utilities/`](./categories/utilities/) |
+| **Minecraft** | Vanilla, Paper, Fabric, Forge, Velocity, BungeeCord, Bedrock | [`categories/game-servers/minecraft-*`](./categories/game-servers/minecraft-)/ |
+| **Game Servers** | Terraria, Rust, ARK, CS2, Satisfactory, Palworld, Valheim, Factorio | [`categories/game-servers/`](./categories/game-servers/) |
+| **Monitoring Tools** | Uptime Kuma, Grafana, Prometheus, Vaultwarden, Gitea, GitLab Runner, n8n, MinIO, File Browser, Gitea | [`categories/utility-monitoring/`](./categories/utility-monitoring/) |
 
 ---
 

@@ -25,7 +25,6 @@ def _sample_egg() -> dict[str, Any]:
         "author": "manish@arixbyte.com",
         "description": "Sample egg",
         "features": [],
-        "feature_limits": {"memory": None},
         "file_denylist": [],
         "docker_images": {"Sample": "alpine:latest"},
         "startup": "echo ok",
@@ -63,6 +62,22 @@ def test_parse_rejects_wrong_meta_version() -> None:
     doc, errors = parse_egg_dict(raw)
     assert doc is None
     assert any("PTDL_v2" in err for err in errors)
+
+
+def test_parse_rejects_undefined_template_variable() -> None:
+    raw = _sample_egg()
+    raw["startup"] = "python3 {{MISSING_VAR}}"
+    doc, errors = parse_egg_dict(raw)
+    assert doc is None
+    assert any("MISSING_VAR" in err for err in errors)
+
+
+def test_parse_rejects_bash_apt_on_alpine() -> None:
+    raw = _sample_egg()
+    raw["scripts"]["installation"]["script"] = "#!/bin/bash\napt-get update"
+    doc, errors = parse_egg_dict(raw)
+    assert doc is None
+    assert any("alpine" in err for err in errors)
 
 
 def test_validate_egg_json_invalid_json(tmp_path: Path) -> None:

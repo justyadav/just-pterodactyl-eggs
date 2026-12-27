@@ -21,8 +21,8 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/bash\nset -e\napt-get update -y && apt-get install -y --no-install-recommends git curl build-essential\napt-get clean && rm -rf /var/lib/apt/lists/*\nif [ -f \"package.json\" ]; then\n    npm install --omit=dev --no-audit --no-fund\nelse\n    npm init -y\n    npm install discord.js dotenv\nfi\nif [ ! -f \"{{MAIN_FILE}}\" ]; then\n    cat > \"{{MAIN_FILE}}\" << 'EOF'\nconst { Client, GatewayIntentBits, REST, Routes } = require('discord.js');\nconst client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] });\n\nclient.once('ready', async () => {\n    console.log(`Logged in as ${client.user.tag}!`);\n    console.log(`Application ID: ${client.application.id}`);\n    console.log('Bot is ready!');\n});\n\nclient.on('messageCreate', message => {\n    if (message.content === '!ping') {\n        message.reply('Pong!');\n    }\n});\n\nclient.login(process.env.BOT_TOKEN);\nEOF\nfi\necho \"============================================\"\necho \"  Bot Configuration Required\"\necho \"============================================\"\necho \"Set the following variables in Pterodactyl:\"\necho \"  BOT_TOKEN        = Your Discord Bot Token\"\necho \"  APPLICATION_ID   = Your Discord Application ID\"\necho \"  MAIN_FILE        = Main JS file (default: index.js)\"\necho \"============================================\"\n",
-      "container": "ghcr.io/pterodactyl/installers:alpine",
-      "entrypoint": "ash"
+      "container": "ghcr.io/pterodactyl/installers:debian",
+      "entrypoint": "bash"
     }
   },
   "variables": [
@@ -58,12 +58,5 @@
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",
-  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
-  "feature_limits": {
-    "memory": null,
-    "swap": null,
-    "disk": null,
-    "io": null,
-    "cpu": null
-  }
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

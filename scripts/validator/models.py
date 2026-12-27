@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from typing import Any
@@ -12,7 +13,6 @@ REQUIRED_EGG_FIELDS_V2: tuple[str, ...] = (
     "author",
     "description",
     "features",
-    "feature_limits",
     "file_denylist",
     "docker_images",
     "startup",
@@ -34,7 +34,20 @@ REQUIRED_VARIABLE_FIELDS: tuple[str, ...] = (
     "field_type",
 )
 
+BUILTIN_PTERO_VARS: frozenset[str] = frozenset(
+    {
+        "SERVER_MEMORY",
+        "SERVER_IP",
+        "SERVER_PORT",
+        "STARTUP",
+        "P_SERVER_LOCATION",
+        "P_SERVER_UUID",
+        "P_SERVER_ALLOCATION_LIMIT",
+    }
+)
+
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+TEMPLATE_VAR_PATTERN = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 
 
 @dataclass(frozen=True)
@@ -59,8 +72,8 @@ class EggDocument:
     scripts: dict[str, Any]
     variables: list[dict[str, Any]]
     features: list[str]
-    feature_limits: dict[str, Any]
     file_denylist: list[str]
+    feature_limits: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
@@ -130,6 +143,18 @@ def _validate_config(raw: dict[str, Any], errors: list[str]) -> None:
     for field_name in REQUIRED_CONFIG_FIELDS:
         if field_name not in config:
             errors.append(f"Missing required config field: '{field_name}'")
+    for json_field in ("files", "startup", "logs"):
+        if json_field in config:
+            val = config[json_field]
+            if not isinstance(val, str):
+                errors.append(f"config.{json_field} must be a JSON string")
+            else:
+                try:
+                    parsed = json.loads(val)
+                    if not isinstance(parsed, dict):
+                        errors.append(f"config.{json_field} must decode to a JSON object")
+                except json.JSONDecodeError as exc:
+                    errors.append(f"config.{json_field} contains invalid JSON: {exc}")
 
 
 def _validate_scripts(raw: dict[str, Any], errors: list[str]) -> None:
@@ -150,23 +175,40 @@ def _validate_scripts(raw: dict[str, Any], errors: list[str]) -> None:
         for field_name in REQUIRED_INSTALLATION_FIELDS:
             if field_name not in install:
                 errors.append(f"Missing required installation field: '{field_name}'")
+        script = str(install.get("script", ""))
+        container = str(install.get("container", ""))
+        entrypoint = str(install.get("entrypoint", ""))
+        if ("#!/bin/bash" in script or "apt-get" in script) and (
+            "alpine" in container or entrypoint == "ash"
+        ):
+            errors.append(
+                "Installation script uses bash/apt-get with an alpine container or ash entrypoint"
+            )
 
 
-def _validate_variables(raw: dict[str, Any], errors: list[str]) -> None:
+def _validate_variables(raw: dict[str, Any], errors: list[str]) -> set[str]:
+    defined_vars: set[str] = set()
     if "variables" not in raw:
-        return
+        return defined_vars
     variables = raw["variables"]
     if not isinstance(variables, list):
         errors.append("'variables' must be an array")
-        return
+        return defined_vars
     for idx, var in enumerate(variables):
         if not isinstance(var, dict):
             errors.append(f"Variable at index {idx} must be an object")
             continue
+        label = var.get("env_variable", f"index {idx}")
         for field_name in REQUIRED_VARIABLE_FIELDS:
             if field_name not in var:
-                label = var.get("env_variable", f"index {idx}")
                 errors.append(f"Variable {label} missing required field: '{field_name}'")
+        if isinstance(var.get("env_variable"), str):
+            defined_vars.add(var["env_variable"])
+        if "default_value" in var and not isinstance(var["default_value"], str):
+            errors.append(f"Variable {label} 'default_value' must be a string")
+        if "rules" in var and (not isinstance(var["rules"], str) or not var["rules"].strip()):
+            errors.append(f"Variable {label} 'rules' must be a non-empty string")
+    return defined_vars
 
 
 def parse_egg_dict(raw: dict[str, Any]) -> tuple[EggDocument | None, list[str]]:
@@ -187,7 +229,16 @@ def parse_egg_dict(raw: dict[str, Any]) -> tuple[EggDocument | None, list[str]]:
 
     _validate_config(raw, errors)
     _validate_scripts(raw, errors)
-    _validate_variables(raw, errors)
+    defined_vars = _validate_variables(raw, errors)
+
+    install_script = ""
+    if isinstance(raw.get("scripts"), dict) and isinstance(raw["scripts"].get("installation"), dict):
+        install_script = str(raw["scripts"]["installation"].get("script", ""))
+
+    for source_name, text in (("startup", str(startup)), ("installation.script", install_script)):
+        for ref in TEMPLATE_VAR_PATTERN.findall(text):
+            if ref not in defined_vars and ref not in BUILTIN_PTERO_VARS:
+                errors.append(f"{source_name} references undefined variable '{{{{{ref}}}}}'")
 
     if errors or meta is None:
         return None, errors
@@ -203,7 +254,7 @@ def parse_egg_dict(raw: dict[str, Any]) -> tuple[EggDocument | None, list[str]]:
         scripts=dict(raw["scripts"]),
         variables=list(raw["variables"]),
         features=list(raw["features"]),
-        feature_limits=dict(raw["feature_limits"]),
         file_denylist=list(raw["file_denylist"]),
+        feature_limits=dict(raw.get("feature_limits", {})),
     )
     return doc, []

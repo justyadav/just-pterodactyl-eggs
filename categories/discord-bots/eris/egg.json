@@ -21,8 +21,8 @@
   "scripts": {
     "installation": {
       "script": "#!/bin/bash\nset -e\napt-get update -y && apt-get install -y --no-install-recommends git curl build-essential\napt-get clean && rm -rf /var/lib/apt/lists/*\nif [ -f \"package.json\" ]; then npm install; else npm init -y && npm install eris dotenv; fi\nif [ ! -f \"{{MAIN_FILE}}\" ]; then\n    cat > \"{{MAIN_FILE}}\" << 'EOF'\nconst Eris = require('eris');\nconst bot = new Eris(process.env.BOT_TOKEN, {\n    intents: ['guilds', 'guildMessages', 'messageContent']\n});\n\nbot.on('ready', () => {\n    console.log(`Logged in as ${bot.user.username}#${bot.user.discriminator}!`);\n    console.log(`Application ID: ${bot.user.id}`);\n    console.log('Bot is ready!');\n});\n\nbot.on('messageCreate', (msg) => {\n    if (msg.content === '!ping') {\n        msg.channel.createMessage('Pong!');\n    }\n});\n\nbot.connect();\nEOF\nfi\necho \"============================================\"\necho \"  Bot Configuration Required\"\necho \"============================================\"\necho \"Set the following variables in Pterodactyl:\"\necho \"  BOT_TOKEN        = Your Discord Bot Token\"\necho \"  APPLICATION_ID   = Your Discord Application ID\"\necho \"  MAIN_FILE        = Main JS file (default: index.js)\"\necho \"============================================\"\n",
-      "container": "ghcr.io/pterodactyl/installers:alpine",
-      "entrypoint": "ash"
+      "container": "ghcr.io/pterodactyl/installers:debian",
+      "entrypoint": "bash"
     }
   },
   "variables": [
@@ -58,12 +58,5 @@
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",
-  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
-  "feature_limits": {
-    "memory": null,
-    "swap": null,
-    "disk": null,
-    "io": null,
-    "cpu": null
-  }
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

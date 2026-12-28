@@ -9,25 +9,25 @@
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "Uptime-kuma": "louislam/uptime-kuma:latest"
+    "Uptime Kuma": "ghcr.io/parkervcp/apps:uptimekuma"
   },
-  "startup": "node server/server.js",
+  "startup": "sh /home/container/start.sh",
   "config": {
-    "startup": "{\"done\": \"Done\"}",
+    "startup": "{\"done\": \"Listening on \"}",
     "logs": "{}",
-    "stop": "stop",
+    "stop": "^C",
     "files": "{}"
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\necho 'Uptime Kuma installation complete.'\n",
+      "script": "#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server/data\ncd /mnt/server\napk add --no-cache git nodejs npm\n\nif [ ! -f /mnt/server/.kuma_1_23 ]; then\n    rm -rf /mnt/server/uptime-kuma-tmp /mnt/server/server /mnt/server/src /mnt/server/node_modules /mnt/server/dist /mnt/server/package.json /mnt/server/package-lock.json\n    git clone --depth=1 --branch 1.23.16 https://github.com/louislam/uptime-kuma.git /mnt/server/uptime-kuma-tmp\n    cp -a /mnt/server/uptime-kuma-tmp/. /mnt/server/\n    rm -rf /mnt/server/uptime-kuma-tmp\n    touch /mnt/server/.kuma_1_23\nfi\n\nnpm ci --omit=dev --no-audit --no-fund || npm install --omit=dev --no-audit --no-fund\nnpm run download-dist || true\n\ncat > /mnt/server/start.sh << 'STARTEOF'\n#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nexport DATA_DIR=/home/container/data/\nexport UPTIME_KUMA_PORT=\"${SERVER_PORT:-3001}\"\nexport PORT=\"${SERVER_PORT:-3001}\"\ncd /home/container\nexec node /home/container/server/server.js --port=\"${UPTIME_KUMA_PORT}\" --data-dir=/home/container/data/\nSTARTEOF\nchmod +x /mnt/server/start.sh\necho 'Uptime Kuma installation complete.'\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }
   },
   "variables": [
     {
-      "name": "Tz",
+      "name": "Timezone",
       "description": "Timezone",
       "env_variable": "TZ",
       "user_viewable": true,
@@ -35,76 +35,6 @@
       "rules": "nullable|string",
       "field_type": "text",
       "default_value": "UTC"
-    },
-    {
-      "name": "Port",
-      "description": "HTTP port",
-      "env_variable": "PORT",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "nullable|string",
-      "field_type": "text",
-      "default_value": ""
-    },
-    {
-      "name": "Db Type",
-      "description": "Database type (sqlite3, mysql, postgresql)",
-      "env_variable": "DB_TYPE",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "nullable|string",
-      "field_type": "text",
-      "default_value": ""
-    },
-    {
-      "name": "Db Host",
-      "description": "Database host (for MySQL/PostgreSQL)",
-      "env_variable": "DB_HOST",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "nullable|string",
-      "field_type": "text",
-      "default_value": ""
-    },
-    {
-      "name": "Db Port",
-      "description": "Database port (for MySQL/PostgreSQL)",
-      "env_variable": "DB_PORT",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "nullable|string",
-      "field_type": "text",
-      "default_value": ""
-    },
-    {
-      "name": "Db User",
-      "description": "Database user (for MySQL/PostgreSQL)",
-      "env_variable": "DB_USER",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "nullable|string",
-      "field_type": "text",
-      "default_value": ""
-    },
-    {
-      "name": "Db Password",
-      "description": "Database password (for MySQL/PostgreSQL)",
-      "env_variable": "DB_PASSWORD",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "nullable|string",
-      "field_type": "text",
-      "default_value": ""
-    },
-    {
-      "name": "Db Name",
-      "description": "Database name (for MySQL/PostgreSQL)",
-      "env_variable": "DB_NAME",
-      "user_viewable": true,
-      "user_editable": true,
-      "rules": "nullable|string",
-      "field_type": "text",
-      "default_value": ""
     }
   ],
   "exported_at": "2024-01-01T00:00:00+00:00",

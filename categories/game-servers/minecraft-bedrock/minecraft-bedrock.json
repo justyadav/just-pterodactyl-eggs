@@ -22,7 +22,7 @@
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/ash\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\n# Minecraft Bedrock Installation - itzg/minecraft-bedrock-server handles everything via env vars\n# Server Files: /mnt/server\n\ncd /mnt/server\n\napk add --no-cache curl jq 2>/dev/null || true\n\n# itzg downloads Bedrock server on first start via VERSION (optional)\necho \"Installation complete. Server will download Bedrock on first start via itzg image.\"\n",
+      "script": "#!/bin/ash\necho ' JUST YADAV '\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\n# Minecraft Bedrock Installation - itzg/minecraft-bedrock-server handles everything via env vars\n# Server Files: /mnt/server\n\ncd /mnt/server\n\napk add --no-cache curl jq 2>/dev/null || true\n\n# itzg downloads Bedrock server on first start via VERSION (optional)\necho \"Installation complete. Server will download Bedrock on first start via itzg image.\"\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }

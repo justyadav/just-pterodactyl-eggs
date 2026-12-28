@@ -5,22 +5,22 @@
   },
   "name": "Databases - Redis In-Memory Store",
   "author": "manish@arixbyte.com",
-  "description": "Redis in-memory data structure store. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
+  "description": "Redis open-source in-memory data store. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "Redis": "redis:7-alpine"
+    "Redis 7": "ghcr.io/pterodactyl/yolks:redis_7"
   },
-  "startup": "redis-server",
+  "startup": "sh /home/container/start.sh",
   "config": {
-    "startup": "{\"done\": \"Done\"}",
+    "startup": "{\"done\": \"Ready to accept connections\"}",
     "logs": "{}",
-    "stop": "stop",
+    "stop": "^C",
     "files": "{}"
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\necho 'Redis initialization complete.'\n",
+      "script": "#!/bin/ash\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server/data\ncd /mnt/server\n\nif [ ! -f /mnt/server/redis.conf ]; then\n    cat > /mnt/server/redis.conf << 'EOF'\nbind 0.0.0.0\nprotected-mode no\ndir /home/container/data\nsave 900 1\nsave 300 10\nsave 60 10000\nappendonly yes\nEOF\nfi\n\ncat > /mnt/server/start.sh << 'STARTEOF'\n#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nexec redis-server /home/container/redis.conf --port \"${SERVER_PORT:-6379}\"\nSTARTEOF\nchmod +x /mnt/server/start.sh\necho 'Redis initialization complete.'\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }

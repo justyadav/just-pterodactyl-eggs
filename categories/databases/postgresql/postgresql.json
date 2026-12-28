@@ -5,27 +5,38 @@
   },
   "name": "Databases - PostgreSQL Database",
   "author": "manish@arixbyte.com",
-  "description": "PostgreSQL advanced open-source relational database. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
+  "description": "PostgreSQL relational database. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
   "features": [],
   "file_denylist": [],
   "docker_images": {
-    "Postgres": "postgres:16-alpine"
+    "PostgreSQL 16": "ghcr.io/pterodactyl/yolks:postgres_16"
   },
-  "startup": "postgres",
+  "startup": "sh /home/container/start.sh",
   "config": {
-    "startup": "{\"done\": \"Done\"}",
+    "startup": "{\"done\": \"database system is ready to accept connections\"}",
     "logs": "{}",
-    "stop": "stop",
+    "stop": "^C",
     "files": "{}"
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\necho 'PostgreSQL initialization complete.'\n",
+      "script": "#!/bin/ash\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server/pgdata /mnt/server/run\ncd /mnt/server\n\ncat > /mnt/server/start.sh << 'STARTEOF'\n#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nif [ ! -f /home/container/pgdata/PG_VERSION ]; then\n    rm -rf /home/container/pgdata/*\n    for nss in /usr/lib/libnss_wrapper.so /usr/lib/*/libnss_wrapper.so /usr/local/lib/libnss_wrapper.so; do\n        if [ -f \"$nss\" ]; then\n            echo \"postgres:x:$(id -u):$(id -g):PostgreSQL:/home/container:/bin/sh\" > /home/container/run/passwd\n            echo \"postgres:x:$(id -g):\" > /home/container/run/group\n            export LD_PRELOAD=\"$nss\" NSS_WRAPPER_PASSWD=/home/container/run/passwd NSS_WRAPPER_GROUP=/home/container/run/group\n            break\n        fi\n    done\n    initdb -D /home/container/pgdata --username=\"${PGUSER:-postgres}\" --auth=trust\n    echo \"host all all 0.0.0.0/0 trust\" >> /home/container/pgdata/pg_hba.conf\n    echo \"host all all ::/0 trust\" >> /home/container/pgdata/pg_hba.conf\nfi\nexec postgres -D /home/container/pgdata -p \"${SERVER_PORT:-5432}\" -k /home/container/run -h 0.0.0.0\nSTARTEOF\nchmod +x /mnt/server/start.sh\necho 'PostgreSQL initialization complete.'\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }
   },
-  "variables": [],
+  "variables": [
+    {
+      "name": "Postgres User",
+      "description": "Default superuser name.",
+      "env_variable": "PGUSER",
+      "default_value": "postgres",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:64",
+      "field_type": "text"
+    }
+  ],
   "exported_at": "2024-01-01T00:00:00+00:00",
   "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

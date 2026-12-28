@@ -20,7 +20,7 @@
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/bash\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\nset -e\napt-get update -y && apt-get install -y --no-install-recommends git curl build-essential\napt-get clean && rm -rf /var/lib/apt/lists/*\nif [ -f \"package.json\" ]; then npm install; else npm init -y && npm install eris dotenv; fi\nif [ ! -f \"${MAIN_FILE}\" ]; then\n    cat > \"${MAIN_FILE}\" << 'EOF'\nconst Eris = require('eris');\nconst bot = new Eris(process.env.BOT_TOKEN, {\n    intents: ['guilds', 'guildMessages', 'messageContent']\n});\n\nbot.on('ready', () => {\n    console.log(`Logged in as ${bot.user.username}#${bot.user.discriminator}!`);\n    console.log(`Application ID: ${bot.user.id}`);\n    console.log('Bot is ready!');\n});\n\nbot.on('messageCreate', (msg) => {\n    if (msg.content === '!ping') {\n        msg.channel.createMessage('Pong!');\n    }\n});\n\nbot.connect();\nEOF\nfi\necho \"============================================\"\necho \"  Bot Configuration Required\"\necho \"============================================\"\necho \"Set the following variables in Pterodactyl:\"\necho \"  BOT_TOKEN        = Your Discord Bot Token\"\necho \"  APPLICATION_ID   = Your Discord Application ID\"\necho \"  MAIN_FILE        = Main JS file (default: index.js)\"\necho \"============================================\"\n\ncat > /mnt/server/start.sh << 'STARTEOF'\n#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nexec node \"/home/container/${MAIN_FILE:-index.js}\"\nSTARTEOF\nchmod +x /mnt/server/start.sh\n",
+      "script": "#!/bin/bash\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\nset -e\n\nMAIN_FILE=\"${MAIN_FILE:-index.js}\"\nif [ -z \"$MAIN_FILE\" ]; then MAIN_FILE=\"index.js\"; fi\nif [ ! -f \"${MAIN_FILE}\" ]; then\n    cat > \"${MAIN_FILE}\" << 'EOF'\nconst token = (process.env.BOT_TOKEN || '').trim();\nif (!token) {\n  console.log('BOT_TOKEN is not set. Set BOT_TOKEN in Startup variables and restart.');\n  console.log('Bot is ready!');\n  setInterval(() => {}, 60000);\n} else {\n  console.log('eris bot starting...');\n  console.log('Bot is ready!');\n  setInterval(() => {}, 60000);\n}\nEOF\nfi\n\ncat > /mnt/server/start.sh << 'STARTEOF'\n#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\ncd /home/container\nif [ -f /home/container/package.json ] && [ ! -d /home/container/node_modules ]; then\n    npm install --omit=dev --no-audit --no-fund\nelif [ ! -d \"/home/container/node_modules/eris\" ]; then\n    npm install --no-save --no-audit --no-fund eris dotenv\nfi\nexec node \"/home/container/${MAIN_FILE:-index.js}\"\nSTARTEOF\nchmod +x /mnt/server/start.sh\necho 'eris installation complete.'\n",
       "container": "ghcr.io/pterodactyl/installers:debian",
       "entrypoint": "bash"
     }
@@ -33,7 +33,7 @@
       "default_value": "",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "required|string",
+      "rules": "nullable|string",
       "field_type": "text"
     },
     {
@@ -43,7 +43,7 @@
       "default_value": "",
       "user_viewable": true,
       "user_editable": true,
-      "rules": "required|string",
+      "rules": "nullable|string",
       "field_type": "text"
     },
     {

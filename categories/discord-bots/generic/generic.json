@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "name": "Discord Bots - Generic Discord Bot",
+  "author": "manish@arixbyte.com",
+  "description": "Multi-language generic Discord bot hosting egg supporting Python and Node.js. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "Python 3.11": "ghcr.io/pterodactyl/yolks:python_3.11",
+    "Node.js 20": "ghcr.io/pterodactyl/yolks:nodejs_20"
+  },
+  "startup": "sh /home/container/start.sh",
+  "config": {
+    "startup": "{\"done\": \"Bot is ready!\"}",
+    "logs": "{}",
+    "stop": "^C",
+    "files": "{}"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\nset -e\napt-get update -y && apt-get install -y --no-install-recommends git curl build-essential python3-pip\napt-get clean && rm -rf /var/lib/apt/lists/*\nif [ -f \"requirements.txt\" ]; then pip install --no-cache-dir -r requirements.txt; fi\nif [ -f \"package.json\" ]; then npm install; fi\necho \"============================================\"\necho \"  Bot Configuration Required\"\necho \"============================================\"\necho \"Set the following variables in Pterodactyl:\"\necho \"  BOT_TOKEN        = Your Discord Bot Token\"\necho \"  APPLICATION_ID   = Your Discord Application ID\"\necho \"  MAIN_FILE        = Main file (main.py or index.js)\"\necho \"============================================\"\n\ncat > /mnt/server/start.sh << 'STARTEOF'\n#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nif [ -f \"/home/container/requirements.txt\" ]; then\n    exec python3 -u \"/home/container/${MAIN_FILE:-bot.py}\"\nelse\n    exec node \"/home/container/${MAIN_FILE:-index.js}\"\nfi\nSTARTEOF\nchmod +x /mnt/server/start.sh\n",
+      "container": "ghcr.io/pterodactyl/installers:debian",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Bot Token",
+      "description": "Discord Bot Token from Developer Portal (REQUIRED)",
+      "env_variable": "BOT_TOKEN",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Application ID",
+      "description": "Discord Application ID from Developer Portal (REQUIRED for slash commands)",
+      "env_variable": "APPLICATION_ID",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Main File",
+      "description": "Main file to run the bot (Python or Node.js)",
+      "env_variable": "MAIN_FILE",
+      "default_value": "main.py",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    }
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+}

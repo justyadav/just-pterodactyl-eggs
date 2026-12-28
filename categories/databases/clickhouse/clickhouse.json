@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "name": "Databases - ClickHouse Analytics Database",
+  "author": "manish@arixbyte.com",
+  "description": "ClickHouse column-oriented OLAP database. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "Clickhouse-server": "clickhouse/clickhouse-server:24.4"
+  },
+  "startup": "clickhouse-server --config-file=/home/container/config.xml -- --http_port={{SERVER_PORT}}",
+  "config": {
+    "startup": "{\"done\": \"Ready for connections.\"}",
+    "logs": "{}",
+    "stop": "^C",
+    "files": "{}"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/ash\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nrm -f /mnt/server/data/core* /mnt/server/core*\nmkdir -p /mnt/server/data /mnt/server/logs /mnt/server/tmp /mnt/server/user_files /mnt/server/format_schemas\n\ncat << 'EOF' > /mnt/server/config.xml\n<clickhouse>\n    <logger>\n        <level>information</level>\n        <console>1</console>\n        <log>/home/container/logs/clickhouse-server.log</log>\n        <errorlog>/home/container/logs/clickhouse-server.err.log</errorlog>\n        <size>100M</size>\n        <count>3</count>\n    </logger>\n    <listen_host>0.0.0.0</listen_host>\n    <http_port>8123</http_port>\n    <max_connections>1024</max_connections>\n    <keep_alive_timeout>3</keep_alive_timeout>\n    <max_concurrent_queries>32</max_concurrent_queries>\n    <max_thread_pool_size>256</max_thread_pool_size>\n    <background_pool_size>16</background_pool_size>\n    <background_schedule_pool_size>16</background_schedule_pool_size>\n    <background_buffer_flush_schedule_pool_size>4</background_buffer_flush_schedule_pool_size>\n    <background_fetches_pool_size>4</background_fetches_pool_size>\n    <background_common_pool_size>4</background_common_pool_size>\n    <merge_tree>\n        <number_of_free_entries_in_pool_to_execute_mutation>8</number_of_free_entries_in_pool_to_execute_mutation>\n    </merge_tree>\n    <core_dump>\n        <size_limit>0</size_limit>\n    </core_dump>\n    <path>/home/container/data/</path>\n    <tmp_path>/home/container/tmp/</tmp_path>\n    <user_files_path>/home/container/user_files/</user_files_path>\n    <format_schema_path>/home/container/format_schemas/</format_schema_path>\n    <users_config>/home/container/users.xml</users_config>\n    <default_profile>default</default_profile>\n    <default_database>default</default_database>\n    <timezone>UTC</timezone>\n    <mlock_executable>false</mlock_executable>\n</clickhouse>\nEOF\n\ncat << 'EOF' > /mnt/server/users.xml\n<clickhouse>\n    <profiles>\n        <default/>\n    </profiles>\n    <users>\n        <default>\n            <password></password>\n            <networks>\n                <ip>::/0</ip>\n            </networks>\n            <profile>default</profile>\n            <quota>default</quota>\n        </default>\n    </users>\n    <quotas>\n        <default/>\n    </quotas>\n</clickhouse>\nEOF\n\necho 'ClickHouse initialization complete.'\n",
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
+    }
+  },
+  "variables": [
+    {
+      "name": "ClickHouse Config File",
+      "description": "Path to ClickHouse server configuration file.",
+      "env_variable": "CLICKHOUSE_CONFIG",
+      "default_value": "/home/container/config.xml",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "required|string",
+      "field_type": "text"
+    }
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+}

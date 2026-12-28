@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "name": "Game Servers - Minecraft Paper Server",
+  "author": "manish@arixbyte.com",
+  "description": "High-performance Minecraft Paper server. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
+  "features": [
+    "eula",
+    "pid_limit"
+  ],
+  "file_denylist": [],
+  "docker_images": {
+    "Minecraft Server (itzg)": "itzg/minecraft-server:latest"
+  },
+  "startup": "/start",
+  "config": {
+    "files": "{\"server.properties\": {\"parser\": \"properties\", \"find\": {\"server-ip\": \"0.0.0.0\", \"server-port\": \"{{server.build.default.port}}\", \"query.port\": \"{{server.build.default.port}}\"}}}",
+    "startup": "{\"done\": \"Done! For help, type \\\"help\\\"\"}",
+    "logs": "{}",
+    "stop": "stop"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/ash\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\n# Minecraft Paper Installation - itzg/minecraft-server handles everything via env vars\n# Server Files: /mnt/server\n\ncd /mnt/server\n\n# Ensure required tools exist (alpine installer has them, but explicit is safer)\napk add --no-cache curl jq 2>/dev/null || true\n\n# itzg/minecraft-server downloads Paper on first start via TYPE=PAPER + VERSION\n# No manual JAR download or symlinks needed \u2014 /start entrypoint handles it all\necho \"Installation complete. Server will download Paper on first start via itzg image.\"\n",
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Minecraft Version",
+      "description": "Minecraft version (e.g., 1.20.4, latest, snapshot). Leave 'latest' for newest stable.",
+      "env_variable": "VERSION",
+      "default_value": "latest",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:20",
+      "field_type": "text"
+    },
+    {
+      "name": "Server Type",
+      "description": "Server type (fixed to PAPER for this egg).",
+      "env_variable": "TYPE",
+      "default_value": "PAPER",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "required|in:PAPER",
+      "field_type": "text"
+    },
+    {
+      "name": "EULA",
+      "description": "Accept Minecraft EULA (TRUE/FALSE). Must be TRUE to start.",
+      "env_variable": "EULA",
+      "default_value": "TRUE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:TRUE,FALSE",
+      "field_type": "text"
+    },
+    {
+      "name": "Memory (JVM)",
+      "description": "JVM heap for Paper (e.g., 2G, 4G). Mapped from server allocation automatically; override only if needed.",
+      "env_variable": "MEMORY",
+      "default_value": "{{SERVER_MEMORY}}M",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "JVM Flags",
+      "description": "Additional JVM flags (e.g., -XX:+UseG1GC). Appended to itzg's defaults.",
+      "env_variable": "JVM_OPTS",
+      "default_value": "-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Difficulty",
+      "description": "Server difficulty (peaceful, easy, normal, hard).",
+      "env_variable": "DIFFICULTY",
+      "default_value": "easy",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|in:peaceful,easy,normal,hard",
+      "field_type": "text"
+    },
+    {
+      "name": "Gamemode",
+      "description": "Default gamemode (survival, creative, adventure, spectator).",
+      "env_variable": "GAMEMODE",
+      "default_value": "survival",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|in:survival,creative,adventure,spectator",
+      "field_type": "text"
+    },
+    {
+      "name": "Motd",
+      "description": "Message of the day shown in server list.",
+      "env_variable": "MOTD",
+      "default_value": "Paper Server by Just Pterodactyl Eggs",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:128",
+      "field_type": "text"
+    },
+    {
+      "name": "Online Mode",
+      "description": "Enable online mode (Minecraft authentication).",
+      "env_variable": "ONLINE_MODE",
+      "default_value": "TRUE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:TRUE,FALSE",
+      "field_type": "text"
+    },
+    {
+      "name": "Max Players",
+      "description": "Maximum concurrent players.",
+      "env_variable": "MAX_PLAYERS",
+      "default_value": "20",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|integer|min:1|max:1000",
+      "field_type": "text"
+    },
+    {
+      "name": "Level Type",
+      "description": "World generator type (default, flat, large_biomes, amplified, single_biome_surface).",
+      "env_variable": "LEVEL_TYPE",
+      "default_value": "default",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Seed",
+      "description": "World seed (leave blank for random).",
+      "env_variable": "SEED",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    }
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+}

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'categories/**/egg.json'
+      - 'categories/**/*.json'
 
 permissions:
   contents: read
@@ -48,11 +48,13 @@ jobs:
                   continue
               for egg in os.listdir(cat_path):
                   egg_path = os.path.join(cat_path, egg)
-                  egg_json = os.path.join(egg_path, "egg.json")
+                  egg_json = os.path.join(egg_path, f"{egg}.json")
+                  if not os.path.isfile(egg_json):
+                      egg_json = os.path.join(egg_path, "egg.json")
                   if os.path.isfile(egg_json):
                       with open(egg_json, 'r') as f:
                           data = json.load(f)
-                          for img in data.get("docker_images", []):
+                          for img in data.get("docker_images", {}).values():
                               images.add(img)
 
           # Filter out local/build images

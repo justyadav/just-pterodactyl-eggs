@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "name": "Discord Bots - discord.py Bot",
+  "author": "manish@arixbyte.com",
+  "description": "Discord.py bot hosting egg with automatic dependency installation. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "Python 3.11": "ghcr.io/pterodactyl/yolks:python_3.11"
+  },
+  "startup": "sh /home/container/start.sh",
+  "config": {
+    "startup": "{\"done\": \"Bot is ready!\"}",
+    "logs": "{}",
+    "stop": "^C",
+    "files": "{}"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\nset -e\napt-get update -y && apt-get install -y --no-install-recommends git curl build-essential libffi-dev libssl-dev\napt-get clean && rm -rf /var/lib/apt/lists/*\npython3 -m pip install --upgrade pip setuptools wheel\nif [ -f \"${REQUIREMENTS_FILE}\" ]; then\n    python3 -m pip install --no-cache-dir -r \"${REQUIREMENTS_FILE}\"\nelse\n    python3 -m pip install --no-cache-dir discord.py python-dotenv\nfi\nif [ ! -f \"${MAIN_FILE}\" ]; then\n    cat > \"${MAIN_FILE}\" << 'EOF'\nimport os\nimport discord\nfrom discord.ext import commands\n\nintents = discord.Intents.default()\nintents.message_content = True\nbot = commands.Bot(command_prefix='!', intents=intents)\n\n@bot.event\nasync def on_ready():\n    print(f'Logged in as {bot.user}!')\n    print(f'Application ID: {bot.application_id}')\n    print('Bot is ready!')\n\n@bot.command()\nasync def ping(ctx):\n    await ctx.send('Pong!')\n\nbot.run(os.getenv('BOT_TOKEN'))\nEOF\nfi\necho \"============================================\"\necho \"  Bot Configuration Required\"\necho \"============================================\"\necho \"Set the following variables in Pterodactyl:\"\necho \"  BOT_TOKEN        = Your Discord Bot Token\"\necho \"  APPLICATION_ID   = Your Discord Application ID\"\necho \"  MAIN_FILE        = Main Python file (default: main.py)\"\necho \"  REQUIREMENTS_FILE= Requirements file (optional)\"\necho \"============================================\"\n\ncat > /mnt/server/start.sh << 'STARTEOF'\n#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nexec python3 -u \"/home/container/${MAIN_FILE:-main.py}\"\nSTARTEOF\nchmod +x /mnt/server/start.sh\n",
+      "container": "ghcr.io/pterodactyl/installers:debian",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Bot Token",
+      "description": "Discord Bot Token from Developer Portal (REQUIRED)",
+      "env_variable": "BOT_TOKEN",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Application ID",
+      "description": "Discord Application ID from Developer Portal (REQUIRED for slash commands)",
+      "env_variable": "APPLICATION_ID",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Main File",
+      "description": "Main Python file to run the bot",
+      "env_variable": "MAIN_FILE",
+      "default_value": "main.py",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text"
+    },
+    {
+      "name": "Requirements File",
+      "description": "Python requirements file (optional, auto-installs discord.py if not provided)",
+      "env_variable": "REQUIREMENTS_FILE",
+      "default_value": "requirements.txt",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text"
+    }
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+}

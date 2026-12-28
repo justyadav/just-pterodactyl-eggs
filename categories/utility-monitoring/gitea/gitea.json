@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "name": "Utility & Monitoring - Gitea",
+  "author": "manish@arixbyte.com",
+  "description": "Lightweight self-hosted Git service. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "Gitea": "gitea/gitea:latest"
+  },
+  "startup": "/usr/bin/entrypoint",
+  "config": {
+    "startup": "{\"done\": \"Done\"}",
+    "logs": "{}",
+    "stop": "stop",
+    "files": "{}"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\necho 'Gitea installation complete.'\n",
+      "container": "ghcr.io/pterodactyl/installers:alpine",
+      "entrypoint": "ash"
+    }
+  },
+  "variables": [
+    {
+      "name": "User Uid",
+      "description": "User UID",
+      "env_variable": "USER_UID",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "User Gid",
+      "description": "User GID",
+      "env_variable": "USER_GID",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Database  Db Type",
+      "description": "Database type (sqlite3, mysql, postgres, mssql, tidb)",
+      "env_variable": "GITEA__database__DB_TYPE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Database  Host",
+      "description": "Database host (for MySQL/PostgreSQL)",
+      "env_variable": "GITEA__database__HOST",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Database  Name",
+      "description": "Database name (for MySQL/PostgreSQL)",
+      "env_variable": "GITEA__database__NAME",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Database  User",
+      "description": "Database user (for MySQL/PostgreSQL)",
+      "env_variable": "GITEA__database__USER",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Database  Passwd",
+      "description": "Database password (for MySQL/PostgreSQL)",
+      "env_variable": "GITEA__database__PASSWD",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Server  Domain",
+      "description": "Domain for the instance",
+      "env_variable": "GITEA__server__DOMAIN",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Server  Ssh Port",
+      "description": "SSH port",
+      "env_variable": "GITEA__server__SSH_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Server  Http Port",
+      "description": "HTTP port",
+      "env_variable": "GITEA__server__HTTP_PORT",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Server  Root Url",
+      "description": "Root URL (e.g., https://git.example.com/)",
+      "env_variable": "GITEA__server__ROOT_URL",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Security  Install Lock",
+      "description": "Lock installation (true/false)",
+      "env_variable": "GITEA__security__INSTALL_LOCK",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Gitea  Security  Secret Key",
+      "description": "Secret key (generate with: openssl rand -base64 32)",
+      "env_variable": "GITEA__security__SECRET_KEY",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    }
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+}

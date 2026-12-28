@@ -71,8 +71,19 @@ def validate_structure(repo_root: Path = REPO_ROOT) -> ValidationResult:
     return ValidationResult(ok=True, messages=["Repository structure is valid"])
 
 
+def resolve_egg_json(egg_dir: Path) -> Path | None:
+    """Return the egg JSON path inside an egg directory (<name>.json or legacy egg.json)."""
+    named = egg_dir / f"{egg_dir.name}.json"
+    if named.is_file():
+        return named
+    legacy = egg_dir / "egg.json"
+    if legacy.is_file():
+        return legacy
+    return None
+
+
 def find_all_eggs(categories_dir: Path | None = None) -> list[Path]:
-    """Find all egg directories containing egg.json under categories/."""
+    """Find all egg directories containing a valid egg JSON under categories/."""
     target_dir = categories_dir if categories_dir is not None else CATEGORIES_DIR
     if not target_dir.exists():
         return []
@@ -82,21 +93,23 @@ def find_all_eggs(categories_dir: Path | None = None) -> list[Path]:
         if not category_dir.is_dir():
             continue
         for egg_dir in category_dir.iterdir():
-            if egg_dir.is_dir() and (egg_dir / "egg.json").exists():
+            if egg_dir.is_dir() and resolve_egg_json(egg_dir) is not None:
                 eggs.append(egg_dir)
     return sorted(eggs)
 
 
 def validate_egg_json(egg_path: Path) -> tuple[bool, list[str], dict[str, Any]]:
-    """Validate a single egg.json file in PTDL_v2 format."""
-    egg_json_path = egg_path / "egg.json"
+    """Validate a single egg JSON file in PTDL_v2 format."""
+    egg_json_path = resolve_egg_json(egg_path)
+    if egg_json_path is None:
+        return False, [f"Missing egg JSON file in: {egg_path}"], {}
     try:
         raw_text = egg_json_path.read_text(encoding="utf-8")
         egg_data: Any = json.loads(raw_text)
     except json.JSONDecodeError as exc:
         return False, [f"Invalid JSON: {exc}"], {}
     except OSError as exc:
-        return False, [f"Failed to read egg.json: {exc}"], {}
+        return False, [f"Failed to read {egg_json_path.name}: {exc}"], {}
 
     if not isinstance(egg_data, dict):
         return False, ["egg.json root must be a JSON object"], {}
@@ -262,8 +275,8 @@ def validate_single_egg(egg_path: Path) -> tuple[bool, list[str]]:
         return False, [f"Egg path does not exist: {egg_path}"]
     if not egg_path.is_dir():
         return False, [f"Egg path is not a directory: {egg_path}"]
-    if not (egg_path / "egg.json").exists():
-        return False, [f"Missing egg.json in: {egg_path}"]
+    if resolve_egg_json(egg_path) is None:
+        return False, [f"Missing egg JSON in: {egg_path}"]
 
     _, errors, _ = validate_egg_json(egg_path)
 

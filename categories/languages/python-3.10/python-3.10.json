@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "name": "Programming Languages - Python 3.10",
+  "author": "manish@arixbyte.com",
+  "description": "Python 3.10 runtime for hosting Python applications, bots, and scripts. Part of Just Pterodactyl Eggs by manish@arixbyte.com.",
+  "features": [],
+  "file_denylist": [],
+  "docker_images": {
+    "Python 3.10": "ghcr.io/pterodactyl/yolks:python_3.10"
+  },
+  "startup": "sh /home/container/start.sh",
+  "config": {
+    "startup": "{\"done\": \"Application started successfully!\"}",
+    "logs": "{}",
+    "stop": "^C",
+    "files": "{}"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\nset -e\n\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\nrm -f '/mnt/server/{{MAIN_FILE}}'\n\nMAIN_FILE=\"${MAIN_FILE:-main.py}\"\nif [ -z \"$MAIN_FILE\" ]; then\n    MAIN_FILE=\"main.py\"\nfi\n\ncat > /mnt/server/start.sh << 'STARTEOF'\n#!/bin/sh\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nif [ -d /home/container/.git ] && [ \"${AUTO_UPDATE}\" = \"1\" ]; then\n    git -C /home/container pull\nfi\nif [ -n \"${PY_PACKAGES}\" ]; then\n    pip install -U --prefix /home/container/.local ${PY_PACKAGES}\nfi\nif [ -n \"${REQUIREMENTS_FILE}\" ] && [ -f \"/home/container/${REQUIREMENTS_FILE}\" ]; then\n    pip install -U --prefix /home/container/.local -r \"/home/container/${REQUIREMENTS_FILE}\"\nfi\nexec /usr/local/bin/python -u \"/home/container/${MAIN_FILE:-main.py}\"\nSTARTEOF\nchmod +x /mnt/server/start.sh\n\nif [ ! -f \"$MAIN_FILE\" ]; then\n    cat > \"$MAIN_FILE\" << 'EOF'\n#!/usr/bin/env python3\nimport os\nimport sys\nimport time\n\ndef main():\n    print(\"Python 3.10 Egg - Default Application\")\n    print(f\"Python version: {sys.version}\")\n    print(f\"Working directory: {os.getcwd()}\")\n    print(\"Application started successfully!\", flush=True)\n    try:\n        while True:\n            time.sleep(60)\n    except KeyboardInterrupt:\n        print(\"Shutting down gracefully...\")\n\nif __name__ == \"__main__\":\n    main()\nEOF\n    chmod +x \"$MAIN_FILE\"\nfi\n\necho \"Installation complete.\"\n",
+      "container": "ghcr.io/pterodactyl/installers:debian",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Main File",
+      "description": "Main Python file to execute (e.g., main.py, bot.py, app.py)",
+      "env_variable": "MAIN_FILE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string",
+      "field_type": "text",
+      "default_value": "main.py"
+    },
+    {
+      "name": "Requirements File",
+      "description": "Requirements file name (set to empty to disable auto-install)",
+      "env_variable": "REQUIREMENTS_FILE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": "requirements.txt"
+    },
+    {
+      "name": "Additional Python Packages",
+      "description": "Space-separated extra pip packages to install on startup.",
+      "env_variable": "PY_PACKAGES",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string",
+      "field_type": "text",
+      "default_value": ""
+    },
+    {
+      "name": "Auto Update",
+      "description": "Pull latest git changes on startup if .git exists (1 = enabled, 0 = disabled).",
+      "env_variable": "AUTO_UPDATE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|boolean",
+      "field_type": "text",
+      "default_value": "0"
+    }
+  ],
+  "exported_at": "2024-01-01T00:00:00+00:00",
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
+}

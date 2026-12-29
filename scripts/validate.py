@@ -7,6 +7,7 @@ import argparse
 import logging
 import sys
 from pathlib import Path
+from typing import Any
 
 from validator.checks import (
     CREATOR_NAME,
@@ -72,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             logger.info("Repository structure is valid")
 
-    egg_data = {}
+    egg_data: dict[str, dict[str, Any]] = {}
     if run_all or args.eggs or args.duplicates:
         valid, errors, egg_data = validate_all_eggs(REPO_ROOT)
         if not valid:

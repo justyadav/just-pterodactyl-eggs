@@ -159,12 +159,48 @@ def check_duplicates(egg_data: dict[str, dict[str, Any]]) -> tuple[bool, list[st
     return len(errors) == 0, errors
 
 
+def _check_ghcr_image(repo: str, tag: str, image: str) -> tuple[bool, str]:
+    """Check if a Docker image tag exists on GitHub Container Registry (ghcr.io)."""
+    token_url = f"https://ghcr.io/token?service=ghcr.io&scope=repository:{repo}:pull"
+    headers = {
+        "Accept": (
+            "application/vnd.oci.image.index.v1+json, "
+            "application/vnd.docker.distribution.manifest.list.v2+json, "
+            "application/vnd.oci.image.manifest.v1+json, "
+            "application/vnd.docker.distribution.manifest.v2+json"
+        )
+    }
+    try:
+        token_resp = requests.get(token_url, timeout=10)
+        if token_resp.status_code == 200:
+            token = token_resp.json().get("token")
+            if token:
+                headers["Authorization"] = f"Bearer {token}"
+        manifest_url = f"https://ghcr.io/v2/{repo}/manifests/{tag}"
+        response = requests.head(manifest_url, headers=headers, timeout=10)
+        if response.status_code == 405:
+            response = requests.get(manifest_url, headers=headers, timeout=10)
+    except requests.Timeout:
+        return False, f"Timeout checking {image}"
+    except requests.RequestException as exc:
+        return False, f"Network error checking {image}: {exc}"
+
+    if response.status_code == 200:
+        return True, f"Image {image} exists"
+    if response.status_code in (401, 403, 404):
+        return False, f"Image {image} not found or private (HTTP {response.status_code})"
+    return False, f"Error checking {image}: HTTP {response.status_code}"
+
+
 def check_docker_image_exists(image: str) -> tuple[bool, str]:
-    """Check if a Docker image tag exists on Docker Hub."""
+    """Check if a Docker image tag exists on Docker Hub or GHCR."""
     if ":" in image and not image.startswith(("http://", "https://")):
         repo, tag = image.rsplit(":", 1)
     else:
         repo, tag = image, "latest"
+
+    if repo.startswith("ghcr.io/"):
+        return _check_ghcr_image(repo.removeprefix("ghcr.io/"), tag, image)
 
     if "/" not in repo:
         repo = f"library/{repo}"

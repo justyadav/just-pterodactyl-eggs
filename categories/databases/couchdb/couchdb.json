@@ -11,21 +11,42 @@
   "docker_images": {
     "Couchdb": "couchdb:3.4"
   },
-  "startup": "couchdb",
+  "startup": "sh /home/container/start.sh",
   "config": {
-    "startup": "{\"done\": \"Done\"}",
+    "startup": "{\"done\": \"Apache CouchDB has started\"}",
     "logs": "{}",
-    "stop": "stop",
+    "stop": "^C",
     "files": "{}"
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/sh\necho ' JUST YADAV '\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\necho 'CouchDB initialization complete.'\n",
+      "script": "#!/bin/sh\necho ' JUST YADAV '\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server/data /mnt/server/view_index\ncd /mnt/server\n\ncat > /mnt/server/start.sh << 'STARTEOF'\n#!/bin/sh\necho ' JUST YADAV '\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nexport HOME=/home/container\nmkdir -p /home/container/data /home/container/view_index\nif [ ! -f /home/container/local.ini ]; then\ncat > /home/container/local.ini << INIEOF\n[couchdb]\ndatabase_dir = /home/container/data\nview_index_dir = /home/container/view_index\nuri_file = /home/container/couch.uri\n\n[chttpd]\nbind_address = 0.0.0.0\nport = ${SERVER_PORT:-5984}\n\n[admins]\n${COUCHDB_USER:-admin} = ${COUCHDB_PASSWORD:-changeme}\nINIEOF\nfi\nexport ERL_FLAGS=\"-couch_ini /opt/couchdb/etc/default.ini /home/container/local.ini\"\nexec /opt/couchdb/bin/couchdb\nSTARTEOF\nchmod +x /mnt/server/start.sh\necho 'CouchDB initialization complete.'\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }
   },
-  "variables": [],
+  "variables": [
+    {
+      "name": "Admin User",
+      "description": "CouchDB admin username.",
+      "env_variable": "COUCHDB_USER",
+      "default_value": "admin",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:64",
+      "field_type": "text"
+    },
+    {
+      "name": "Admin Password",
+      "description": "CouchDB admin password.",
+      "env_variable": "COUCHDB_PASSWORD",
+      "default_value": "changeme",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:128",
+      "field_type": "text"
+    }
+  ],
   "exported_at": "2024-01-01T00:00:00+00:00",
   "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO"
 }

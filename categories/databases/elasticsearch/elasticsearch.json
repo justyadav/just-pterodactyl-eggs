@@ -11,16 +11,16 @@
   "docker_images": {
     "Elasticsearch": "elasticsearch:8.13.0"
   },
-  "startup": "/usr/local/bin/docker-entrypoint.sh elasticsearch",
+  "startup": "sh /home/container/start.sh",
   "config": {
-    "startup": "{\"done\": \"Done\"}",
+    "startup": "{\"done\": \"started\"}",
     "logs": "{}",
-    "stop": "stop",
+    "stop": "^C",
     "files": "{}"
   },
   "scripts": {
     "installation": {
-      "script": "#!/bin/sh\necho ' JUST YADAV '\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server\ncd /mnt/server\necho 'Elasticsearch initialization complete.'\n",
+      "script": "#!/bin/sh\necho ' JUST YADAV '\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /mnt/server/config /mnt/server/data /mnt/server/logs /mnt/server/tmp\ncd /mnt/server\n\ncat > /mnt/server/start.sh << 'STARTEOF'\n#!/bin/sh\necho ' JUST YADAV '\necho '     _ _   _ ____ _____  __   ___    ____    ___     __'\necho '    | | | | / ___|_   _| \\ \\ / / \\  |  _ \\  / \\ \\   / /'\necho ' _  | | | | \\___ \\ | |    \\ V / _ \\ | | | |/ _ \\ \\ / / '\necho '| |_| | |_| |___) || |     | / ___ \\| |_| / ___ \\ V /  '\necho ' \\___/ \\___/|____/ |_|     |_/_/   \\_\\____/_/   \\_\\_/   '\necho '================================================================'\nmkdir -p /home/container/config /home/container/data /home/container/logs /home/container/tmp\nfor f in log4j2.properties jvm.options role_mapping.yml roles.yml users users_roles; do\n    if [ ! -e \"/home/container/config/$f\" ] && [ -e \"/usr/share/elasticsearch/config/$f\" ]; then\n        cp -r \"/usr/share/elasticsearch/config/$f\" \"/home/container/config/$f\"\n    fi\ndone\nif [ ! -f /home/container/config/elasticsearch.yml ]; then\ncat > /home/container/config/elasticsearch.yml << YMLEOF\ncluster.name: pterodactyl-cluster\nnetwork.host: 0.0.0.0\ndiscovery.type: single-node\npath.data: /home/container/data\npath.logs: /home/container/logs\nxpack.security.enabled: false\nYMLEOF\nfi\nexport ES_PATH_CONF=/home/container/config\nexport ES_TMPDIR=/home/container/tmp\nexport ES_JAVA_OPTS=\"-Xms256m -Xmx512m -Djava.io.tmpdir=/home/container/tmp\"\nexec /usr/share/elasticsearch/bin/elasticsearch -Ehttp.port=\"${SERVER_PORT:-9200}\"\nSTARTEOF\nchmod +x /mnt/server/start.sh\necho 'Elasticsearch initialization complete.'\n",
       "container": "ghcr.io/pterodactyl/installers:alpine",
       "entrypoint": "ash"
     }

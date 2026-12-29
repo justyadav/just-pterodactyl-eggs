@@ -100,7 +100,10 @@ def _validate_meta(raw: dict[str, Any], errors: list[str]) -> EggMeta | None:
         errors.append(f"meta.version must be 'PTDL_v2' (found: '{version}')")
         return None
     update_url = meta.get("update_url")
-    return EggMeta(version=str(version), update_url=update_url if isinstance(update_url, str) else None)
+    return EggMeta(
+        version=str(version),
+        update_url=update_url if isinstance(update_url, str) else None,
+    )
 
 
 def _validate_author(raw: dict[str, Any], errors: list[str]) -> str:
@@ -232,8 +235,9 @@ def parse_egg_dict(raw: dict[str, Any]) -> tuple[EggDocument | None, list[str]]:
     defined_vars = _validate_variables(raw, errors)
 
     install_script = ""
-    if isinstance(raw.get("scripts"), dict) and isinstance(raw["scripts"].get("installation"), dict):
-        install_script = str(raw["scripts"]["installation"].get("script", ""))
+    scripts_raw = raw.get("scripts")
+    if isinstance(scripts_raw, dict) and isinstance(scripts_raw.get("installation"), dict):
+        install_script = str(scripts_raw["installation"].get("script", ""))
 
     for source_name, text in (("startup", str(startup)), ("installation.script", install_script)):
         for ref in TEMPLATE_VAR_PATTERN.findall(text):

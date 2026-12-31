@@ -65,10 +65,6 @@ This repository includes an automated validation suite (`scripts/validate.py`) t
 - Docker image references.
 - Duplicate egg identifiers across the repository.
 
-Run validation locally:
-```bash
-python scripts/validate.py
-```
 
 ---
 
